@@ -1,9 +1,6 @@
 ---
-description:
-globs:
 alwaysApply: false
 ---
-
 hello there! this cursor rule is a file that contains some context for the project. the ethos and goals described below are central to all decisions and actions taken in this project.
 
 This project is a static website that is built with Next.js that will act as a portfolio for an artist.
