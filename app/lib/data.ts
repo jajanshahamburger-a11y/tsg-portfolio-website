@@ -1,17 +1,36 @@
 // app/lib/data.ts
-import { Project, Musing, Course } from './definitions';
+import { Room } from "./definitions";
 
-// In the future, these functions will fetch data.
-// For now, they return empty arrays.
-
-export function getProjects(): Project[] {
-  return [];
-}
-
-export function getMusings(): Musing[] {
-  return [];
-}
-
-export function getCourses(): Course[] {
-  return [];
-}
+export const navigationData: Room[] = [
+  {
+    id: 2,
+    name: "PROJECTS",
+    elements: [
+      {
+        title: "Say it Back to Me",
+        href: "/projects/say-it-back-to-me",
+        year: 2016,
+      },
+    ],
+  },
+  {
+    id: 3,
+    name: "MUSINGS",
+    elements: [],
+  },
+  {
+    id: 4,
+    name: "ABOUT",
+    elements: [],
+  },
+  {
+    id: 5,
+    name: "TEACHING",
+    elements: [],
+  },
+  {
+    id: 6,
+    name: "CONTACT",
+    elements: [],
+  },
+];

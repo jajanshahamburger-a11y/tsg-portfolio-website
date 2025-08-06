@@ -40,6 +40,12 @@ const timesDuplexRegular = localFont({
   display: "swap",
 });
 
+const timesTriplexBold = localFont({
+  src: "../public/fonts/Times-Triplex-Bold.otf",
+  variable: "--font-times-triplex-bold",
+  display: "swap",
+});
+
 export const metadata: Metadata = {
   title: "TSG Portfolio",
   description: "Portfolio website with house metaphor",
@@ -53,7 +59,7 @@ export default function RootLayout({
   return (
     <html lang="en">
       <body
-        className={`${futuraSimplexLight.variable} ${futuraTriplexRegular.variable} ${futuraTriplexBold.variable} ${timesTriplexRegular.variable} ${timesTriplexItalic.variable} ${timesDuplexRegular.variable} antialiased`}
+        className={`${futuraSimplexLight.variable} ${futuraTriplexRegular.variable} ${futuraTriplexBold.variable} ${timesTriplexRegular.variable} ${timesTriplexItalic.variable} ${timesDuplexRegular.variable} ${timesTriplexBold.variable} antialiased`}
       >
         {children}
       </body>

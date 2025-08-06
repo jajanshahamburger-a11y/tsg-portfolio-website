@@ -11,6 +11,7 @@
   --font-futura-simplex-light: var(--font-futura-simplex-light);
   --font-futura-triplex-regular: var(--font-futura-triplex-regular);
   --font-futura-triplex-bold: var(--font-futura-triplex-bold);
+  --font-times-triplex-bold: var(--font-times-triplex-bold);
   --font-times-triplex-regular: var(--font-times-triplex-regular);
   --font-times-triplex-italic: var(--font-times-triplex-italic);
   --font-times-duplex-regular: var(--font-times-duplex-regular);
@@ -52,4 +53,8 @@ body {
 
 .font-times-duplex {
   font-family: var(--font-times-duplex-regular);
+}
+
+.font-times-bold {
+  font-family: var(--font-times-triplex-bold);
 }

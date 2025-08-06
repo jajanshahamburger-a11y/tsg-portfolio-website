@@ -17,3 +17,16 @@ export type Course = {
   description: string;
   // Add other fields as needed
 };
+
+export type SubElement = {
+  title: string;
+  href: string;
+  year?: number;
+  type?: string;
+};
+
+export type Room = {
+  id: number;
+  name: string;
+  elements: SubElement[];
+};
