@@ -2,9 +2,15 @@
 import Link from "next/link";
 import { navigationData } from "@/app/lib/data";
 
-export default function SidebarNavigator() {
+interface SidebarNavigatorProps {
+  onRoomHover?: (roomId: number | null) => void;
+}
+
+export default function SidebarNavigator({
+  onRoomHover,
+}: SidebarNavigatorProps) {
   return (
-    <div className="w-1/3 h-screen bg-white text-black">
+    <div className="w-1/3 h-screen bg-white text-black overflow-y-auto">
       <div className="p-8">
         <h1 className="text-4xl font-times-triplex-bold text-center">
           TIA-SIMONE GARDNER
@@ -12,7 +18,11 @@ export default function SidebarNavigator() {
       </div>
       <hr className="border-gray-300" />
       {navigationData.map((room, index) => (
-        <div key={room.id}>
+        <div
+          key={room.id}
+          onMouseEnter={() => onRoomHover?.(room.id)}
+          onMouseLeave={() => onRoomHover?.(null)}
+        >
           <div className="p-8">
             <h2 className="text-lg font-futura-triplex-bold">
               {room.id}. {room.name}
