@@ -1,10 +1,12 @@
 // app/components/rooms/landing/RoomInfoPanel.tsx
 "use client";
 
-import React from "react";
+import React, { useEffect, useRef } from "react";
 
 interface RoomInfoPanelProps {
   hoveredRoom: number | null;
+  onCellRefReady?: (map: Record<number, HTMLTableCellElement | null>) => void;
+  onRoomHover?: (roomId: number | null) => void;
 }
 
 const rooms = [
@@ -16,34 +18,60 @@ const rooms = [
   { id: 1, name: "Porch", purpose: "Landing", star: true },
 ];
 
-export default function RoomInfoPanel({ hoveredRoom }: RoomInfoPanelProps) {
+export default function RoomInfoPanel({
+  hoveredRoom,
+  onCellRefReady,
+  onRoomHover,
+}: RoomInfoPanelProps) {
   // Default to the Porch when no room is hovered
   const currentId = hoveredRoom ?? 1;
   const currentRoom = rooms.find((r) => r.id === currentId)!;
 
+  const textCellRefs = useRef<Record<number, HTMLTableCellElement | null>>({});
+
+  // Expose refs to parent
+  useEffect(() => {
+    if (!onCellRefReady) return;
+    // Defer to ensure DOM is painted
+    const id = requestAnimationFrame(() =>
+      onCellRefReady({ ...textCellRefs.current })
+    );
+    return () => cancelAnimationFrame(id);
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, [onCellRefReady]);
+
   return (
     <div className="w-full pb-8 px-4 text-white flex flex-col items-start font-times-regular">
       {/* Header */}
-      <p className="text-lg mb-2 capitalize">
+      <p className="text-lg capitalize">
         The {currentRoom.name.toLowerCase()}:
       </p>
-      <h1 className="text-5xl leading-none uppercase tracking-wide font-futura-light mb-6">
+      <h1 className="text-6xl leading-none uppercase tracking-wide font-futura-light mb-2">
         {currentRoom.purpose}
       </h1>
 
       {/* Table */}
-      <table className="w-1/2 text-center border-collapse font-futura-regular text-xl">
+      <table className="w-3/5 text-center border-collapse font-futura-regular text-lg">
         <tbody>
           {rooms.map((room) => (
-            <tr key={room.id}>
+            <tr
+              key={room.id}
+              onMouseEnter={() => onRoomHover?.(room.id)}
+              onMouseLeave={() => onRoomHover?.(null)}
+            >
               <td
-                className={`border border-white w-1/4 p-2 font-futura-bold border-[0.5px] text-lg transition-colors pt-3 ${
+                className={` border-white w-1/5 p-2 font-futura-bold border-[0.5px] text-sm transition-colors pt-3 ${
                   room.id === hoveredRoom ? "bg-[#d4d4d4] text-black" : ""
                 }`}
               >
                 {room.star ? "*" : room.id}
               </td>
-              <td className="border border-white w-3/4 p-2 font-times-regular text-right border-[0.5px]">
+              <td
+                ref={(el) => {
+                  textCellRefs.current[room.id] = el;
+                }}
+                className=" border-white w-3/4 p-2 font-times-regular text-right border-[0.5px]"
+              >
                 {room.name}
               </td>
             </tr>

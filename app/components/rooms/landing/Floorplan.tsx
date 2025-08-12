@@ -3,11 +3,51 @@
 import { useRouter } from "next/navigation";
 import React from "react";
 
-interface FloorplanProps {
-  hoveredRoom: number | null;
+export const FLOORPLAN_VIEWBOX = { width: 591.48, height: 1483.23 } as const;
+
+export type FloorplanAnchorPoint = { x: number; y: number };
+
+// Returns an anchor in viewBox coordinates for each room id.
+// These points are chosen on the left edge center of each room, so connectors
+// naturally head toward the RoomInfoPanel to the left.
+export function getRoomAnchor(roomId: number): FloorplanAnchorPoint | null {
+  switch (roomId) {
+    case 2: {
+      // Projects rect: x=384.28, y=1122.1, w=161.75, h=283.07
+      return { x: 384.28, y: 1122.1 + 283.07 / 2 };
+    }
+    case 3: {
+      // Musings rect: x=324.82, y=730.46, w=266.16, h=391.64
+      return { x: 324.82, y: 730.46 + 391.64 / 2 };
+    }
+    case 4: {
+      // About polygon includes a left vertical segment at x=0.5 from y=649.88 to y=1000.65
+      return { x: 0.5, y: (649.88 + 1000.65) / 2 };
+    }
+    case 5: {
+      // Teaching rect: x=30.46, y=457.59, w=293.41, h=192.29
+      return { x: 30.46, y: 457.59 + 192.29 / 2 };
+    }
+    case 6: {
+      // Contact rect: x=30.46, y=239.19, w=293.41, h=218.4
+      return { x: 30.46, y: 239.19 + 218.4 / 2 };
+    }
+    default:
+      return null;
+  }
 }
 
-export default function Floorplan({ hoveredRoom }: FloorplanProps) {
+interface FloorplanProps {
+  hoveredRoom: number | null;
+  svgRef?: React.Ref<SVGSVGElement>;
+  onRoomHover?: (roomId: number | null) => void;
+}
+
+export default function Floorplan({
+  hoveredRoom,
+  svgRef,
+  onRoomHover,
+}: FloorplanProps) {
   const numberColor = (roomId: number) =>
     hoveredRoom === roomId ? "#000000" : "#ffffff";
   const router = useRouter();
@@ -32,7 +72,8 @@ export default function Floorplan({ hoveredRoom }: FloorplanProps) {
 
   return (
     <svg
-      viewBox="0 0 591.48 1483.23"
+      ref={svgRef}
+      viewBox={`0 0 ${FLOORPLAN_VIEWBOX.width} ${FLOORPLAN_VIEWBOX.height}`}
       xmlns="http://www.w3.org/2000/svg"
       className="h-full w-auto"
     >
@@ -47,6 +88,8 @@ export default function Floorplan({ hoveredRoom }: FloorplanProps) {
         fill={highlight(2)}
         className="cursor-pointer transition-colors"
         onClick={() => handleRoomClick(2)}
+        onMouseEnter={() => onRoomHover?.(2)}
+        onMouseLeave={() => onRoomHover?.(null)}
       />
       {/* Musings - ID 3 */}
       <rect
@@ -59,6 +102,8 @@ export default function Floorplan({ hoveredRoom }: FloorplanProps) {
         fill={highlight(3)}
         className="cursor-pointer transition-colors"
         onClick={() => handleRoomClick(3)}
+        onMouseEnter={() => onRoomHover?.(3)}
+        onMouseLeave={() => onRoomHover?.(null)}
       />
       {/* About - ID 4 */}
       <polygon
@@ -68,6 +113,8 @@ export default function Floorplan({ hoveredRoom }: FloorplanProps) {
         fill={highlight(4)}
         className="cursor-pointer transition-colors"
         onClick={() => handleRoomClick(4)}
+        onMouseEnter={() => onRoomHover?.(4)}
+        onMouseLeave={() => onRoomHover?.(null)}
       />
       {/* Teaching - ID 5 */}
       <rect
@@ -80,6 +127,8 @@ export default function Floorplan({ hoveredRoom }: FloorplanProps) {
         fill={highlight(5)}
         className="cursor-pointer transition-colors"
         onClick={() => handleRoomClick(5)}
+        onMouseEnter={() => onRoomHover?.(5)}
+        onMouseLeave={() => onRoomHover?.(null)}
       />
       {/* Contact - ID 6 */}
       <rect
@@ -92,6 +141,8 @@ export default function Floorplan({ hoveredRoom }: FloorplanProps) {
         fill={highlight(6)}
         className="cursor-pointer transition-colors"
         onClick={() => handleRoomClick(6)}
+        onMouseEnter={() => onRoomHover?.(6)}
+        onMouseLeave={() => onRoomHover?.(null)}
       />
       {/* Optional: Porch / Walkway ID 1 (non-interactive) */}
       <rect
@@ -173,7 +224,7 @@ export default function Floorplan({ hoveredRoom }: FloorplanProps) {
         strokeMiterlimit={10}
         fill="transparent"
       />
-      {/* Corridor outside musings */}
+
       <rect
         x="30.46"
         y="1000.65"
@@ -183,7 +234,6 @@ export default function Floorplan({ hoveredRoom }: FloorplanProps) {
         strokeMiterlimit={10}
         fill="transparent"
       />
-      {/* Corridor vertical rectangle */}
       <rect
         x="177.64"
         y="1122.1"
@@ -193,7 +243,6 @@ export default function Floorplan({ hoveredRoom }: FloorplanProps) {
         strokeMiterlimit={10}
         fill="transparent"
       />
-      {/* Horizontal divider lines inside corridor */}
       <line
         x1="177.64"
         y1="1170"
@@ -226,7 +275,7 @@ export default function Floorplan({ hoveredRoom }: FloorplanProps) {
         stroke="#ffffff"
         strokeMiterlimit={10}
       />
-      {/* Numbers labeling the rooms */}
+      {/* room labels */}
       <text
         x="554.93"
         y="1453.61"
