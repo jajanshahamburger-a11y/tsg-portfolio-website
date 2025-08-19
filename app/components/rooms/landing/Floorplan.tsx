@@ -76,6 +76,7 @@ export default function Floorplan({
       viewBox={`0 0 ${FLOORPLAN_VIEWBOX.width} ${FLOORPLAN_VIEWBOX.height}`}
       xmlns="http://www.w3.org/2000/svg"
       className="h-full w-auto"
+      style={{ strokeWidth: "1.25px" }}
     >
       {/* Projects - ID 2 */}
       <rect
@@ -84,7 +85,7 @@ export default function Floorplan({
         width="161.75"
         height="283.07"
         stroke="#ffffff"
-        strokeMiterlimit={10}
+        vectorEffect="non-scaling-stroke"
         fill={highlight(2)}
         className="cursor-pointer transition-colors"
         onClick={() => handleRoomClick(2)}
@@ -98,7 +99,7 @@ export default function Floorplan({
         width="266.16"
         height="391.64"
         stroke="#ffffff"
-        strokeMiterlimit={10}
+        vectorEffect="non-scaling-stroke"
         fill={highlight(3)}
         className="cursor-pointer transition-colors"
         onClick={() => handleRoomClick(3)}
@@ -109,7 +110,7 @@ export default function Floorplan({
       <polygon
         points="501.08 457.59 501.08 730.46 189.1 730.46 189.1 843.77 324.82 843.77 324.82 1000.65 0.5 1000.65 0.5 649.88 407.09 649.88 407.09 457.59 501.08 457.59"
         stroke="#ffffff"
-        strokeMiterlimit={10}
+        vectorEffect="non-scaling-stroke"
         fill={highlight(4)}
         className="cursor-pointer transition-colors"
         onClick={() => handleRoomClick(4)}
@@ -123,7 +124,7 @@ export default function Floorplan({
         width="293.41"
         height="192.29"
         stroke="#ffffff"
-        strokeMiterlimit={10}
+        vectorEffect="non-scaling-stroke"
         fill={highlight(5)}
         className="cursor-pointer transition-colors"
         onClick={() => handleRoomClick(5)}
@@ -137,7 +138,7 @@ export default function Floorplan({
         width="293.41"
         height="218.4"
         stroke="#ffffff"
-        strokeMiterlimit={10}
+        vectorEffect="non-scaling-stroke"
         fill={highlight(6)}
         className="cursor-pointer transition-colors"
         onClick={() => handleRoomClick(6)}
@@ -151,7 +152,7 @@ export default function Floorplan({
         width="589"
         height="77.56"
         stroke="#ffffff"
-        strokeMiterlimit={10}
+        vectorEffect="non-scaling-stroke"
         fill="transparent"
       />
 
@@ -163,7 +164,7 @@ export default function Floorplan({
         width="89.9"
         height="272.87"
         stroke="#ffffff"
-        strokeMiterlimit={10}
+        vectorEffect="non-scaling-stroke"
         fill="transparent"
       />
       {/* Upper right vertical corridor */}
@@ -173,14 +174,14 @@ export default function Floorplan({
         width="183.89"
         height="218.4"
         stroke="#ffffff"
-        strokeMiterlimit={10}
+        vectorEffect="non-scaling-stroke"
         fill="transparent"
       />
       {/* Connecting lines between rooms */}
       <polyline
         points="323.87 457.59 324.82 457.59 407.09 457.59"
         stroke="#ffffff"
-        strokeMiterlimit={10}
+        vectorEffect="non-scaling-stroke"
         fill="transparent"
       />
       <line
@@ -189,7 +190,7 @@ export default function Floorplan({
         x2="323.87"
         y2="538.84"
         stroke="#ffffff"
-        strokeMiterlimit={10}
+        vectorEffect="non-scaling-stroke"
       />
       <line
         x1="408.04"
@@ -197,12 +198,12 @@ export default function Floorplan({
         x2="324.82"
         y2="239.19"
         stroke="#ffffff"
-        strokeMiterlimit={10}
+        vectorEffect="non-scaling-stroke"
       />
       <polyline
         points="407.09 330.9 323.87 330.9 407.09 396.87 323.87 396.87"
         stroke="#ffffff"
-        strokeMiterlimit={10}
+        vectorEffect="non-scaling-stroke"
         fill="transparent"
       />
       {/* Small top left rectangles */}
@@ -212,7 +213,7 @@ export default function Floorplan({
         width="97.23"
         height="97.23"
         stroke="#ffffff"
-        strokeMiterlimit={10}
+        vectorEffect="non-scaling-stroke"
         fill="transparent"
       />
       <rect
@@ -221,7 +222,7 @@ export default function Floorplan({
         width="56.31"
         height="141.46"
         stroke="#ffffff"
-        strokeMiterlimit={10}
+        vectorEffect="non-scaling-stroke"
         fill="transparent"
       />
 
@@ -231,7 +232,7 @@ export default function Floorplan({
         width="294.36"
         height="121.45"
         stroke="#ffffff"
-        strokeMiterlimit={10}
+        vectorEffect="non-scaling-stroke"
         fill="transparent"
       />
       <rect
@@ -240,7 +241,7 @@ export default function Floorplan({
         width="100.11"
         height="283.07"
         stroke="#ffffff"
-        strokeMiterlimit={10}
+        vectorEffect="non-scaling-stroke"
         fill="transparent"
       />
       <line
@@ -249,7 +250,7 @@ export default function Floorplan({
         x2="277.75"
         y2="1170"
         stroke="#ffffff"
-        strokeMiterlimit={10}
+        vectorEffect="non-scaling-stroke"
       />
       <line
         x1="177.64"
@@ -257,7 +258,7 @@ export default function Floorplan({
         x2="277.75"
         y2="1201.28"
         stroke="#ffffff"
-        strokeMiterlimit={10}
+        vectorEffect="non-scaling-stroke"
       />
       <line
         x1="177.64"
@@ -265,7 +266,7 @@ export default function Floorplan({
         x2="277.75"
         y2="1232.57"
         stroke="#ffffff"
-        strokeMiterlimit={10}
+        vectorEffect="non-scaling-stroke"
       />
       <line
         x1="177.64"
@@ -273,7 +274,7 @@ export default function Floorplan({
         x2="277.75"
         y2="1263.86"
         stroke="#ffffff"
-        strokeMiterlimit={10}
+        vectorEffect="non-scaling-stroke"
       />
       {/* room labels */}
       <text
