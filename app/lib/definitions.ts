@@ -1,10 +1,11 @@
 // app/lib/definitions.ts
 
 export type Project = {
+  slug: string;
   title: string;
+  year: number;
   description: string;
   // Add other fields like images, audio, video, etc. as needed
-  component?: React.ComponentType; // For projects with unique structures
 };
 
 export type Musing = {

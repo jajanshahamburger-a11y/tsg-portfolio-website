@@ -8,8 +8,6 @@ export const FLOORPLAN_VIEWBOX = { width: 591.48, height: 1483.23 } as const;
 export type FloorplanAnchorPoint = { x: number; y: number };
 
 // Returns an anchor in viewBox coordinates for each room id.
-// These points are chosen on the left edge center of each room, so connectors
-// naturally head toward the RoomInfoPanel to the left.
 export function getRoomAnchor(roomId: number): FloorplanAnchorPoint | null {
   switch (roomId) {
     case 2: {
