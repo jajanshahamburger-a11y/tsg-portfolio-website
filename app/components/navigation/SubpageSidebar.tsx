@@ -24,7 +24,7 @@ export default function SubpageSidebar({ roomId }: SubpageSidebarProps) {
   const room = navigationData.find((r) => r.id === roomId);
 
   return (
-    <aside className="w-1/3 h-screen bg-black text-white flex flex-col">
+    <aside className="w-1/3 h-screen sticky top-0 bg-black text-white flex flex-col">
       {/* Top header: Floorplan (left) + RETURN (right) */}
       <div className="p-6 pt-6 pb-0 flex items-start justify-between">
         <div className="flex justify-start">
