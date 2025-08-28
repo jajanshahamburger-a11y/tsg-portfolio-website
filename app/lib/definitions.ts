@@ -3,25 +3,15 @@
 export type Project = {
   slug: string;
   title: string;
-  year: number;
-  description: string;
-  // Add other fields like images, audio, video, etc. as needed
+  year?: number;
 };
 
-export type Musing = {
-  title: string;
-  // MDX will handle the content, but you can add metadata here
-};
+export type ElementKind = "project" | "musing" | "teaching" | "page";
 
-export type Course = {
+export type RoomElement = {
+  kind: ElementKind;
+  slug: string;
   title: string;
-  description: string;
-  // Add other fields as needed
-};
-
-export type SubElement = {
-  title: string;
-  href: string;
   year?: number;
   type?: string;
 };
@@ -29,5 +19,5 @@ export type SubElement = {
 export type Room = {
   id: number;
   name: string;
-  elements: SubElement[];
+  elements: RoomElement[];
 };

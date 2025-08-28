@@ -14,7 +14,6 @@ export default function GenericProject({ project }: GenericProjectProps) {
       <p className="text-white/80 font-futura-triplex-regular">
         {project.year}
       </p>
-      <p className="font-times-regular text-lg mt-4">{project.description}</p>
     </article>
   );
 }

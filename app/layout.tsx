@@ -32,6 +32,7 @@ const timesTriplexItalic = localFont({
   src: "../public/fonts/Times-Triplex-Italic-Regular.otf",
   variable: "--font-times-triplex-italic",
   display: "swap",
+  style: "italic",
 });
 
 const timesDuplexRegular = localFont({

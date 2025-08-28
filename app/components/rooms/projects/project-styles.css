@@ -1,0 +1,259 @@
+/* Project Page Styles - Easily replicatable across all project pages */
+
+/* Main project container */
+.project-container {
+  max-width: none;
+  margin: 0;
+  padding: 0;
+}
+
+/* Project title section - now a rounded box below cover image */
+.project-title {
+  margin: 0 auto;
+  height: 200px;
+  width: 57vw;
+  border: 1px solid #000;
+  border-radius: 12px;
+  padding: 2rem;
+  margin-top: 2rem;
+  display: flex;
+  flex-direction: column;
+  justify-content: flex-end;
+  align-items: flex-start;
+  position: relative;
+}
+
+.project-title h1 {
+  font-family: var(--font-futura-simplex-light);
+  text-transform: uppercase;
+  font-size: 2.5rem;
+  line-height: 1.2;
+  margin-bottom: -1rem;
+  display: flex;
+  align-items: baseline;
+  gap: 3rem;
+}
+
+.project-year {
+  font-family: var(--font-futura-simplex-light);
+  text-transform: uppercase;
+  font-size: 2.5rem;
+  line-height: 1.2;
+}
+
+/* Cover image section  */
+.project-cover {
+  margin-top: -2.5rem;
+  margin-left: -2.5rem;
+  margin-right: -2.5rem;
+}
+
+.project-cover img {
+  width: 100%;
+  max-height: 450px;
+  object-fit: cover;
+  display: block;
+}
+
+.project-caption {
+  color: #6b7280;
+  text-transform: uppercase;
+  font-size: 0.875rem;
+  margin-top: 0.5rem;
+  text-align: center;
+  font-family: var(--font-futura-triplex-regular);
+  letter-spacing: 0.05em;
+}
+
+/* Project body text */
+.project-body {
+  max-width: 80ch;
+  margin: 2.5rem auto 0;
+  padding: 0 2rem;
+}
+
+.project-body p {
+  font-family: var(--font-times-duplex-regular);
+  font-size: 1.125rem;
+  line-height: 1.75;
+}
+
+/* Media grid section */
+.project-media {
+  margin: 3rem 2rem 0;
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: 1.5rem;
+}
+
+/* Media grid items */
+.project-media figure {
+  margin: 0;
+}
+
+.project-media img,
+.project-media video {
+  width: 100%;
+  height: 200px;
+  object-fit: cover;
+}
+
+.project-media-caption {
+  margin-top: 0.5rem;
+  font-size: 0.75rem;
+  color: rgba(0, 0, 0, 0.6);
+  font-family: var(--font-futura-triplex-regular);
+  text-transform: uppercase;
+  letter-spacing: 0.05em;
+}
+
+/* Responsive grid for larger screens */
+@media (min-width: 768px) {
+  .project-media {
+    grid-template-columns: 1fr 1fr;
+  }
+}
+
+/* Utility classes for flexible layouts */
+.project-media-single {
+  grid-column: 1 / -1;
+}
+
+.project-media-wide {
+  grid-column: 1 / -1;
+}
+
+.project-media-left {
+  grid-column: 1 / 2;
+}
+
+.project-media-right {
+  grid-column: 2 / 3;
+}
+
+/* Spacing utilities */
+.project-section {
+  margin-top: 3rem;
+}
+
+.project-section-small {
+  margin-top: 1.5rem;
+}
+
+.project-section-large {
+  margin-top: 4rem;
+}
+
+/* Text utilities */
+.project-text-large {
+  font-size: 1.25rem;
+  line-height: 1.8;
+}
+
+.project-text-small {
+  font-size: 1rem;
+  line-height: 1.6;
+}
+
+.project-text-center {
+  text-align: center;
+}
+
+.project-text-left {
+  text-align: left;
+}
+
+.project-text-right {
+  text-align: right;
+}
+
+/* --- New: Editorial styles for quotes, callouts, and images --- */
+
+/* Block quote with thin rules and generous line-height */
+.project-quote {
+  margin: 2rem 0;
+  padding: 1.25rem 1.5rem;
+}
+
+.project-quote-bordered {
+  margin: 2rem 0;
+  padding: 1.25rem 1.5rem;
+  border-top: 1px solid #000;
+  border-bottom: 1px solid #000;
+  background: #fff;
+}
+
+.project-quote-text {
+  font-family: var(--font-times-triplex-italic);
+  font-size: 1.25rem;
+  line-height: 1.85;
+  font-style: italic;
+}
+
+.project-quote-cite {
+  margin-top: 0.75rem;
+  text-align: right;
+  text-transform: uppercase;
+  font-family: var(--font-futura-triplex-regular);
+  font-size: 0.875rem;
+  letter-spacing: 0.03em;
+}
+
+/* Callout for important ideas */
+.project-callout {
+  margin: 2rem 0;
+  padding: 2rem 2rem;
+  border: 1px dotted #000;
+  position: relative;
+}
+
+.project-callout-label {
+  display: inline-block;
+  margin-bottom: 0.5rem;
+  text-transform: uppercase;
+  font-family: var(--font-futura-triplex-regular);
+  font-size: 0.75rem;
+  letter-spacing: 0.05em;
+}
+
+.project-callout p {
+  margin: 0;
+  font-family: var(--font-times-duplex-regular);
+  font-size: 1.0625rem;
+  line-height: 1.7;
+}
+
+/* Framed image figure */
+.project-figure-framed img,
+.project-figure-framed video {
+  border: 1px solid #000;
+  border-radius: 6px;
+}
+
+/* Narrow inline figure centered within text column */
+.project-figure-inline {
+  max-width: 55ch;
+  margin: 1.5rem auto;
+}
+
+/* Centerpiece image: large, centered, padded (not full bleed) */
+.project-figure-centerpiece {
+  max-width: 57vw;
+  margin: 3rem auto;
+  padding: 1rem;
+}
+
+.project-figure-centerpiece img,
+.project-figure-centerpiece video {
+  width: 100%;
+  height: clamp(320px, 60vh, 720px);
+  object-fit: cover;
+  object-position: center;
+  display: block;
+}
+
+.project-divider {
+  border: none;
+  border-top: 1px dotted #000;
+  margin: 5rem 0;
+}

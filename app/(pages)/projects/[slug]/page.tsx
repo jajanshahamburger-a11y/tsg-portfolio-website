@@ -1,6 +1,6 @@
 // app/(pages)/projects/[slug]/page.tsx
 import SubpageSidebar from "@/app/components/navigation/SubpageSidebar";
-import { projects } from "@/app/lib/content/projects";
+import { getProjectBySlug, getProjectSlugs } from "@/app/lib/data";
 import { notFound } from "next/navigation";
 import { projectComponentRegistry } from "@/app/components/rooms/projects/registry";
 import GenericProject from "@/app/components/rooms/projects/GenericProject";
@@ -10,7 +10,7 @@ type PageProps = {
 };
 
 export default function Page({ params }: PageProps) {
-  const project = projects.find((p) => p.slug === params.slug);
+  const project = getProjectBySlug(params.slug);
   if (!project) return notFound();
 
   const CustomComponent = projectComponentRegistry[project.slug];
@@ -30,5 +30,5 @@ export default function Page({ params }: PageProps) {
 }
 
 export function generateStaticParams() {
-  return projects.map((p) => ({ slug: p.slug }));
+  return getProjectSlugs().map((slug) => ({ slug }));
 }

@@ -1,6 +1,7 @@
 // app/components/navigation/SidebarNavigator.tsx
 import Link from "next/link";
 import { navigationData } from "@/app/lib/data";
+import { elementHref } from "@/app/lib/data";
 
 interface SidebarNavigatorProps {
   onRoomHover?: (roomId: number | null) => void;
@@ -31,11 +32,11 @@ export default function SidebarNavigator({
               <div className="pl-4">
                 {room.elements.map((element) => (
                   <div
-                    key={element.href}
+                    key={`${element.kind}:${element.slug}`}
                     className="flex justify-between items-center text-lg"
                   >
                     <Link
-                      href={element.href}
+                      href={elementHref(element)}
                       className="font-times-duplex underline decoration-dotted decoration-1 underline-offset-2"
                     >
                       {element.title}

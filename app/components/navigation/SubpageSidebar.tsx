@@ -4,6 +4,7 @@
 import Link from "next/link";
 import Floorplan from "@/app/components/rooms/landing/Floorplan";
 import { navigationData } from "@/app/lib/data";
+import { elementHref } from "@/app/lib/data";
 import React from "react";
 
 interface SubpageSidebarProps {
@@ -59,11 +60,11 @@ export default function SubpageSidebar({ roomId }: SubpageSidebarProps) {
               <div className="space-y-[0.5rem]">
                 {room.elements.map((el) => (
                   <div
-                    key={el.href}
+                    key={`${el.kind}:${el.slug}`}
                     className="flex items-baseline justify-between"
                   >
                     <Link
-                      href={el.href}
+                      href={elementHref(el)}
                       className="text-white font-times-duplex underline decoration-dotted decoration-1 underline-offset-2"
                     >
                       {el.title}
