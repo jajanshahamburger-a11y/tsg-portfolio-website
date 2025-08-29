@@ -80,7 +80,8 @@
 
 /* Media grid section */
 .project-media {
-  margin: 3rem 2rem 0;
+  margin: 3rem auto 0;
+  max-width: 57vw;
   display: grid;
   grid-template-columns: 1fr;
   gap: 1.5rem;
@@ -94,8 +95,13 @@
 .project-media img,
 .project-media video {
   width: 100%;
-  height: 200px;
+  height: 250px;
   object-fit: cover;
+}
+
+.project-media-item-tall img,
+.project-media-item-tall video {
+  height: 500px;
 }
 
 .project-media-caption {
@@ -108,7 +114,7 @@
 }
 
 /* Responsive grid for larger screens */
-@media (min-width: 768px) {
+@media (min-width: 57vw) {
   .project-media {
     grid-template-columns: 1fr 1fr;
   }
@@ -199,6 +205,13 @@
   letter-spacing: 0.03em;
 }
 
+.project-heading {
+  font-family: var(--font-times-triplex-italic);
+  font-size: 1.25rem;
+  line-height: 1.85;
+  letter-spacing: 0.03em;
+}
+
 /* Callout for important ideas */
 .project-callout {
   margin: 2rem 0;
@@ -240,7 +253,6 @@
 .project-figure-centerpiece {
   max-width: 57vw;
   margin: 3rem auto;
-  padding: 1rem;
 }
 
 .project-figure-centerpiece img,

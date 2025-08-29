@@ -8,7 +8,7 @@ export const navigationData: Room[] = [
     elements: [
       { kind: "project", slug: "say-it-back-to-me", title: "Say it Back to Me", year: 2016 },
       { kind: "project", slug: "black-power-station", title: "Black Power Station", year: 2018 },
-      { kind: "project", slug: "neither-one-nor-in-between", title: "Neither One Nor In Between", year: 2018 },
+      { kind: "project", slug: "neither-one-or-somewhere-inbetween", title: "Neither One or Somewhere In Between", year: 2018 },
       { kind: "project", slug: "salt-water-sweet-water", title: "Salt Water Sweet Water", year: 2019 },
       { kind: "project", slug: "chronotopophobias", title: "Chronotopophobias", year: 2021 },
       { kind: "project", slug: "unvessel", title: "UnVessel", year: 2021 },

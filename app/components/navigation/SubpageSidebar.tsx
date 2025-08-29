@@ -49,9 +49,9 @@ export default function SubpageSidebar({ roomId }: SubpageSidebarProps) {
             <p className="text-xl capitalize font-times-regular">
               The {meta.name.toLowerCase()}:
             </p>
-            <h2 className="text-6xl leading-none uppercase tracking-wide font-futura-light">
+            <h1 className="text-6xl leading-none uppercase tracking-wide font-futura-light">
               {meta.purpose}
-            </h2>
+            </h1>
           </div>
 
           {/* Room elements list */}

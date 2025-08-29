@@ -5,7 +5,6 @@ import "../project-styles.css";
 export default function UnVessel() {
   return (
     <article className="project-container">
-      {/* Cover image - full width with no edges */}
       <figure className="project-cover">
         <Image
           src="/projects/unvessel/cover.JPG"
