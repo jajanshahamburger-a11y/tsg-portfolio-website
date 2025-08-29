@@ -6,11 +6,12 @@ import { projectComponentRegistry } from "@/app/components/rooms/projects/regist
 import GenericProject from "@/app/components/rooms/projects/GenericProject";
 
 type PageProps = {
-  params: { slug: string };
+  params: Promise<{ slug: string }>;
 };
 
-export default function Page({ params }: PageProps) {
-  const project = getProjectBySlug(params.slug);
+export default async function Page({ params }: PageProps) {
+  const { slug } = await params;
+  const project = getProjectBySlug(slug);
   if (!project) return notFound();
 
   const CustomComponent = projectComponentRegistry[project.slug];

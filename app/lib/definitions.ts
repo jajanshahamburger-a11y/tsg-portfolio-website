@@ -6,6 +6,13 @@ export type Project = {
   year?: number;
 };
 
+export type Course = {
+  slug: string;
+  title: string;
+  year?: number;
+  description?: string;
+};
+
 export type ElementKind = "project" | "musing" | "teaching" | "page";
 
 export type RoomElement = {
