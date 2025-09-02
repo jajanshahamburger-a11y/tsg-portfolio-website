@@ -6,6 +6,13 @@ export type Project = {
   year?: number;
 };
 
+export type Musing = {
+  slug: string;
+  title: string;
+  type?: string;
+  year?: number;
+};
+
 export type Course = {
   slug: string;
   title: string;

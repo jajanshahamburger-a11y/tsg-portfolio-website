@@ -20,7 +20,7 @@ export const navigationData: Room[] = [
     id: 3,
     name: "MUSINGS",
     elements: [
-      { kind: "musing", slug: "change-is-a-place-black-landscapes", title: "Change is a Place: Black Landscapes", type: "ESSAY" },
+      { kind: "musing", slug: "change-is-a-place", title: "Change is a Place: Black Landscapes", type: "ESSAY" },
       { kind: "musing", slug: "chronotopophobias", title: "Chronotopophobias", type: "ESSAY" },
       { kind: "musing", slug: "landscrapes", title: "Landscrapes", type: "ESSAY" },
       { kind: "musing", slug: "theres-something-in-the-water", title: "There's Something In the Water", type: "ESSAY" },
@@ -74,4 +74,20 @@ export function getProjectBySlug(slug: string) {
 
 export function getProjectSlugs() {
   return getProjects().map((p) => p.slug);
+}
+
+export function getMusings() {
+  const musingsRoom = navigationData.find((r) => r.id === 3);
+  if (!musingsRoom) return [] as { slug: string; title: string; year?: number; type?: string }[];
+  return musingsRoom.elements
+    .filter((e) => e.kind === "musing")
+    .map((e) => ({ slug: e.slug, title: e.title, year: e.year, type: e.type }));
+}
+
+export function getMusingBySlug(slug: string) {
+  return getMusings().find((m) => m.slug === slug);
+}
+
+export function getMusingSlugs() {
+  return getMusings().map((m) => m.slug);
 }
