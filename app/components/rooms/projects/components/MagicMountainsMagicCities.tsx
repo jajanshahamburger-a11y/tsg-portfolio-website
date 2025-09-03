@@ -1,27 +1,29 @@
 // app/components/rooms/projects/MagicMountainsMagicCities.tsx
-import Image from "next/image";
+import SmartImage from "@/app/components/ui/SmartImage";
+import Figure from "@/app/components/typography/Figure";
+import MediaGrid from "@/app/components/typography/MediaGrid";
 import "../project-styles.css";
 
 export default function MagicMountainsMagicCities() {
   return (
     <article className="project-container">
-      <figure className="project-cover">
-        <Image
+      <Figure cover>
+        <SmartImage
           src="/projects/magic-mountains-magic-cities/cover.jpeg"
           alt="Magic Mountains Magic Cities cover"
           width={1920}
           height={1080}
         />
-      </figure>
+      </Figure>
       <div className="project-title">
         <h1>
           Magic Mountains Magic Cities{" "}
           <span className="project-year">2023</span>
         </h1>
       </div>
-      <div className="project-media">
+      <MediaGrid>
         <figure className="project-media-item">
-          <Image
+          <SmartImage
             src="/projects/magic-mountains-magic-cities/mg-1.1.jpeg"
             alt="Magic Mountains Magic Cities image 1"
             width={1920}
@@ -30,7 +32,7 @@ export default function MagicMountainsMagicCities() {
           <figcaption className="project-media-caption"> image 1 </figcaption>
         </figure>
         <figure className="project-media-item">
-          <Image
+          <SmartImage
             src="/projects/magic-mountains-magic-cities/mg-1.2.jpeg"
             alt="Magic Mountains Magic Cities image 1"
             width={1920}
@@ -39,7 +41,7 @@ export default function MagicMountainsMagicCities() {
           <figcaption className="project-media-caption"> image 2 </figcaption>
         </figure>
         <figure className="project-media-item">
-          <Image
+          <SmartImage
             src="/projects/magic-mountains-magic-cities/mg-1.3.jpeg"
             alt="Magic Mountains Magic Cities image 1"
             width={1920}
@@ -48,7 +50,7 @@ export default function MagicMountainsMagicCities() {
           <figcaption className="project-media-caption"> image 3 </figcaption>
         </figure>
         <figure className="project-media-item">
-          <Image
+          <SmartImage
             src="/projects/magic-mountains-magic-cities/mg-1.4.jpeg"
             alt="Magic Mountains Magic Cities image 1"
             width={1920}
@@ -56,8 +58,8 @@ export default function MagicMountainsMagicCities() {
           />
           <figcaption className="project-media-caption"> image 4 </figcaption>
         </figure>
-      </div>
-      <div className="project-body">
+      </MediaGrid>
+      <div className="project-body prose prose-invert max-w-none">
         <p>
           My mother and I grew up in the same house, my grandmother's house, in
           Fairfield, Alabama adjacent to Birmingham. I never knew my
@@ -73,9 +75,9 @@ export default function MagicMountainsMagicCities() {
           grandparents and elders built and shaped together.
         </p>
       </div>
-      <div className="project-media">
+      <MediaGrid>
         <figure className="project-media-item-tall">
-          <Image
+          <SmartImage
             src="/projects/magic-mountains-magic-cities/mg-4.1.jpeg"
             alt="Magic Mountains Magic Cities image 1"
             width={1920}
@@ -84,7 +86,7 @@ export default function MagicMountainsMagicCities() {
           <figcaption className="project-media-caption"> image 1 </figcaption>
         </figure>
         <figure className="project-media-item-tall">
-          <Image
+          <SmartImage
             src="/projects/magic-mountains-magic-cities/mg-4.2.jpeg"
             alt="Magic Mountains Magic Cities image 1"
             width={1920}
@@ -93,7 +95,7 @@ export default function MagicMountainsMagicCities() {
           <figcaption className="project-media-caption"> image 2 </figcaption>
         </figure>
         <figure className="project-media-item-tall">
-          <Image
+          <SmartImage
             src="/projects/magic-mountains-magic-cities/mg-4.3.jpeg"
             alt="Magic Mountains Magic Cities image 1"
             width={1920}
@@ -102,7 +104,7 @@ export default function MagicMountainsMagicCities() {
           <figcaption className="project-media-caption"> image 3 </figcaption>
         </figure>
         <figure className="project-media-item-tall ">
-          <Image
+          <SmartImage
             src="/projects/magic-mountains-magic-cities/mg-4.4.jpeg"
             alt="Magic Mountains Magic Cities image 1"
             width={1920}
@@ -110,8 +112,8 @@ export default function MagicMountainsMagicCities() {
           />
           <figcaption className="project-media-caption"> image 4 </figcaption>
         </figure>
-      </div>
-      <div className="project-body">
+      </MediaGrid>
+      <div className="project-body prose prose-invert max-w-none">
         <p>
           Magic City, abra cadabra, a slight of hand. The close proximity of
           Birmingham is important to the story. Birmingham is called the 'magic
@@ -121,20 +123,17 @@ export default function MagicMountainsMagicCities() {
           emergence of a Black landscape, our Black landscape.
         </p>
       </div>
-      <div className="project-figure-centerpiece">
-        <Image
+      <Figure caption="speak to the rock">
+        <SmartImage
           src="/projects/magic-mountains-magic-cities/speak-to-the-rock.jpeg"
           alt="Magic Mountains Magic Cities image 1"
           width={1920}
           height={1080}
         />
-        <figcaption className="project-media-caption">
-          speak to the rock
-        </figcaption>
-      </div>
-      <div className="project-media">
+      </Figure>
+      <MediaGrid>
         <figure className="project-media-item">
-          <Image
+          <SmartImage
             src="/projects/magic-mountains-magic-cities/mg-2.1.jpeg"
             alt="Magic Mountains Magic Cities image 1"
             width={1920}
@@ -143,7 +142,7 @@ export default function MagicMountainsMagicCities() {
           <figcaption className="project-media-caption"> image 1 </figcaption>
         </figure>
         <figure className="project-media-item">
-          <Image
+          <SmartImage
             src="/projects/magic-mountains-magic-cities/mg-2.2.jpeg"
             alt="Magic Mountains Magic Cities image 1"
             width={1920}
@@ -152,7 +151,7 @@ export default function MagicMountainsMagicCities() {
           <figcaption className="project-media-caption"> image 2 </figcaption>
         </figure>
         <figure className="project-media-item">
-          <Image
+          <SmartImage
             src="/projects/magic-mountains-magic-cities/mg-2.3.jpeg"
             alt="Magic Mountains Magic Cities image 1"
             width={1920}
@@ -161,7 +160,7 @@ export default function MagicMountainsMagicCities() {
           <figcaption className="project-media-caption"> image 3 </figcaption>
         </figure>
         <figure className="project-media-item">
-          <Image
+          <SmartImage
             src="/projects/magic-mountains-magic-cities/mg-2.4.jpeg"
             alt="Magic Mountains Magic Cities image 1"
             width={1920}
@@ -169,8 +168,8 @@ export default function MagicMountainsMagicCities() {
           />
           <figcaption className="project-media-caption"> image 4 </figcaption>
         </figure>
-      </div>
-      <div className="project-body">
+      </MediaGrid>
+      <div className="project-body prose prose-invert max-w-none">
         <p>
           In this project as in others, I have tried to engage the problem of
           photography, thinking about the camera, the lens, and this idea about
@@ -184,9 +183,9 @@ export default function MagicMountainsMagicCities() {
           thing, can it, does it resist?
         </p>
       </div>
-      <div className="project-media">
+      <MediaGrid>
         <figure className="project-media-item">
-          <Image
+          <SmartImage
             src="/projects/magic-mountains-magic-cities/mg-3.1.jpeg"
             alt="Magic Mountains Magic Cities image 1"
             width={1920}
@@ -195,7 +194,7 @@ export default function MagicMountainsMagicCities() {
           <figcaption className="project-media-caption"> image 1 </figcaption>
         </figure>
         <figure className="project-media-item">
-          <Image
+          <SmartImage
             src="/projects/magic-mountains-magic-cities/mg-3.2.jpeg"
             alt="Magic Mountains Magic Cities image 1"
             width={1920}
@@ -204,7 +203,7 @@ export default function MagicMountainsMagicCities() {
           <figcaption className="project-media-caption"> image 2 </figcaption>
         </figure>
         <figure className="project-media-item">
-          <Image
+          <SmartImage
             src="/projects/magic-mountains-magic-cities/mg-3.3.jpeg"
             alt="Magic Mountains Magic Cities image 1"
             width={1920}
@@ -213,7 +212,7 @@ export default function MagicMountainsMagicCities() {
           <figcaption className="project-media-caption"> image 3 </figcaption>
         </figure>
         <figure className="project-media-item">
-          <Image
+          <SmartImage
             src="/projects/magic-mountains-magic-cities/mg-3.4.jpeg"
             alt="Magic Mountains Magic Cities image 1"
             width={1920}
@@ -221,7 +220,7 @@ export default function MagicMountainsMagicCities() {
           />
           <figcaption className="project-media-caption"> image 4 </figcaption>
         </figure>
-      </div>
+      </MediaGrid>
     </article>
   );
 }

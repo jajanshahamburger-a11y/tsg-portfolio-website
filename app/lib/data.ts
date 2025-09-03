@@ -1,45 +1,36 @@
 // app/lib/data.ts
 import { Room, RoomElement } from "./definitions";
+import { projects } from "./content/projects";
+import { musings } from "./content/musings";
+import { courses } from "./content/teaching";
+import { aboutItems } from "./content/about";
+import { contactItems } from "./content/contact";
 
 export const navigationData: Room[] = [
   {
     id: 2,
     name: "PROJECTS",
-    elements: [
-      { kind: "project", slug: "say-it-back-to-me", title: "Say it Back to Me", year: 2016 },
-      { kind: "project", slug: "black-power-station", title: "Black Power Station", year: 2018 },
-      { kind: "project", slug: "neither-one-or-somewhere-inbetween", title: "Neither One or Somewhere In Between", year: 2018 },
-      { kind: "project", slug: "salt-water-sweet-water", title: "Salt Water Sweet Water", year: 2019 },
-      { kind: "project", slug: "chronotopophobias", title: "Chronotopophobias", year: 2021 },
-      { kind: "project", slug: "unvessel", title: "UnVessel", year: 2021 },
-      { kind: "project", slug: "dark-and-perfect-memory", title: "Dark and Perfect Memory", year: 2022 },
-      { kind: "project", slug: "magic-mountains-magic-cities", title: "Magic Mountains Magic Cities", year: 2023 },
-    ],
+    elements: projects.map((p) => ({ kind: "project", slug: p.slug, title: p.title, year: p.year })),
   },
   {
     id: 3,
     name: "MUSINGS",
-    elements: [
-      { kind: "musing", slug: "change-is-a-place", title: "Change is a Place: Black Landscapes", type: "ESSAY" },
-      { kind: "musing", slug: "chronotopophobias", title: "Chronotopophobias", type: "ESSAY" },
-      { kind: "musing", slug: "landscrapes", title: "Landscrapes", type: "ESSAY" },
-      { kind: "musing", slug: "theres-something-in-the-water", title: "There's Something In the Water", type: "ESSAY" },
-    ],
+    elements: musings.map((m) => ({ kind: "musing", slug: m.slug, title: m.title, year: m.year, type: m.type })),
   },
   {
     id: 4,
     name: "ABOUT",
-    elements: [],
+    elements: aboutItems.map((a) => ({ kind: "page", slug: `about/${a.slug}`, title: a.title })),
   },
   {
     id: 5,
     name: "TEACHING",
-    elements: [],
+    elements: courses.map((c) => ({ kind: "teaching", slug: c.slug, title: c.title, year: c.year })),
   },
   {
     id: 6,
     name: "CONTACT",
-    elements: [],
+    elements: contactItems.map((c) => ({ kind: "page", slug: `contact/${c.slug}`, title: c.title })),
   },
 ];
 
@@ -61,11 +52,7 @@ export function elementHref(el: RoomElement): string {
 
 // --- Derived getters ---
 export function getProjects() {
-  const projectsRoom = navigationData.find((r) => r.id === 2);
-  if (!projectsRoom) return [] as { slug: string; title: string; year?: number }[];
-  return projectsRoom.elements
-    .filter((e) => e.kind === "project")
-    .map((e) => ({ slug: e.slug, title: e.title, year: e.year }));
+  return projects.map((p) => ({ slug: p.slug, title: p.title, year: p.year }));
 }
 
 export function getProjectBySlug(slug: string) {
@@ -77,11 +64,7 @@ export function getProjectSlugs() {
 }
 
 export function getMusings() {
-  const musingsRoom = navigationData.find((r) => r.id === 3);
-  if (!musingsRoom) return [] as { slug: string; title: string; year?: number; type?: string }[];
-  return musingsRoom.elements
-    .filter((e) => e.kind === "musing")
-    .map((e) => ({ slug: e.slug, title: e.title, year: e.year, type: e.type }));
+  return musings.map((m) => ({ slug: m.slug, title: m.title, year: m.year, type: m.type }));
 }
 
 export function getMusingBySlug(slug: string) {
@@ -90,4 +73,25 @@ export function getMusingBySlug(slug: string) {
 
 export function getMusingSlugs() {
   return getMusings().map((m) => m.slug);
+}
+
+// ABOUT
+export function getAboutItems() {
+  return aboutItems;
+}
+
+// TEACHING
+export function getCourses() {
+  return courses.map((c) => ({ slug: c.slug, title: c.title, year: c.year, component: c.component }));
+}
+export function getCourseBySlug(slug: string) {
+  return courses.find((c) => c.slug === slug);
+}
+export function getCourseSlugs() {
+  return courses.map((c) => c.slug);
+}
+
+// CONTACT
+export function getContactItems() {
+  return contactItems;
 }

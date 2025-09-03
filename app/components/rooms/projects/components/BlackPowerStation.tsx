@@ -1,5 +1,5 @@
 // app/components/rooms/projects/BlackPowerStation.tsx
-import Image from "next/image";
+import SmartImage from "@/app/components/ui/SmartImage";
 import "../project-styles.css";
 
 export default function BlackPowerStation() {

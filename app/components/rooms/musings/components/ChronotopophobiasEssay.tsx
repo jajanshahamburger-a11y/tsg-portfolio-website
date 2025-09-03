@@ -1,35 +1,34 @@
 // app/components/rooms/musings/components/ChronotopophobiasEssay.tsx
-import Image from "next/image";
+import SmartImage from "@/app/components/ui/SmartImage";
+import Figure from "@/app/components/typography/Figure";
+import Quote from "@/app/components/typography/Quote";
+import MediaGrid from "@/app/components/typography/MediaGrid";
 import "../musing-styles.css";
 
 export default function ChronotopophobiasEssay() {
   return (
     <article className="musing-container">
-      <figure className="musing-cover">
-        <Image
+      <Figure
+        cover
+        caption={"Image caption: From the Chronotopophobias Series by Tia-Simone Gardner, derived from the White Toothbrush Drill, Fairfield, Alabama. May 19. Photograph. Retrieved from the Library of Congress, "
+          .concat("\u00A0")
+          .concat("www.loc.gov/item/2005688941/")}
+      >
+        <SmartImage
           src="/musings/chronotopophobias/7.jpeg"
           alt="Chronotopophobias image 7"
           width={836}
           height={326}
           priority
         />
-        <figcaption className="musing-caption">
-          Image caption: From the Chronotopophobias Series by Tia-Simone
-          Gardner, derived from the White Toothbrush Drill, Fairfield, Alabama.
-          May 19. Photograph. Retrieved from the Library of Congress,{" "}
-          <a href="https://www.loc.gov/item/2005688941/">
-            www.loc.gov/item/2005688941/
-          </a>
-          .
-        </figcaption>
-      </figure>
+      </Figure>
 
       <div className="musing-title">
         <p className="musing-meta">Essay ⋅ 2025</p>
         <h1>Chronotopophobias</h1>
       </div>
 
-      <div className="musing-body">
+      <div className="musing-body prose max-w-none">
         <div className="musing-callout">
           <h2 className="musing-callout-label">Prologue</h2>
           <p>
@@ -172,9 +171,9 @@ export default function ChronotopophobiasEssay() {
           disordering.
         </p>
       </div>
-      <div className="musing-media">
+      <MediaGrid>
         <figure className="musing-media-item">
-          <Image
+          <SmartImage
             src="/musings/chronotopophobias/1.jpeg"
             alt="Chronotopophobias image 1"
             width={1920}
@@ -182,7 +181,7 @@ export default function ChronotopophobiasEssay() {
           />
         </figure>
         <figure className="musing-media-item">
-          <Image
+          <SmartImage
             src="/musings/chronotopophobias/2.jpeg"
             alt="Chronotopophobias image 2"
             width={1920}
@@ -195,7 +194,7 @@ export default function ChronotopophobiasEssay() {
           drone video above Fairfield, Alabama, January 2020. Videography by J.
           Whitson.
         </figcaption>
-      </div>
+      </MediaGrid>
       <div className="musing-body">
         <p>
           A man-made natural barrier. <br /> <br />A street foreclosed at a
@@ -303,18 +302,14 @@ export default function ChronotopophobiasEssay() {
           of the city.
         </p>
       </div>
-      <figure className="musing-figure-centerpiece">
-        <Image
+      <Figure caption="Walker family and members of Galilee Baptist Church blessing their newly built home in Fairfield, Alabama c. 1958.">
+        <SmartImage
           src="/musings/chronotopophobias/3.jpeg"
           alt="Chronotopophobias image 3"
           width={891}
           height={679}
         />
-        <figcaption className="musing-caption">
-          Walker family and members of Galilee Baptist Church blessing their
-          newly built home in Fairfield, Alabama c. 1958.
-        </figcaption>
-      </figure>
+      </Figure>
       <div className="musing-body">
         <p className="musing-quote">
           “The provisions made in the general town plan for beauty, convenience
@@ -338,19 +333,17 @@ export default function ChronotopophobiasEssay() {
           Belwood.
         </p>
       </div>
-      <figure className="musing-figure-centerpiece-wide">
-        <Image
+      <Figure
+        align="wide"
+        caption="From the Chronotopophobias Series by Tia-Simone Gardner, stills from drone video above Fairfield, Alabama, January 2020. Videography by J. Whitson."
+      >
+        <SmartImage
           src="/musings/chronotopophobias/4.jpeg"
           alt="Chronotopophobias image 4"
           width={977}
           height={202}
         />
-        <figcaption className="musing-caption">
-          From the Chronotopophobias Series by Tia-Simone Gardner, stills from
-          drone video above Fairfield, Alabama, January 2020. Videography by J.
-          Whitson.
-        </figcaption>
-      </figure>
+      </Figure>
       <div className="musing-body">
         {" "}
         <p>
@@ -457,19 +450,14 @@ export default function ChronotopophobiasEssay() {
           distance the material barrier comes into view.
         </p>
       </div>
-      <div className="musing-figure-centerpiece">
-        <Image
+      <Figure caption="From the Chronotopophobias Series by Tia-Simone Gardner, stills from drone video above Fairfield, Alabama, January 2020. Videography by J. Whitson.">
+        <SmartImage
           src="/musings/chronotopophobias/5.jpeg"
           alt="Chronotopophobias image 5"
           width={977}
           height={547}
         />
-        <figcaption className="musing-caption">
-          From the Chronotopophobias Series by Tia-Simone Gardner, stills from
-          drone video above Fairfield, Alabama, January 2020. Videography by J.
-          Whitson.
-        </figcaption>
-      </div>
+      </Figure>
       <div className="musing-body">
         <p>
           I have been living in Tulsa, Oklahoma, for the last few months.

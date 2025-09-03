@@ -30,6 +30,10 @@ body {
   font-family: var(--font-futura-triplex-regular), Arial, Helvetica, sans-serif;
 }
 
+/* Image loading helpers */
+.img-fade-enter { opacity: 0; }
+.img-fade-enter-active { opacity: 1; transition: opacity 500ms ease; }
+
 h2 {
   font-family: var(--font-times-triplex-italic);
   margin-left: 1.5rem;

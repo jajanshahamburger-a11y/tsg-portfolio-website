@@ -1,22 +1,23 @@
 // app/components/rooms/projects/UnVessel.tsx
-import Image from "next/image";
+import SmartImage from "@/app/components/ui/SmartImage";
+import Section from "@/app/components/typography/Section";
+import Figure from "@/app/components/typography/Figure";
+import Quote from "@/app/components/typography/Quote";
+import MediaGrid from "@/app/components/typography/MediaGrid";
 import "../project-styles.css";
 
 export default function UnVessel() {
   return (
     <article className="project-container">
-      <figure className="project-cover">
-        <Image
+      <Figure cover caption="camera obscura on the mississippi">
+        <SmartImage
           src="/projects/unvessel/cover.JPG"
           alt="UnVessel cover"
           width={1920}
           height={1080}
           priority
         />
-        <figcaption className="project-caption">
-          camera obscura on the mississippi
-        </figcaption>
-      </figure>
+      </Figure>
       {/* Title / Year in rounded box below cover */}
       <div className="project-title">
         <h1>
@@ -24,7 +25,7 @@ export default function UnVessel() {
         </h1>
       </div>
       {/* Body */}
-      <div className="project-body">
+      <div className="project-body prose prose-invert max-w-none">
         <p>
           This project is an experimental site-based work that looks at the
           relationship between Blackness and the river. The work brings together
@@ -48,14 +49,11 @@ export default function UnVessel() {
           legible who place is being made and unmade for and what narratives are
           needed to support these processes.
         </p>{" "}
-        <div className="project-quote">
-          <p className="project-quote-text">
-            “If space is rather a simultaneity of stories-so-far, then places
-            are collections of those stories, articulations within the wider
-            power-geometries of space.”
-          </p>
-          <div className="project-quote-cite"> Geographer Doreen Massey</div>
-        </div>
+        <Quote cite="Geographer Doreen Massey">
+          “If space is rather a simultaneity of stories-so-far, then places are
+          collections of those stories, articulations within the wider
+          power-geometries of space.”
+        </Quote>
         <p>
           {" "}
           Place then could, of course, be considered a matter of scale and a
@@ -81,18 +79,15 @@ export default function UnVessel() {
         </div>
       </div>
       {/* Centerpiece image */}
-      <figure className="project-figure-centerpiece">
-        <Image
+      <Figure caption="Floating Camera Obscura on a Cloudy Day">
+        <SmartImage
           src="/projects/unvessel/cloudyday.JPG"
           alt="UnVessel on a cloudy day"
           width={1600}
           height={1067}
         />
-        <figcaption className="project-caption">
-          Floating Camera Obscura on a Cloudy Day
-        </figcaption>
-      </figure>
-      <div className="project-body">
+      </Figure>
+      <div className="project-body prose prose-invert max-w-none">
         <p>
           I worked with New Orleans photographer David Armentor and Houston
           based fabricator Patrick Renner to build a mobile camera obscura that
@@ -103,9 +98,9 @@ export default function UnVessel() {
           on to a given surface.{" "}
         </p>{" "}
       </div>
-      <section className="project-media">
+      <MediaGrid>
         <figure>
-          <Image
+          <SmartImage
             src="/projects/unvessel/cameraobscura.JPG"
             alt="Camera obscura diagram"
             width={1600}
@@ -116,7 +111,7 @@ export default function UnVessel() {
           </figcaption>
         </figure>
         <figure>
-          <Image
+          <SmartImage
             src="/projects/unvessel/render.JPG"
             alt="3d render of floating camera obscura"
             width={1600}
@@ -126,7 +121,7 @@ export default function UnVessel() {
             3d render of floating camera obscura
           </figcaption>
         </figure>
-      </section>
+      </MediaGrid>
       <div className="project-body">
         <p>
           As a surveillance device it reduces the world that we might ordinarily

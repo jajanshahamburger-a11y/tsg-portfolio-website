@@ -1,23 +1,25 @@
-import Image from "next/image";
+import SmartImage from "@/app/components/ui/SmartImage";
+import Figure from "@/app/components/typography/Figure";
+import Callout from "@/app/components/typography/Callout";
 import "../musing-styles.css";
 
 export default function ChangeIsAPlace() {
   return (
     <article className="musing-container">
-      <figure className="musing-cover">
-        <Image
+      <Figure cover>
+        <SmartImage
           src="/musings/change-is-a-place/1.jpeg"
           alt="Change is a Place: Black Landscapes"
           width={1080}
           height={1920}
         />
-      </figure>
+      </Figure>
       <div className="musing-title">
         <p className="musing-meta">Essay ⋅ 2025</p>
         <h1>Change is a Place: Black Landscapes</h1>
       </div>
-      <div className="musing-body">
-        <div className="musing-callout">
+      <div className="musing-body prose max-w-none">
+        <Callout>
           <p className="musing-quote-text">
             {" "}
             “All that you touch you Change.
@@ -28,9 +30,9 @@ export default function ChangeIsAPlace() {
           <div className="musing-quote-cite">
             — Octavia Butler, <i>Parable of the Sower</i>
           </div>
-        </div>
+        </Callout>
       </div>
-      <div className="musing-body">
+      <div className="musing-body prose max-w-none">
         <p>
           <i>When was the last time you went home? </i>
           <br /> <br /> I currently live in Saint Paul, Minnesota but it is hard
@@ -72,15 +74,15 @@ export default function ChangeIsAPlace() {
           “green space.”
         </p>{" "}
       </div>
-      <figure className="musing-figure-centerpiece">
-        <Image
+      <Figure>
+        <SmartImage
           src="/musings/change-is-a-place/2.jpeg"
           alt="Change is a Place: Black Landscapes"
           width={1080}
           height={1920}
         />
-      </figure>
-      <div className="musing-body">
+      </Figure>
+      <div className="musing-body prose max-w-none">
         <p>
           I suppose Fairfield is a green space, but I want to claim it also as a
           Black place, not separate from a very literal form of environmental

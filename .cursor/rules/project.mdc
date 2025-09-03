@@ -13,22 +13,5 @@ On the ground floor, the subsections will look quite similar to each other (exce
 
 The rooms of the ground floor are the following: 
 
-- 1. The Porch (The Landing Page) (fill: #6f00ff) 
-This is where users will start: it will feature the floorplan of the ground floor and a list of all subsections (rooms) and their featured elements.
-
-- 2. The Driveway (Projects) (fill: #00fff8)
-The featured elements for the projects page will be a little more complex, as each project on the page will have different stylistic structures and elements (images, audio, video, text, etc). It might make sense for each of the projects to be a separate component with unique code.
-
-- 3. The Garage (Musings) (fill: #ffb000)
-The featured elements for the musings page will be quite similar to an "essays" page for example. the client here will only need to feature text, and perhaps an image or two. it should be easy to implement footnotes and references. if the client wants to feature something more complex, it should be easy to make a musing into a component, similar to how the projects are implemented.
-
-- 4. The Living Room (About) (fill: red)
-This will be a simple page with only two featured elements: a sub page with an image + bio, and a sub page with a cv pdf.
-
-- 5. The Kitchen (Teaching) (fill: #ff00cf)
-This section will be similar to the projects page, as it will feature courses with unique elements.
-
-- 6. The Bedroom (Contact) (fill: #83ff00)
-This will quite simple, and the client will not need to edit it.
 
 The client will not need to edit the floorplan, or the organization, but when it comes to the elements within the subsections, it will need to a little more accessible for people who are not familiar with the codebase.

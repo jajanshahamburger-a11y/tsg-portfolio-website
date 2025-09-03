@@ -1,21 +1,22 @@
 // app/components/rooms/projects/SayItBackToMe.tsx
-import Image from "next/image";
+import SmartImage from "@/app/components/ui/SmartImage";
+import Figure from "@/app/components/typography/Figure";
+import MediaGrid from "@/app/components/typography/MediaGrid";
 import "../project-styles.css";
 
 export default function SayItBackToMe() {
   return (
     <article className="project-container">
       {/* Cover image */}
-      <figure className="project-cover">
-        <Image
+      <Figure cover caption="say it back to me">
+        <SmartImage
           src="/projects/say-it-back-to-me/cover.jpg"
           alt="Say It Back to Me cover"
           width={1920}
           height={1080}
           priority
         />
-        <figcaption className="project-caption">say it back to me</figcaption>
-      </figure>
+      </Figure>
 
       {/* Title box */}
       <div className="project-title">
@@ -25,7 +26,7 @@ export default function SayItBackToMe() {
       </div>
 
       {/* Body */}
-      <div className="project-body">
+      <div className="project-body prose prose-invert max-w-none">
         <p>
           Introductory text for the project. Replace this with the real
           narrative, context, and details. Keep paragraphs succinct for
@@ -41,20 +42,19 @@ export default function SayItBackToMe() {
       </div>
 
       {/* Optional centerpiece image */}
-      <figure className="project-figure-centerpiece">
-        <Image
+      <Figure caption="Centerpiece caption">
+        <SmartImage
           src="/projects/say-it-back-to-me/centerpiece.jpg"
           alt="Say It Back to Me centerpiece"
           width={1600}
           height={1067}
         />
-        <figcaption className="project-caption">Centerpiece caption</figcaption>
-      </figure>
+      </Figure>
 
       {/* Media grid */}
-      <section className="project-media">
+      <MediaGrid>
         <figure className="project-figure-framed">
-          <Image
+          <SmartImage
             src="/projects/say-it-back-to-me/image-1.jpg"
             alt="Work still"
             width={1600}
@@ -64,7 +64,7 @@ export default function SayItBackToMe() {
         </figure>
 
         <figure>
-          <Image
+          <SmartImage
             src="/projects/say-it-back-to-me/image-2.jpg"
             alt="Work still two"
             width={1600}
@@ -81,7 +81,7 @@ export default function SayItBackToMe() {
           />
           <figcaption className="project-caption">Video excerpt</figcaption>
         </figure>
-      </section>
+      </MediaGrid>
     </article>
   );
 }
