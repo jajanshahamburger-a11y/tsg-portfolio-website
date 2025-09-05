@@ -24,7 +24,7 @@ export default function SaltWaterSweetWater() {
           Salt Water Sweet Water <span className="project-year">2019</span>
         </h1>
       </div>
-      <div className="project-body prose prose-invert max-w-none">
+      <div className="project-body prose max-w-none">
         <p>
           This work grew out of another project, “There’s Something in the
           Water.” I wanted to float a camera down the Mississippi River.

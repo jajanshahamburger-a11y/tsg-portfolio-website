@@ -14,10 +14,10 @@ export default function ChangeIsAPlace() {
           height={1920}
         />
       </Figure>
-      <div className="musing-title">
+      <header className="musing-header">
         <p className="musing-meta">Essay ⋅ 2025</p>
-        <h1>Change is a Place: Black Landscapes</h1>
-      </div>
+        <h1 className="musing-title">Change is a Place: Black Landscapes</h1>
+      </header>
       <div className="musing-body prose max-w-none">
         <Callout>
           <p className="musing-quote-text">

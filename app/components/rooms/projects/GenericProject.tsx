@@ -7,7 +7,7 @@ type GenericProjectProps = {
 
 export default function GenericProject({ project }: GenericProjectProps) {
   return (
-    <article className="prose prose-invert max-w-none">
+    <article className="prose max-w-none">
       <h1 className="font-futura-light uppercase tracking-wide text-4xl mb-2">
         {project.title}
       </h1>

@@ -1,13 +1,7 @@
-/* musing Page Styles - Easily replicatable across all musing pages */
+/* Musing Page Styles - Specific to Musings */
+@import url("../../../styles/editorial.css");
 
-/* Main musing container */
-.musing-container {
-  max-width: none;
-  margin: 0;
-  padding: 0;
-}
-
-/* Header: left-aligned, no box, simple spacing */
+/* Header: left-aligned, simple spacing */
 .musing-header {
   margin: 2rem 2rem 1rem 2rem;
 }
@@ -39,7 +33,7 @@
 }
 
 .musing-caption {
-  color: #6b7280;
+  color: var(--color-text-muted);
   text-transform: uppercase;
   font-size: 0.875rem;
   line-height: 1.1;
@@ -51,48 +45,25 @@
 }
 
 .musing-caption a {
-  color: rgba(0, 0, 0, 0.6);
-  
+  color: var(--color-text-muted);
   text-decoration: underline;
   text-decoration-style: dotted;
 }
 
 .musing-caption a:visited {
-  color: rgba(0, 0, 0, 0.8);
+  color: var(--color-text-muted-stronger);
 }
 
 .musing-caption a:hover {
-  color: rgba(0, 0, 0, 0.8);
+  color: var(--color-text-muted-stronger);
 }
 
 .musing-caption a:active {
-  color: rgba(0, 0, 0, 0.8);
+  color: var(--color-text-muted-stronger);
 }
 
 .musing-caption a:hover {
-  color: rgba(0, 0, 0, 0.8);
-}
-
-/* musing body text */
-.musing-body {
-  max-width: 80ch;
-  margin: 2.5rem auto 0;
-  padding: 0 2rem;
-}
-
-.musing-body p {
-  font-family: var(--font-times-duplex-regular);
-  font-size: 1.125rem;
-  line-height: 1.75;
-}
-
-/* Media grid section */
-.musing-media {
-  margin: 3rem auto 0;
-  max-width: 57vw;
-  display: grid;
-  grid-template-columns: 1fr;
-  gap: 1.5rem;
+  color: var(--color-text-muted-stronger);
 }
 
 /* Global caption for the entire media grid */
@@ -108,99 +79,10 @@
 }
 
 /* Media grid items */
-.musing-media figure {
-  margin: 0;
-}
-
-.musing-media img,
-.musing-media video {
-  width: 100%;
-  height: 250px;
-  object-fit: cover;
-}
-
-.musing-media-item-tall img,
-.musing-media-item-tall video {
-  height: 500px;
-}
-
-.musing-media-caption {
-  margin-top: 0.5rem;
-  font-size: 0.75rem;
-  color: rgba(0, 0, 0, 0.6);
-  font-family: var(--font-futura-triplex-regular);
-  text-transform: uppercase;
-  letter-spacing: 0.05em;
-}
-
-/* Responsive grid for larger screens */
-@media (min-width: 57vw) {
-  .musing-media {
-    grid-template-columns: 1fr 1fr;
-  }
-}
-
-/* Utility classes for flexible layouts */
-.musing-media-single {
-  grid-column: 1 / -1;
-}
-
-.musing-media-wide {
-  grid-column: 1 / -1;
-}
-
-.musing-media-left {
-  grid-column: 1 / 2;
-}
-
-.musing-media-right {
-  grid-column: 2 / 3;
-}
-
-/* Spacing utilities */
-.musing-section {
-  margin-top: 3rem;
-}
-
-.musing-section-small {
-  margin-top: 1.5rem;
-}
-
-.musing-section-large {
-  margin-top: 4rem;
-}
-
-/* Text utilities */
-.musing-text-large {
-  font-size: 1.25rem;
-  line-height: 1.8;
-}
-
-.musing-text-small {
-  font-size: 1rem;
-  line-height: 1.6;
-}
-
-.musing-text-center {
-  text-align: center;
-}
-
-.musing-text-left {
-  text-align: left;
-}
-
-.musing-text-right {
-  text-align: right;
-}
 
 /* --- New: Editorial styles for quotes, callouts, and images --- */
 
 /* Block quote with thin rules and generous line-height */
-.musing-quote {
-  margin: 0.5rem 0;
-  padding: 1.25rem 1.5rem;
-}
-
 .musing-quote-centered {
   display: flex;
   justify-content: center;
@@ -212,57 +94,9 @@
 
 }
 
-.musing-quote-text {
-  font-size: 1.25rem;
-  line-height: 1.85;
-  font-style: italic;
-}
-
-.musing-quote-cite {
-  margin-top: 0.75rem;
-  text-transform: uppercase;
-  font-family: var(--font-futura-triplex-regular);
-  font-size: 0.875rem;
-  letter-spacing: 0.03em;
-}
-
-.musing-heading {
-  font-family: var(--font-times-triplex-italic);
-  font-size: 1.25rem;
-  line-height: 1.85;
-  letter-spacing: 0.03em;
-}
-
 /* Callout for important ideas */
-.musing-callout {
-  margin: 2rem 0;
-  padding: 2rem 2rem;
-  border: 1px dotted #000;
-  position: relative;
-}
-
-.musing-callout-label {
-  display: inline-block;
-  margin-bottom: 0.5rem;
-  text-transform: uppercase;
-  font-family: var(--font-futura-triplex-regular);
-  font-size: 0.75rem;
-  letter-spacing: 0.05em;
-}
-
-.musing-callout p {
-  margin: 0;
-  font-family: var(--font-times-duplex-regular);
-  font-size: 1.0625rem;
-  line-height: 1.7;
-}
 
 /* Framed image figure */
-.musing-figure-framed img,
-.musing-figure-framed video {
-  border: 1px solid #000;
-  border-radius: 6px;
-}
 
 /* Narrow inline figure centered within text column */
 .musing-figure-inline {
@@ -271,19 +105,6 @@
 }
 
 /* Centerpiece image: large, centered, padded (not full bleed) */
-.musing-figure-centerpiece {
-  max-width: 57vw;
-  margin: 3rem auto;
-}
-
-.musing-figure-centerpiece img,
-.musing-figure-centerpiece video {
-  width: 100%;
-  height: clamp(320px, 60vh, 720px);
-  object-fit: cover;
-  object-position: center;
-  display: block;
-}
 
 /* Wide panoramic centerpiece image */
 .musing-figure-centerpiece-wide {
@@ -301,8 +122,4 @@
 }
 
 
-.musing-divider {
-  border: none;
-  border-top: 1px dotted #000;
-  margin: 5rem 0;
-}
+

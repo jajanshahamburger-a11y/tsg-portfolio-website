@@ -21,7 +21,7 @@ export default function Chronotopophobias() {
           Chronotopophobias <span className="project-year">2021</span>
         </h1>
       </div>
-      <div className="project-body prose prose-invert max-w-none">
+      <div className="project-body prose max-w-none">
         <h2 className="project-heading"> ☞ Early Text</h2>
         <p>
           I grew up on a street that abruptly ended in a greenish blockade of
@@ -88,7 +88,7 @@ export default function Chronotopophobias() {
           <figcaption className="project-media-caption">image 4</figcaption>
         </figure>
       </MediaGrid>
-      <div className="project-body prose prose-invert max-w-none">
+      <div className="project-body prose max-w-none">
         <p>
           There are many parts of the San Francisco landscape that I have not
           experienced, but they sound like other places that I have known. The
@@ -120,7 +120,7 @@ export default function Chronotopophobias() {
           <figcaption className="project-media-caption">image 2</figcaption>
         </figure>
       </MediaGrid>
-      <div className="project-body prose prose-invert max-w-none">
+      <div className="project-body prose max-w-none">
         {" "}
         <p>
           All cities are designed. The best places, and the worst ones, are
@@ -131,7 +131,7 @@ export default function Chronotopophobias() {
           situating within it the sites, sights, stories of another.{" "}
         </p>
       </div>
-      <div className="project-body prose prose-invert max-w-none">
+      <div className="project-body prose max-w-none">
         <h2 className="project-heading"> ☞ Later Text</h2>
         <p>
           Chronotopophobias (Chrono-topo-phobias) is an atlas project, a series
@@ -241,7 +241,7 @@ export default function Chronotopophobias() {
           </figcaption>
         </figure>
       </MediaGrid>
-      <div className="project-body prose prose-invert max-w-none">
+      <div className="project-body prose max-w-none">
         <p>
           The majority of my life so far, has been lived in Fairfield, Alabama.
           Though I now live and work in Minnesota, Fairfield was my first
@@ -349,7 +349,7 @@ export default function Chronotopophobias() {
           </figcaption>
         </figure>
       </MediaGrid>
-      <div className="project-body prose prose-invert max-w-none">
+      <div className="project-body prose max-w-none">
         <p>
           Over the past two years I have worked with my mother, to visit,
           document, and describe the houses that she and her sisters, my

@@ -1,0 +1,245 @@
+/* Shared editorial styles for Projects and Musings */
+
+/* Containers */
+.project-container,
+.musing-container {
+  max-width: none;
+  margin: 0;
+  padding: 0;
+}
+
+/* Body text */
+.project-body,
+.musing-body {
+  max-width: 80ch;
+  margin: 2.5rem auto 0;
+  padding: 0 2rem;
+}
+
+.project-body p,
+.musing-body p {
+  font-family: var(--font-times-duplex-regular);
+  font-size: 1.125rem;
+  line-height: 1.75;
+  color: rgba(0, 0, 0, 1);
+}
+
+/* Ensure Tailwind Typography prose uses black text in content areas */
+.project-body.prose,
+.musing-body.prose {
+  --tw-prose-body: rgba(0, 0, 0, 1);
+  --tw-prose-headings: rgba(0, 0, 0, 1);
+  --tw-prose-bold: rgba(0, 0, 0, 1);
+  --tw-prose-quotes: rgba(0, 0, 0, 1);
+  --tw-prose-counters: rgba(0, 0, 0, 1);
+  --tw-prose-bullets: rgba(0, 0, 0, 1);
+  --tw-prose-hr: rgba(0, 0, 0, 0.2);
+  --tw-prose-captions: var(--color-text-muted);
+}
+
+/* Media grid */
+.project-media,
+.musing-media {
+  margin: 3rem auto 0;
+  max-width: 57vw;
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: 1.5rem;
+}
+
+.project-media figure,
+.musing-media figure {
+  margin: 0;
+}
+
+.project-media img,
+.project-media video,
+.musing-media img,
+.musing-media video {
+  width: 100%;
+  height: 250px;
+  object-fit: cover;
+}
+
+.project-media-item-tall img,
+.project-media-item-tall video,
+.musing-media-item-tall img,
+.musing-media-item-tall video {
+  height: 500px;
+}
+
+.project-media-caption,
+.musing-media-caption {
+  margin-top: 0.5rem;
+  font-size: 0.75rem;
+  color: var(--color-text-muted);
+  font-family: var(--font-futura-triplex-regular);
+  text-transform: uppercase;
+  letter-spacing: 0.05em;
+}
+
+@media (min-width: 57vw) {
+  .project-media,
+  .musing-media {
+    grid-template-columns: 1fr 1fr;
+  }
+}
+
+/* Grid utilities */
+.project-media-single,
+.musing-media-single,
+.project-media-wide,
+.musing-media-wide {
+  grid-column: 1 / -1;
+}
+
+.project-media-left,
+.musing-media-left {
+  grid-column: 1 / 2;
+}
+
+.project-media-right,
+.musing-media-right {
+  grid-column: 2 / 3;
+}
+
+/* Spacing utilities */
+.project-section,
+.musing-section {
+  margin-top: 3rem;
+}
+
+.project-section-small,
+.musing-section-small {
+  margin-top: 1.5rem;
+}
+
+.project-section-large,
+.musing-section-large {
+  margin-top: 4rem;
+}
+
+/* Text size utilities */
+.project-text-large,
+.musing-text-large {
+  font-size: 1.25rem;
+  line-height: 1.8;
+}
+
+.project-text-small,
+.musing-text-small {
+  font-size: 1rem;
+  line-height: 1.6;
+}
+
+.project-text-center,
+.musing-text-center { text-align: center; }
+.project-text-left,
+.musing-text-left { text-align: left; }
+.project-text-right,
+.musing-text-right { text-align: right; }
+
+/* Quotes */
+.project-quote,
+.musing-quote {
+  margin: 2rem 0;
+  padding: 1.25rem 1.5rem;
+}
+
+.project-quote-text,
+.musing-quote-text {
+  font-family: var(--font-times-triplex-italic);
+  font-size: 1.25rem;
+  line-height: 1.85;
+  font-style: italic;
+}
+
+.project-quote-cite,
+.musing-quote-cite {
+  margin-top: 0.75rem;
+  text-transform: uppercase;
+  font-family: var(--font-futura-triplex-regular);
+  font-size: 0.875rem;
+  letter-spacing: 0.03em;
+  color: rgba(0, 0, 0, 1);
+}
+
+.project-heading,
+.musing-heading {
+  font-family: var(--font-times-triplex-italic);
+  font-size: 1.25rem;
+  line-height: 1.85;
+  letter-spacing: 0.03em;
+  color: rgba(0, 0, 0, 1);
+}
+
+/* Callouts */
+.project-callout,
+.musing-callout {
+  margin: 2rem 0;
+  padding: 2rem 2rem;
+  border: 1px dotted var(--color-black);
+  position: relative;
+  background: var(--color-white);
+  color: var(--color-foreground);
+}
+
+.project-callout-label,
+.musing-callout-label {
+  display: inline-block;
+  margin-bottom: 0.5rem;
+  text-transform: uppercase;
+  font-family: var(--font-futura-triplex-regular);
+  font-size: 0.75rem;
+  letter-spacing: 0.05em;
+}
+
+.project-callout p,
+.musing-callout p {
+  margin: 0;
+  font-family: var(--font-times-duplex-regular);
+  font-size: 1.0625rem;
+  line-height: 1.7;
+}
+
+/* Figures */
+.project-figure-framed img,
+.project-figure-framed video,
+.musing-figure-framed img,
+.musing-figure-framed video {
+  border: 1px solid var(--color-black);
+  border-radius: 6px;
+}
+
+.project-figure-inline,
+.musing-figure-inline {
+  max-width: 55ch;
+  margin: 1.5rem auto;
+}
+
+.project-figure-centerpiece,
+.musing-figure-centerpiece {
+  max-width: 57vw;
+  margin: 3rem auto;
+}
+
+.project-figure-centerpiece img,
+.project-figure-centerpiece video,
+.musing-figure-centerpiece img,
+.musing-figure-centerpiece video {
+  width: 100%;
+  height: clamp(320px, 60vh, 720px);
+  object-fit: cover;
+  object-position: center;
+  display: block;
+}
+
+/* Dividers */
+.project-divider,
+.musing-divider {
+  border: none;
+  border-top: 1px dotted var(--color-black);
+  margin: 5rem 0;
+}
+
+

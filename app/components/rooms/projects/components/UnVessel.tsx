@@ -25,7 +25,7 @@ export default function UnVessel() {
         </h1>
       </div>
       {/* Body */}
-      <div className="project-body prose prose-invert max-w-none">
+      <div className="project-body prose max-w-none">
         <p>
           This project is an experimental site-based work that looks at the
           relationship between Blackness and the river. The work brings together
@@ -87,7 +87,7 @@ export default function UnVessel() {
           height={1067}
         />
       </Figure>
-      <div className="project-body prose prose-invert max-w-none">
+      <div className="project-body prose max-w-none">
         <p>
           I worked with New Orleans photographer David Armentor and Houston
           based fabricator Patrick Renner to build a mobile camera obscura that

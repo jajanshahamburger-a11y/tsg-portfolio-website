@@ -59,7 +59,7 @@ export default function MagicMountainsMagicCities() {
           <figcaption className="project-media-caption"> image 4 </figcaption>
         </figure>
       </MediaGrid>
-      <div className="project-body prose prose-invert max-w-none">
+      <div className="project-body prose max-w-none">
         <p>
           My mother and I grew up in the same house, my grandmother's house, in
           Fairfield, Alabama adjacent to Birmingham. I never knew my
@@ -113,7 +113,7 @@ export default function MagicMountainsMagicCities() {
           <figcaption className="project-media-caption"> image 4 </figcaption>
         </figure>
       </MediaGrid>
-      <div className="project-body prose prose-invert max-w-none">
+      <div className="project-body prose max-w-none">
         <p>
           Magic City, abra cadabra, a slight of hand. The close proximity of
           Birmingham is important to the story. Birmingham is called the 'magic
@@ -169,7 +169,7 @@ export default function MagicMountainsMagicCities() {
           <figcaption className="project-media-caption"> image 4 </figcaption>
         </figure>
       </MediaGrid>
-      <div className="project-body prose prose-invert max-w-none">
+      <div className="project-body prose max-w-none">
         <p>
           In this project as in others, I have tried to engage the problem of
           photography, thinking about the camera, the lens, and this idea about

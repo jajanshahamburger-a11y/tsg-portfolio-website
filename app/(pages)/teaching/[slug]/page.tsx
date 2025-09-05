@@ -15,9 +15,9 @@ export default async function Page({ params }: PageProps) {
   );
 
   return (
-    <div className="flex min-h-screen bg-white">
+    <div className="content-layout">
       <SubpageSidebar roomId={5} />
-      <main className="w-2/3 min-h-screen bg-white text-black p-10">
+      <main className="content-main">
         <Component />
       </main>
     </div>

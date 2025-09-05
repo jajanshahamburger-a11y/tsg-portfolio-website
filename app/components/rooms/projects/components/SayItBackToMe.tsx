@@ -26,7 +26,7 @@ export default function SayItBackToMe() {
       </div>
 
       {/* Body */}
-      <div className="project-body prose prose-invert max-w-none">
+      <div className="project-body prose max-w-none">
         <p>
           Introductory text for the project. Replace this with the real
           narrative, context, and details. Keep paragraphs succinct for

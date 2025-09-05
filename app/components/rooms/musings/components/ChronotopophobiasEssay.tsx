@@ -23,10 +23,10 @@ export default function ChronotopophobiasEssay() {
         />
       </Figure>
 
-      <div className="musing-title">
+      <header className="musing-header">
         <p className="musing-meta">Essay ⋅ 2025</p>
-        <h1>Chronotopophobias</h1>
-      </div>
+        <h1 className="musing-title">Chronotopophobias</h1>
+      </header>
 
       <div className="musing-body prose max-w-none">
         <div className="musing-callout">
