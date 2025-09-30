@@ -71,7 +71,8 @@ body {
 .img-fade-enter-active { opacity: 1; transition: opacity 500ms ease; }
 
 h2 {
-  font-family: var(--font-times-triplex-italic);
+  font-family: var(--font-futura-triplex-regular);
+  text-transform: uppercase;
   margin-left: 1.5rem;
   font-size: 1.25rem;
   line-height: 1.25;

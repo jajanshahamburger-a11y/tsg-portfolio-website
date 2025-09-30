@@ -10,7 +10,7 @@
   font-family: var(--font-times-triplex-italic);
   font-size: 2.25rem;
   line-height: 1.2;
-  margin: 2rem 0 0.25rem 0;
+  margin: 0.5rem 0 0.25rem 0;
 }
 
 .musing-meta {
@@ -82,23 +82,6 @@
 
 /* --- New: Editorial styles for quotes, callouts, and images --- */
 
-/* Block quote with thin rules and generous line-height */
-.musing-quote-centered {
-  display: flex;
-  justify-content: center;
-  align-items: center;
-  text-align: left;
-  width: 100%;
-  margin: 2rem 0;
-  padding: 1.25rem 1.5rem;
-
-}
-
-/* Callout for important ideas */
-
-/* Framed image figure */
-
-/* Narrow inline figure centered within text column */
 .musing-figure-inline {
   max-width: 55ch;
   margin: 1.5rem auto;
@@ -110,6 +93,16 @@
 .musing-figure-centerpiece-wide {
   max-width: 57vw;
   margin: 3rem auto;
+}
+
+.musing-pdf-container {
+  margin: 3rem auto;
+  max-width: 57vw;
+}
+
+.musing-pdf-container embed {
+  width: 100%;
+  height: 100%;
 }
 
 .musing-figure-centerpiece-wide img,

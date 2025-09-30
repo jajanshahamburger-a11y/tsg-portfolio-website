@@ -24,6 +24,8 @@
   color: rgba(0, 0, 0, 1);
 }
 
+
+
 /* Ensure Tailwind Typography prose uses black text in content areas */
 .project-body.prose,
 .musing-body.prose {
@@ -143,15 +145,14 @@
 .project-quote,
 .musing-quote {
   margin: 2rem 0;
-  padding: 1.25rem 1.5rem;
+  padding: 0 1.5rem;
 }
 
 .project-quote-text,
 .musing-quote-text {
-  font-family: var(--font-times-triplex-italic);
+  font-style: italic;
   font-size: 1.25rem;
   line-height: 1.85;
-  font-style: italic;
 }
 
 .project-quote-cite,
@@ -242,4 +243,9 @@
   margin: 5rem 0;
 }
 
+
+.project-body > * + *,
+.musing-body > * + * {
+  margin-top: 1.25rem;
+}
 

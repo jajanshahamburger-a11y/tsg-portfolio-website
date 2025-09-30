@@ -46,11 +46,6 @@ export default function SidebarNavigator({
                         {element.year}
                       </span>
                     )}
-                    {element.type && (
-                      <span className="font-futura-triplex-regular text-sm">
-                        {element.type}
-                      </span>
-                    )}
                   </div>
                 ))}
               </div>

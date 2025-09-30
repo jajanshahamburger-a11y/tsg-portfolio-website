@@ -43,7 +43,7 @@ export default function Chronotopophobias() {
           interchangeable for another, but there are times when we sense
           something familiar in a place without being able to give that thing a
           name. These familiars, like the cities, that contain them, are by
-          design.
+          design
         </p>{" "}
       </div>
       <MediaGrid>

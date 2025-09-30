@@ -74,11 +74,6 @@ export default function SubpageSidebar({ roomId }: SubpageSidebarProps) {
                         {el.year}
                       </span>
                     )}
-                    {el.type && (
-                      <span className="text-white/80 text-sm font-futura-triplex-regular">
-                        {el.type}
-                      </span>
-                    )}
                   </div>
                 ))}
               </div>

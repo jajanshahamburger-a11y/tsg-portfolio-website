@@ -2,6 +2,11 @@
 import SmartImage from "@/app/components/ui/SmartImage";
 import Figure from "@/app/components/typography/Figure";
 import Quote from "@/app/components/typography/Quote";
+import {
+  FootnoteRef,
+  Footnotes,
+  FootnoteItem,
+} from "@/app/components/typography/Footnotes";
 import MediaGrid from "@/app/components/typography/MediaGrid";
 import "../musing-styles.css";
 
@@ -47,6 +52,7 @@ export default function ChronotopophobiasEssay() {
             <p className="musing-quote-text">
               “In the process of recollecting the story of the past, we
               repeatedly lose the plot.”
+              <FootnoteRef n={1} />
             </p>
             <div className="musing-quote-cite">— Tavia Nyong’o</div>
           </div>
@@ -73,24 +79,24 @@ export default function ChronotopophobiasEssay() {
         <p>
           Time (chronos) is not the sequential progression of an event or
           events. Time, in physics, is “an attribute of motion or change
-          (kinêsis).” Motion and fixity organize the U.S. American landscape,
-          including the uses and abuses of its built and natural features. Time
-          (chronos) is the pathology of the planned cities and planned
-          communities, so time and landscape must be thought of together. City
-          planning relies on time to determine how land and space can be
-          changed, over time, to become more valuable, dense, or conversely,
-          less dense and valueless. Deep time, geologic forces acting deep below
-          ground made this place an industrial capitalist dream. Value and
-          valuation haunt Blackness, not purely as a set of geoscopic problems
-          of the past—such as the auction blocks and slave forts that mark the
-          landscape—but as a set of present conditions that create a dialectic
-          relationship between haunting, value, and the production of Black
-          space. Or, perhaps it may be better to say that a Black landscape is
-          the erotic matter (pleasure, violence, ecstatics) that produces
-          haunted spaces and the value derived from them. A Black landscape is
-          kinetic, movement, the flow, the flowing, the unresting liveness of my
-          places, our places. Undead, unsettling lands and the bodies that tend
-          them.
+          (kinêsis).” <FootnoteRef n={2} /> Motion and fixity organize the U.S.
+          American landscape, including the uses and abuses of its built and
+          natural features. Time (chronos) is the pathology of the planned
+          cities and planned communities, so time and landscape must be thought
+          of together. City planning relies on time to determine how land and
+          space can be changed, over time, to become more valuable, dense, or
+          conversely, less dense and valueless. Deep time, geologic forces
+          acting deep below ground made this place an industrial capitalist
+          dream. <FootnoteRef n={3} /> Value and valuation haunt Blackness, not
+          purely as a set of geoscopic problems of the past—such as the auction
+          blocks and slave forts that mark the landscape—but as a set of present
+          conditions that create a dialectic relationship between haunting,
+          value, and the production of Black space. Or, perhaps it may be better
+          to say that a Black landscape is the erotic matter (pleasure,
+          violence, ecstatics) that produces haunted spaces and the value
+          derived from them. A Black landscape is kinetic, movement, the flow,
+          the flowing, the unresting liveness of my places, our places. Undead,
+          unsettling lands and the bodies that tend them.
         </p>
       </div>
       <div className="musing-body">
@@ -108,12 +114,12 @@ export default function ChronotopophobiasEssay() {
           enough to include an entire spectrum of relations a person might have
           with place, including both the anxiety of being exposed (agoraphobia)
           and enclosed (claustrophobia), being in the darkness (lygophobia) or
-          in the light (photophobia).”4 Topophobia feels like a Black reality,
-          no? To experience simultaneous, disquieted states seems to be a
-          familiar Black way of knowing and being in the world. Topophobia, that
-          thin to thick topsoil of political unrest: not quite buried, not quite
-          visible. It is that unspeakable condition of living and breathing
-          while Black, in place.
+          in the light (photophobia).” <FootnoteRef n={4} /> Topophobia feels
+          like a Black reality, no? To experience simultaneous, disquieted
+          states seems to be a familiar Black way of knowing and being in the
+          world. Topophobia, that thin to thick topsoil of political unrest: not
+          quite buried, not quite visible. It is that unspeakable condition of
+          living and breathing while Black, in place.
         </p>
       </div>
       <div className="musing-body">
@@ -144,7 +150,7 @@ export default function ChronotopophobiasEssay() {
           <strong>
             {" "}
             the conscription of the natural environment within the technologies
-            of surveillance and control.{" "}
+            of surveillance and control. <FootnoteRef n={5} />
           </strong>{" "}
           5 A Black landscape does not undo a carceral system, but we must
           refuse to equivocate Blackness and carcerality. Black landscape, in
@@ -226,7 +232,8 @@ export default function ChronotopophobiasEssay() {
           engineering in their generous provision for civic and green spaces in
           the new city. While no expense was spared in the planning and
           construction of streets, parks, sidewalks, residences and landscaping
-          for this community, Fairfield housed only skilled white labor.”6
+          for this community, Fairfield housed only skilled white labor.”{" "}
+          <FootnoteRef n={6} />
         </p>{" "}
         <p>
           That last statement is imprecise, of course, but the desire was
@@ -242,12 +249,12 @@ export default function ChronotopophobiasEssay() {
           connecting wall or waste facilities. Robert Jemison’s white model
           industrial town was not a sundown town—Fairfield began with class
           division. Jemison wanted skilled white workers, not working-class,
-          low-wage workers, thus disqualifying the Black workforce.7 My town
-          began as a sanctuary, of sorts, with a priori colorline. All that was
-          within its borders would be white. The world beyond could manage its
-          own rules. But this was to be a utopia with fixed, impermeable
-          borders. And this is how colorlines begin, with psychic relationships
-          and impulses.
+          low-wage workers, thus disqualifying the Black workforce.{" "}
+          <FootnoteRef n={7} /> My town began as a sanctuary, of sorts, with a
+          priori colorline. All that was within its borders would be white. The
+          world beyond could manage its own rules. But this was to be a utopia
+          with fixed, impermeable borders. And this is how colorlines begin,
+          with psychic relationships and impulses.
           <br /> <br />
           These impulses produce the colorline, in one way, as a spatial code—a
           geographic distinction indicating where one racially distinct body
@@ -265,7 +272,9 @@ export default function ChronotopophobiasEssay() {
           places, colorlines functioned, still, as markers of boundaries, but
           they could be spacious and ideological rather than sharp and intimate.
           Though folks may be tempted to synonomize the colorline with a
-          redline, these two things are not 1:1.8
+          redline, these two things are not 1:1. <FootnoteRef n={8} />
+        </p>{" "}
+        <p>
           <p className="musing-quote">
             {" "}
             <strong>The colorline could be:</strong> <br /> <br />⋅ a set of
@@ -287,19 +296,19 @@ export default function ChronotopophobiasEssay() {
           not seem particularly tall, burdensome, or even awkward in
           appearance—it looked and felt natural. In actuality, the barriers were
           small hills, similar to a system of levees created to regulate and dam
-          out people, not water.9 Ramparts, everywhere around the city, that on
-          approach they seemed nothing, but the body labored to maneuver them.
-          They had to be climbed, not simply walked across. One needed a bit of
-          force to mount and transgress them. As a small child, running or
-          rolling up and down a hill was a kind of sport. How could we know the
-          thing that we were touching, that the mountains of soft green grass
-          were placed to reject and threaten us away rather than invite us to
-          play? I think now this must have affected my understanding of ecology.
-          To have the landscape used against me and my community, our bodies, in
-          such an intentional way. We knew—of course we knew somewhere within
-          ourselves—that the green sightlines were not playthings at all, but a
-          passive aggressive shield for what was supposed to be the better parts
-          of the city.
+          out people, not water. <FootnoteRef n={9} /> Ramparts, everywhere
+          around the city, that on approach they seemed nothing, but the body
+          labored to maneuver them. They had to be climbed, not simply walked
+          across. One needed a bit of force to mount and transgress them. As a
+          small child, running or rolling up and down a hill was a kind of
+          sport. How could we know the thing that we were touching, that the
+          mountains of soft green grass were placed to reject and threaten us
+          away rather than invite us to play? I think now this must have
+          affected my understanding of ecology. To have the landscape used
+          against me and my community, our bodies, in such an intentional way.
+          We knew—of course we knew somewhere within ourselves—that the green
+          sightlines were not playthings at all, but a passive aggressive shield
+          for what was supposed to be the better parts of the city.
         </p>
       </div>
       <Figure caption="Walker family and members of Galilee Baptist Church blessing their newly built home in Fairfield, Alabama c. 1958.">
@@ -317,7 +326,8 @@ export default function ChronotopophobiasEssay() {
           combine to attract a superior class of workmen who offer the adjacent
           industries a high potential ability to work. Further benefits are
           already being shown in the wholesome civic spirit and efficiency of
-          citizenship which such conditions cannot fail to develop.” 10
+          citizenship which such conditions cannot fail to develop.”{" "}
+          <FootnoteRef n={10} />
         </p>
         <p>
           It should be noted that Fairfield, like most cities, had phases of
@@ -408,14 +418,15 @@ export default function ChronotopophobiasEssay() {
           quote the artist Renée Green. She writes that this “can be read as the
           cancelling-out effect which is possible when confronted with more than
           is comprehensible, that which is mind numbing, more than one can
-          bear.”11 I had lived so long inside the invisible walls of exclusion
-          that I failed to detect they were there. This line is in 1919, when
-          the city was incorporated. It is in 1958 when my mother’s parents
-          finished building their home on Avenue H. It is in 1969 when Fairfield
-          Industrial High School, the Black high school, burned to the ground,
-          forcing the integration of Fairfield High School. And it is in 2020
-          when my mother and I went with a drone operator to trace this line, or
-          chase it, from above. <br /> <br />
+          bear.”
+          <FootnoteRef n={11} /> I had lived so long inside the invisible walls
+          of exclusion that I failed to detect they were there. This line is in
+          1919, when the city was incorporated. It is in 1958 when my mother’s
+          parents finished building their home on Avenue H. It is in 1969 when
+          Fairfield Industrial High School, the Black high school, burned to the
+          ground, forcing the integration of Fairfield High School. And it is in
+          2020 when my mother and I went with a drone operator to trace this
+          line, or chase it, from above. <br /> <br />
           The line and the landscape are living structures, animated by our
           presence. Over time, the soil continues its sedimentation, being
           rarely disturbed by new development, thickening the division perhaps
@@ -426,9 +437,10 @@ export default function ChronotopophobiasEssay() {
           that objects can and do resist. Blackness – the extended movement of a
           specific upheaval, an ongoing irruption that arranges every line – is
           a strain that pressures the assumption of the equivalence of
-          personhood and subjectivity.”12 This colorline is an ongoing irruption
-          but it is uncharacteristically quiet. So how do you interrogate such a
-          thing? How do you read it? What images can one make to capture it?
+          personhood and subjectivity.”
+          <FootnoteRef n={12} /> This colorline is an ongoing irruption but it
+          is uncharacteristically quiet. So how do you interrogate such a thing?
+          How do you read it? What images can one make to capture it?
           Particularly when it is Black on both sides. Perhaps by feeling, by
           unknowing, by the co-production of spatial histories and a Black sense
           of place. I want to be cautious not to reconcile these things. The
@@ -521,7 +533,86 @@ export default function ChronotopophobiasEssay() {
             </p>
           </p>
         </p>
-        <div className="musing-divider"></div>
+        <Footnotes>
+          <FootnoteItem n={1}>
+            Tavia Nyong’o, “Deep Time, Dark Time: Anarchaeologies of Blackness
+            and Brownness,” in{" "}
+            <i>Afro-Fabulations: The Queer Drama of Black Life</i> (New York:
+            NYU Press, 2019), 99–128.
+          </FootnoteItem>
+          <FootnoteItem n={3}>
+            Chelsea C. Harry,{" "}
+            <i>Chronos in Aristotle’s Physics: On the Nature of</i>
+            Time (Cham, Switzerland: Springer, 2015), 1.
+          </FootnoteItem>
+          <FootnoteItem n={4}>
+            Near the former cotton fields, were mountains of red iron ore, coal
+            and limestone, three of the main ingredients needed to make steel.
+            Bobby M. Wilson,{" "}
+            <i>
+              America’s Johannesburg: Industrialization and Racial
+              Transformation in Birmingham
+            </i>{" "}
+            (University of Georgia Press, 2019).
+          </FootnoteItem>
+          <FootnoteItem n={5}>
+            Walter Johnson, <i>River of Dark Dreams</i> (Cambridge, MA: Harvard
+            University Press, 2013).
+          </FootnoteItem>
+          <FootnoteItem n={6}>
+            Excerpted from the description of an aerial photograph of Fairfield,
+            AL, archived by the Library of Congress, Washington, D.C., accessed
+            May 27, 2020,{" "}
+            <a href="https://www.loc.gov/resource/hhh.al1002.photos/?sp=1">
+              https://www.loc.gov/resource/hhh.al1002.photos/?sp=1
+            </a>
+            .
+          </FootnoteItem>
+          <FootnoteItem n={7}>
+            Charles E. Connerly,{" "}
+            <i>
+              “The Most Segregated City in America": City Planning and Civil
+              Rights in Birmingham, 1920– 1980
+            </i>{" "}
+            (Charlottesville: University of Virginia Press, 2013), 26.
+          </FootnoteItem>
+          <FootnoteItem n={8}>
+            “Redlining” was a legal measure taken by financial institutions that
+            used mortgage loans to create segregated areas in cities. Red lines
+            were drawn on maps around communities deemed to be declining,
+            usually Black or communities of color. Yves Zenou and Nicolas
+            Boccard, “Racial Discrimination and Redlining in Cities,” Journal of
+            Urban Economics 48, no. 2 (September 2000): 260–85; J. Hernandez,
+            “Redlining Revisited: Mortgage Lending Patterns in Sacramento
+            1930-2004,”{" "}
+            <i> International Journal of Urban and Regional Research</i> 33, no.
+            2 (2009): 291– 313; “‘Redlining,’”{" "}
+            <i>The Washington Post (1974–Current File) </i>; Washington, D.C.,
+            March 9, 1976, sec. General.
+          </FootnoteItem>
+          <FootnoteItem n={9}>
+            {" "}
+            The reference to levees was a sharp observation by the artist Monica
+            Moses Haller who has been making work about her family’s land in
+            Plaquemines Parrish, Louisiana. On seeing the images of the city
+            from above Haller immediately recognized these structures as levees
+            which was such a sharp and stinging observation about this built-
+            natural environment and the politics of race that produce it.
+          </FootnoteItem>
+          <FootnoteItem n={10}>
+            George H. Miller, “Fairfield, a Town with a Purpose,” ed. Arthur
+            Hastings Grant and Harold Sinley Buttenheim,{" "}
+            <i>The American City IX</i>, no. 3 (September 1913): 213–19.
+          </FootnoteItem>
+          <FootnoteItem n={11}>
+            Renée Green “Survival: Ruminations on Archival Lacunae” (2002) in
+            The Archive (London ; Cambridge, MA: MIT Press, 2006), 49.
+          </FootnoteItem>
+          <FootnoteItem n={12}>
+            Fred Moten, <i>In the Break: The Aesthetics of the Black Radical</i>
+            Tradition (Minneapolis: University of Minnesota Press, 2003), 1.
+          </FootnoteItem>
+        </Footnotes>
       </div>
     </article>
   );
