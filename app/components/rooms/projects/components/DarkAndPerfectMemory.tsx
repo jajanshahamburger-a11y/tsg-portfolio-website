@@ -18,7 +18,7 @@ export default function DarkAndPerfectMemory() {
   const [isIframeLoaded, setIsIframeLoaded] = useState(false);
 
   return (
-    <article className="project-container">
+    <article className="content-container" data-kind="project">
       <Figure
         cover
         caption="Tia-Simone Gardner, Salt Water I, archival inkjet print, 2019"
@@ -31,12 +31,12 @@ export default function DarkAndPerfectMemory() {
           priority
         />
       </Figure>
-      <div className="project-title">
+      <div className="content-title">
         <h1>
-          Dark and Perfect Memory <span className="project-year">2021</span>
+          Dark and Perfect Memory <span> 2021 </span>
         </h1>
       </div>
-      <div className="project-body prose max-w-none">
+      <div className="content-body ">
         <p>
           An introductory excerpt from{" "}
           <a
@@ -63,27 +63,23 @@ export default function DarkAndPerfectMemory() {
         </Quote>
       </div>
       <MediaGrid>
-        <figure className="project-media-item">
+        <figure>
           <SmartImage
             src="/projects/dark-and-perfect-memory/mg1.jpg"
             alt="Dark and Perfect Memory image 1"
             width={1920}
             height={1080}
           />
-          <figcaption className="project-media-caption">
-            Dark and Perfect Memory image 1
-          </figcaption>
+          <figcaption>Dark and Perfect Memory image 1</figcaption>
         </figure>
-        <figure className="project-media-item">
+        <figure>
           <SmartImage
             src="/projects/dark-and-perfect-memory/mg2.jpg"
             alt="Dark and Perfect Memory image 1"
             width={1920}
             height={1080}
           />
-          <figcaption className="project-media-caption">
-            Dark and Perfect Memory image 1
-          </figcaption>
+          <figcaption>Dark and Perfect Memory image 1</figcaption>
         </figure>
       </MediaGrid>
       <Figure
@@ -107,7 +103,7 @@ export default function DarkAndPerfectMemory() {
             }`}
           />
         </div>
-        <figcaption className="project-media-caption text-center">
+        <figcaption className="content-media-caption text-center">
           <a
             href="https://theriver.gallery44.org/"
             className="underline decoration-dotted underline-offset-2"
@@ -117,7 +113,7 @@ export default function DarkAndPerfectMemory() {
         </figcaption>
       </Figure>
       {/* Body */}
-      <div className="project-body prose max-w-none">
+      <div className="content-body ">
         <Callout>
           <h2 className="uppercase">
             There is Something in the Water <br /> by Lillian O’Brien Davis
@@ -261,7 +257,7 @@ model, 2021"
           height={1080}
         />
       </Figure>
-      <div className="project-body prose max-w-none">
+      <div className="content-body ">
         <h2 className="project-heading">
           Here is an image that tells part of the story.
         </h2>
@@ -305,67 +301,69 @@ the sea”, velvet on wood, 2019, courtesy of the artist"
           height={1080}
         />
       </Figure>
-      <Footnotes>
-        <FootnoteItem n={1}>
-          Lee Sandlin, Wicked River: The Mississippi When It Last Ran Wild. New
-          York: Vintage Books, 2011. pp.123
-        </FootnoteItem>
-        <FootnoteItem n={2}>
-          Toni Morrison, The Site of Memory. in Inventing the Truth: The Art and
-          Craft of Memoir, 2d ed., ed. William Zinsser (Boston; New York:
-          Houghton Mifflin, 1995), pp. 99
-        </FootnoteItem>
-        <FootnoteItem n={3}>
-          Simone Browne, Dark Matters: On the Surveillance of Blackness (Duke
-          University Press, 2015), 32
-        </FootnoteItem>
-        <FootnoteItem n={4}>
-          The New Deal was a series of programs, public work projects, financial
-          reforms, and regulations enacted by President Franklin D. Roosevelt in
-          the United States between 1933 and 1939.
-        </FootnoteItem>
-        <FootnoteItem n={5}>
-          new world witchery, Author. “St. John's Eve – New World Witchery – the
-          Search for American Traditional Witchcraft.” New World Witchery - The
-          Search for American Traditional Witchcraft, September 4, 2012.{" "}
-          <a href="https://newworldwitchery.com/tag/st-johns-eve/">
-            https://newworldwitchery.com/tag/st-johns-eve/
-          </a>
-          .
-        </FootnoteItem>
-        <FootnoteItem n={6}>
-          From Smithsonian Magazine: “It is generally known that Marie LaVeau
-          [sic] welcomed whites to this particular saturnalia, and it is often
-          remarked that it was the decoy, the real worship of the Voodoo taking
-          place at other times in remote regions of the swamp,.” Magazine,
-          Smithsonian. “Voodoo Priestess Marie Laveau Created New Orleans'
-          Midsummer Festival.” Smithsonian.com. Smithsonian Institution, June
-          23, 2017.
-          <a href="https://www.smithsonianmag.com/smart-news/voodoo-priestess-marie-laveau-created-new-orleans-midsummer-festival-180963750/">
-            https://www.smithsonianmag.com/smart-news/voodoo-priestess-marie-laveau-created-new-orleans-midsummer-festival-180963750/
-          </a>
-          .
-        </FootnoteItem>
-        <FootnoteItem n={7}>
-          King, Tiffany Lethabo. The Black Shoals: Offshore Formations of Black
-          and Native Studies. Durham, NC: Duke University Press, 2019.
-        </FootnoteItem>
-        <FootnoteItem n={8}>
-          Toni, Morrison. The Site of Memory. in Inventing the Truth: The Art
-          and Craft of Memoir, 2d ed., ed. William Zinsser (Boston; New York:
-          Houghton Mifflin, 1995), pp. 92
-        </FootnoteItem>
-        <FootnoteItem n={9}>
-          Patricia J. Saunders, "Fugitive Dreams of Diaspora: Conversations with
-          Saidiya Hartman," Anthurium: A Caribbean Studies Journal: Vol. 6 :
-          Iss. 1, Article 7., 2008. Available at:
-          http://scholarlyrepository.miami.edu/anthurium/vol6/iss1/7
-        </FootnoteItem>
-        <FootnoteItem n={10}>
-          Katherine, McKittrick. “On Plantations, Prisons and a Black Sense of
-          Place.” Social and Cultural Geography, 12:8, 947– 963.
-        </FootnoteItem>
-      </Footnotes>
+      <div className="content-body ">
+        <Footnotes>
+          <FootnoteItem n={1}>
+            Lee Sandlin, Wicked River: The Mississippi When It Last Ran Wild.
+            New York: Vintage Books, 2011. pp.123
+          </FootnoteItem>
+          <FootnoteItem n={2}>
+            Toni Morrison, The Site of Memory. in Inventing the Truth: The Art
+            and Craft of Memoir, 2d ed., ed. William Zinsser (Boston; New York:
+            Houghton Mifflin, 1995), pp. 99
+          </FootnoteItem>
+          <FootnoteItem n={3}>
+            Simone Browne, Dark Matters: On the Surveillance of Blackness (Duke
+            University Press, 2015), 32
+          </FootnoteItem>
+          <FootnoteItem n={4}>
+            The New Deal was a series of programs, public work projects,
+            financial reforms, and regulations enacted by President Franklin D.
+            Roosevelt in the United States between 1933 and 1939.
+          </FootnoteItem>
+          <FootnoteItem n={5}>
+            new world witchery, Author. “St. John's Eve – New World Witchery –
+            the Search for American Traditional Witchcraft.” New World Witchery
+            - The Search for American Traditional Witchcraft, September 4, 2012.{" "}
+            <a href="https://newworldwitchery.com/tag/st-johns-eve/">
+              https://newworldwitchery.com/tag/st-johns-eve/
+            </a>
+            .
+          </FootnoteItem>
+          <FootnoteItem n={6}>
+            From Smithsonian Magazine: “It is generally known that Marie LaVeau
+            [sic] welcomed whites to this particular saturnalia, and it is often
+            remarked that it was the decoy, the real worship of the Voodoo
+            taking place at other times in remote regions of the swamp,.”
+            Magazine, Smithsonian. “Voodoo Priestess Marie Laveau Created New
+            Orleans' Midsummer Festival.” Smithsonian.com. Smithsonian
+            Institution, June 23, 2017.
+            <a href="https://www.smithsonianmag.com/smart-news/voodoo-priestess-marie-laveau-created-new-orleans-midsummer-festival-180963750/">
+              https://www.smithsonianmag.com/smart-news/voodoo-priestess-marie-laveau-created-new-orleans-midsummer-festival-180963750/
+            </a>
+            .
+          </FootnoteItem>
+          <FootnoteItem n={7}>
+            King, Tiffany Lethabo. The Black Shoals: Offshore Formations of
+            Black and Native Studies. Durham, NC: Duke University Press, 2019.
+          </FootnoteItem>
+          <FootnoteItem n={8}>
+            Toni, Morrison. The Site of Memory. in Inventing the Truth: The Art
+            and Craft of Memoir, 2d ed., ed. William Zinsser (Boston; New York:
+            Houghton Mifflin, 1995), pp. 92
+          </FootnoteItem>
+          <FootnoteItem n={9}>
+            Patricia J. Saunders, "Fugitive Dreams of Diaspora: Conversations
+            with Saidiya Hartman," Anthurium: A Caribbean Studies Journal: Vol.
+            6 : Iss. 1, Article 7., 2008. Available at:
+            http://scholarlyrepository.miami.edu/anthurium/vol6/iss1/7
+          </FootnoteItem>
+          <FootnoteItem n={10}>
+            Katherine, McKittrick. “On Plantations, Prisons and a Black Sense of
+            Place.” Social and Cultural Geography, 12:8, 947– 963.
+          </FootnoteItem>
+        </Footnotes>
+      </div>
     </article>
   );
 }

@@ -6,7 +6,7 @@ import "../project-styles.css";
 
 export default function SayItBackToMe() {
   return (
-    <article className="project-container">
+    <article className="project-container" data-kind="project">
       {/* Cover image */}
       <Figure cover caption="say it back to me">
         <SmartImage
@@ -26,18 +26,18 @@ export default function SayItBackToMe() {
       </div>
 
       {/* Body */}
-      <div className="project-body prose max-w-none">
+      <div className="content-body prose max-w-none">
         <p>
           Introductory text for the project. Replace this with the real
           narrative, context, and details. Keep paragraphs succinct for
           scannability and use quote and callout styles as needed.
         </p>
 
-        <div className="project-quote">
-          <p className="project-quote-text">
+        <div className="content-quote">
+          <p className="content-quote-text">
             "A short quote or guiding statement for this project."
           </p>
-          <div className="project-quote-cite"> Attribution</div>
+          <div className="content-quote-cite"> Attribution</div>
         </div>
       </div>
 
@@ -53,14 +53,14 @@ export default function SayItBackToMe() {
 
       {/* Media grid */}
       <MediaGrid>
-        <figure className="project-figure-framed">
+        <figure className="content-figure-framed">
           <SmartImage
             src="/projects/say-it-back-to-me/image-1.jpg"
             alt="Work still"
             width={1600}
             height={1067}
           />
-          <figcaption className="project-caption">Still one</figcaption>
+          <figcaption className="content-media-caption">Still one</figcaption>
         </figure>
 
         <figure>
@@ -70,16 +70,18 @@ export default function SayItBackToMe() {
             width={1600}
             height={1067}
           />
-          <figcaption className="project-caption">Still two</figcaption>
+          <figcaption className="content-media-caption">Still two</figcaption>
         </figure>
 
-        <figure className="project-figure-framed">
+        <figure className="content-figure-framed">
           <video
             src="/projects/say-it-back-to-me/video.mp4"
             controls
             playsInline
           />
-          <figcaption className="project-caption">Video excerpt</figcaption>
+          <figcaption className="content-media-caption">
+            Video excerpt
+          </figcaption>
         </figure>
       </MediaGrid>
     </article>

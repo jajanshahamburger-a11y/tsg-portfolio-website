@@ -6,7 +6,7 @@ import "../musing-styles.css";
 
 export default function ChangeIsAPlace() {
   return (
-    <article className="musing-container">
+    <article className="" data-kind="musing">
       <Figure cover>
         <SmartImage
           src="/musings/change-is-a-place/1.jpeg"
@@ -19,7 +19,7 @@ export default function ChangeIsAPlace() {
         <p className="musing-meta">Essay ⋅ 2022</p>
         <h1 className="musing-title">Change is a Place: Black Landscapes</h1>
       </header>
-      <div className="musing-body prose max-w-none">
+      <div className="content-body ">
         <Callout>
           <Quote cite="Octavia Butler, Parable of the Sower">
             {" "}
@@ -30,7 +30,7 @@ export default function ChangeIsAPlace() {
           </Quote>
         </Callout>
       </div>
-      <div className="musing-body prose max-w-none">
+      <div className="content-body ">
         <p>
           <i>When was the last time you went home? </i>
           <br /> <br /> I currently live in Saint Paul, Minnesota but it is hard
@@ -79,8 +79,9 @@ export default function ChangeIsAPlace() {
           width={1080}
           height={1920}
         />
+        <figcaption>Fairfield, Alabama</figcaption>
       </Figure>
-      <div className="musing-body prose max-w-none">
+      <div className="content-body ">
         <p>
           I suppose Fairfield is a green space, but I want to claim it also as a
           Black place, not separate from a very literal form of environmental

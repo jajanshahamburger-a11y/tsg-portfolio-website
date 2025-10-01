@@ -5,7 +5,7 @@ import "../project-styles.css";
 
 export default function SaltWaterSweetWater() {
   return (
-    <article className="project-container">
+    <article className="project-container" data-kind="project">
       <Figure
         cover
         caption="salt water sweet water: camera floating on the mississippi"
@@ -19,12 +19,12 @@ export default function SaltWaterSweetWater() {
         />
       </Figure>
 
-      <div className="project-title">
+      <div className="content-title">
         <h1>
-          Salt Water Sweet Water <span className="project-year">2019</span>
+          Salt Water Sweet Water <span> 2019 </span>
         </h1>
       </div>
-      <div className="project-body prose max-w-none">
+      <div className="content-body prose max-w-none">
         <p>
           This work grew out of another project, “There’s Something in the
           Water.” I wanted to float a camera down the Mississippi River.
@@ -70,13 +70,13 @@ export default function SaltWaterSweetWater() {
           priority
         />
       </Figure>
-      <div className="project-body">
+      <div className="content-body">
         <p>
           There have been two iterations of this project. One staged on Buffalo
           Beyou at Allen’s Landing in Houston, Texas in 2019 and the other
           situated at Lake Pickerel in Saint Paul, Minnesota in 2021.
         </p>
-        <div className="project-divider"></div>
+        <div className="content-divider"></div>
       </div>
     </article>
   );

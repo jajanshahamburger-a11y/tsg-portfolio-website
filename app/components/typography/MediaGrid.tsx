@@ -10,8 +10,6 @@ export default function MediaGrid({
   className = "",
   children,
 }: PropsWithChildren<MediaGridProps>) {
-  const base = tall
-    ? "project-media musing-media"
-    : "project-media musing-media";
+  const base = "content-media";
   return <div className={`${base} ${className}`}>{children}</div>;
 }

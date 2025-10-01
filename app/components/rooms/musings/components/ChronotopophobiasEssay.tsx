@@ -2,6 +2,7 @@
 import SmartImage from "@/app/components/ui/SmartImage";
 import Figure from "@/app/components/typography/Figure";
 import Quote from "@/app/components/typography/Quote";
+import Callout from "@/app/components/typography/Callout";
 import {
   FootnoteRef,
   Footnotes,
@@ -12,20 +13,23 @@ import "../musing-styles.css";
 
 export default function ChronotopophobiasEssay() {
   return (
-    <article className="musing-container">
-      <Figure
-        cover
-        caption={"Image caption: From the Chronotopophobias Series by Tia-Simone Gardner, derived from the White Toothbrush Drill, Fairfield, Alabama. May 19. Photograph. Retrieved from the Library of Congress, "
-          .concat("\u00A0")
-          .concat("www.loc.gov/item/2005688941/")}
-      >
+    <article className="" data-kind="musing">
+      <Figure cover>
         <SmartImage
           src="/musings/chronotopophobias/7.jpeg"
           alt="Chronotopophobias image 7"
           width={836}
           height={326}
           priority
-        />
+        />{" "}
+        <figcaption>
+          Image caption: From the Chronotopophobias Series by Tia-Simone
+          Gardner, derived from the White Toothbrush Drill, Fairfield, Alabama.
+          May 19. Photograph. Retrieved from the Library of Congress,
+          <a href="https://www.loc.gov/item/2005688941/">
+            www.loc.gov/item/2005688941/
+          </a>
+        </figcaption>
       </Figure>
 
       <header className="musing-header">
@@ -33,9 +37,8 @@ export default function ChronotopophobiasEssay() {
         <h1 className="musing-title">Chronotopophobias</h1>
       </header>
 
-      <div className="musing-body prose max-w-none">
-        <div className="musing-callout">
-          <h2 className="musing-callout-label">Prologue</h2>
+      <div className="content-body ">
+        <Callout label="Prologue">
           <p>
             The landscapes of my childhood, Black and bitter and sweet, are
             always present with me. The past collides into the present. In the
@@ -53,7 +56,7 @@ export default function ChronotopophobiasEssay() {
             lose the plot.”
             <FootnoteRef n={1} />
           </Quote>
-        </div>
+        </Callout>
         <p>
           On the periphery of Birmingham, Alabama, a former swamp, the future of
           a place was decided in 1910. After a series of transactions linked to
@@ -71,8 +74,8 @@ export default function ChronotopophobiasEssay() {
           changed this place, this topos, this landscape.
         </p>
       </div>
-      <div className="musing-body">
-        <h2 className="musing-heading"> Chronos (Time)</h2>
+      <div className="content-body">
+        <h2 className="content-heading"> Chronos (Time)</h2>
         <p>
           Time (chronos) is not the sequential progression of an event or
           events. Time, in physics, is “an attribute of motion or change
@@ -96,15 +99,15 @@ export default function ChronotopophobiasEssay() {
           unsettling lands and the bodies that tend them.
         </p>
       </div>
-      <div className="musing-body">
-        <h2 className="musing-heading"> Topos (Place)</h2>
+      <div className="content-body">
+        <h2 className="content-heading"> Topos (Place)</h2>
         <p>
           Fairfield, Alabama, was/is a Black place, a Black landscape. It was
           then, and it is now.
         </p>
       </div>
-      <div className="musing-body">
-        <h2 className="musing-heading"> Topophobia</h2>
+      <div className="content-body">
+        <h2 className="content-heading"> Topophobia</h2>
         <p>
           Phenomenology scholar Dylan Trigg writes that “the advantage of using
           the term ‘topophobia’ . . . is that the concept remains ambiguous
@@ -119,8 +122,8 @@ export default function ChronotopophobiasEssay() {
           living and breathing while Black, in place.
         </p>
       </div>
-      <div className="musing-body">
-        <h2 className="musing-heading"> Topophobia</h2>
+      <div className="content-body">
+        <h2 className="content-heading"> Topophobia</h2>
         <p>
           Phenomenology scholar Dylan Trigg writes that “the advantage of using
           the term ‘topophobia’ . . . is that the concept remains ambiguous
@@ -135,8 +138,8 @@ export default function ChronotopophobiasEssay() {
           while Black, in place.
         </p>
       </div>
-      <div className="musing-body">
-        <h2 className="musing-heading"> Landscape </h2>
+      <div className="content-body">
+        <h2 className="content-heading"> Landscape </h2>
         <p>
           is a site of struggle for Blackness. <br /> <br />
           Land-scape, <i>land</i>-(verb), <i>land</i>-(+an action/thing
@@ -175,7 +178,7 @@ export default function ChronotopophobiasEssay() {
         </p>
       </div>
       <MediaGrid>
-        <figure className="musing-media-item">
+        <figure>
           <SmartImage
             src="/musings/chronotopophobias/1.jpeg"
             alt="Chronotopophobias image 1"
@@ -183,7 +186,7 @@ export default function ChronotopophobiasEssay() {
             height={1080}
           />
         </figure>
-        <figure className="musing-media-item">
+        <figure>
           <SmartImage
             src="/musings/chronotopophobias/2.jpeg"
             alt="Chronotopophobias image 2"
@@ -191,14 +194,14 @@ export default function ChronotopophobiasEssay() {
             height={1080}
           />
         </figure>
-        <figcaption className="musing-media-caption-global">
+        <figcaption className="content-media-caption-global">
           {" "}
           From the Chronotopophobias Series by Tia-Simone Gardner, stills from
           drone video above Fairfield, Alabama, January 2020. Videography by J.
           Whitson.
         </figcaption>
       </MediaGrid>
-      <div className="musing-body">
+      <div className="content-body">
         <p>
           A man-made natural barrier. <br /> <br />A street foreclosed at a
           hedge. Otherwise known as a dead end.
@@ -220,7 +223,7 @@ export default function ChronotopophobiasEssay() {
           hedges that repeated Black block by Black block are a visual, tactile
           colorline.{" "}
         </p>
-        <p className="musing-quote">
+        <Quote>
           “Fairfield represents the ultimate expression of planned worker
           communities in the iron and steel industry. The design for this model
           industrial city reflects the influence of the ‘City Beautiful’
@@ -231,7 +234,7 @@ export default function ChronotopophobiasEssay() {
           construction of streets, parks, sidewalks, residences and landscaping
           for this community, Fairfield housed only skilled white labor.”{" "}
           <FootnoteRef n={6} />
-        </p>{" "}
+        </Quote>{" "}
         <p>
           That last statement is imprecise, of course, but the desire was
           present.
@@ -271,19 +274,18 @@ export default function ChronotopophobiasEssay() {
           Though folks may be tempted to synonomize the colorline with a
           redline, these two things are not 1:1. <FootnoteRef n={8} />
         </p>{" "}
+        <Quote>
+          {" "}
+          <strong>The colorline could be:</strong> <br /> <br />⋅ a set of
+          railroad tracks, as in “the other side of the tracks” <br /> <br />
+          ⋅ a freeway system <br /> <br />
+          ⋅ the transition from a dirt road to a paved one a river <br /> <br />
+          ⋅ a river <br /> <br />
+          ⋅ a ditch <br /> <br />
+          ⋅ the transition from a dirt road to a paved one <br /> <br />⋅ it
+          could even be the earth itself.
+        </Quote>{" "}
         <p>
-          <p className="musing-quote">
-            {" "}
-            <strong>The colorline could be:</strong> <br /> <br />⋅ a set of
-            railroad tracks, as in “the other side of the tracks” <br /> <br />
-            ⋅ a freeway system <br /> <br />
-            ⋅ the transition from a dirt road to a paved one a river <br />{" "}
-            <br />
-            ⋅ a river <br /> <br />
-            ⋅ a ditch <br /> <br />
-            ⋅ the transition from a dirt road to a paved one <br /> <br />⋅ it
-            could even be the earth itself.
-          </p>
           I grew up in a place where this was the case. The colorline was made
           nearly imperceptible because it was not necessarily a fence or
           concrete wall. It was an eco-psychological separation of races,
@@ -316,8 +318,8 @@ export default function ChronotopophobiasEssay() {
           height={679}
         />
       </Figure>
-      <div className="musing-body">
-        <p className="musing-quote">
+      <div className="content-body">
+        <Quote>
           “The provisions made in the general town plan for beauty, convenience
           and economy, for sanitation and cleanliness and for the social life,
           combine to attract a superior class of workmen who offer the adjacent
@@ -325,7 +327,7 @@ export default function ChronotopophobiasEssay() {
           already being shown in the wholesome civic spirit and efficiency of
           citizenship which such conditions cannot fail to develop.”{" "}
           <FootnoteRef n={10} />
-        </p>
+        </Quote>
         <p>
           It should be noted that Fairfield, like most cities, had phases of
           development, and each phase was anti-Black in its development
@@ -351,7 +353,7 @@ export default function ChronotopophobiasEssay() {
           height={202}
         />
       </Figure>
-      <div className="musing-body">
+      <div className="content-body">
         {" "}
         <p>
           {" "}
@@ -467,7 +469,7 @@ export default function ChronotopophobiasEssay() {
           height={547}
         />
       </Figure>
-      <div className="musing-body">
+      <div className="content-body">
         <p>
           I have been living in Tulsa, Oklahoma, for the last few months.
           Somehow, in my dislocation from a familiar city in the midst of a
@@ -500,8 +502,8 @@ export default function ChronotopophobiasEssay() {
           reconfigurations of earth, ore, and water will it take to undo?
         </p>
       </div>
-      <div className="musing-body">
-        <h2 className="musing-heading"> Epilogue </h2>
+      <div className="content-body">
+        <h2 className="content-heading"> Epilogue </h2>
         <p>
           Of course I started writing this during an epic event, the beginning
           verses of the COVID-19 pandemic. And during this writing, another epic
@@ -515,21 +517,19 @@ export default function ChronotopophobiasEssay() {
           about monuments and monumentality and these brief flashes in which
           Blackness, deadness and endings shock us into place. These scenic
           moments in the present are Black landscape. <br /> <br />
-          <p className="musing-callout">
-            <span className="musing-callout-label">Recently...</span>
-            <p className="musing-callout-text">
-              In these last few months, I have thought more about the places
-              that I belong to and the places that in my most intimate
-              understanding of myself belong to me. “Belonging” is not some
-              colonialist fantasy of possession by conquer or by price, but
-              possession as some sharper, unbreakable ferocity, with punctum,
-              the demonic ground on which the colonial conqueror could not build
-              his house. Fairfield and Birmingham, Minneapolis. They are mine,
-              and so these landscapes, with the full weight of the verb, I mine
-              them.{" "}
-            </p>
-          </p>
         </p>
+        <Callout label="Recently...">
+          <p>
+            In these last few months, I have thought more about the places that
+            I belong to and the places that in my most intimate understanding of
+            myself belong to me. “Belonging” is not some colonialist fantasy of
+            possession by conquer or by price, but possession as some sharper,
+            unbreakable ferocity, with punctum, the demonic ground on which the
+            colonial conqueror could not build his house. Fairfield and
+            Birmingham, Minneapolis. They are mine, and so these landscapes,
+            with the full weight of the verb, I mine them.
+          </p>
+        </Callout>
         <Footnotes>
           <FootnoteItem n={1}>
             Tavia Nyong’o, “Deep Time, Dark Time: Anarchaeologies of Blackness

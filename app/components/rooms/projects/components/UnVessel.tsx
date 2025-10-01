@@ -8,7 +8,7 @@ import "../project-styles.css";
 
 export default function UnVessel() {
   return (
-    <article className="project-container">
+    <article className="content-container" data-kind="project">
       <Figure cover caption="camera obscura on the mississippi">
         <SmartImage
           src="/projects/unvessel/cover.JPG"
@@ -19,13 +19,13 @@ export default function UnVessel() {
         />
       </Figure>
       {/* Title / Year in rounded box below cover */}
-      <div className="project-title">
+      <div className="content-title">
         <h1>
-          UnVessel <span className="project-year">2021</span>
+          UnVessel <span> 2021 </span>
         </h1>
       </div>
       {/* Body */}
-      <div className="project-body prose max-w-none">
+      <div className="content-body prose max-w-none">
         <p>
           This project is an experimental site-based work that looks at the
           relationship between Blackness and the river. The work brings together
@@ -70,7 +70,7 @@ export default function UnVessel() {
           place while also binding them to place, the pinnacle example of which,
           at least for McKittrick, being the Plantation.{" "}
         </p>{" "}
-        <div className="project-callout">
+        <div className="content-callout">
           <p>
             But what might we learn about place, power, and change if we looked
             not at seemingly static space, but an unapologetically mobile
@@ -87,7 +87,7 @@ export default function UnVessel() {
           height={1067}
         />
       </Figure>
-      <div className="project-body prose max-w-none">
+      <div className="content-body prose max-w-none">
         <p>
           I worked with New Orleans photographer David Armentor and Houston
           based fabricator Patrick Renner to build a mobile camera obscura that
@@ -106,9 +106,7 @@ export default function UnVessel() {
             width={1600}
             height={1067}
           />
-          <figcaption className="project-caption">
-            Camera obscura in use diagram
-          </figcaption>
+          <figcaption>Camera obscura in use diagram</figcaption>
         </figure>
         <figure>
           <SmartImage
@@ -117,12 +115,10 @@ export default function UnVessel() {
             width={1600}
             height={1067}
           />
-          <figcaption className="project-caption">
-            3d render of floating camera obscura
-          </figcaption>
+          <figcaption>3d render of floating camera obscura</figcaption>
         </figure>
       </MediaGrid>
-      <div className="project-body">
+      <div className="content-body">
         <p>
           As a surveillance device it reduces the world that we might ordinarily
           see through our bodies own lenses, our eyes, to an upside down image,
@@ -130,7 +126,7 @@ export default function UnVessel() {
           being on water to this surveillance chamber.{" "}
         </p>{" "}
       </div>
-      <div className="project-figure-centerpiece">
+      <div className="content-figure-centerpiece">
         {" "}
         <video
           src="/projects/unvessel/construction.mp4"
@@ -138,11 +134,11 @@ export default function UnVessel() {
           playsInline
           controls
         />
-        <figcaption className="project-caption">
+        <figcaption className="content-media-caption">
           Construction of the floating camera obscura
         </figcaption>
       </div>{" "}
-      <div className="project-body">
+      <div className="content-body">
         <p>
           Although we may experience the river and lakes on a boat, or by taking
           a swim, the camera obscura makes the river a cinematic, and
@@ -158,7 +154,7 @@ export default function UnVessel() {
           image being projected on to the interior wall. These "tours" would
           last approximately 20-30 minutes.
         </p>{" "}
-        <div className="project-divider"></div>
+        <div className="content-divider"></div>
       </div>
     </article>
   );

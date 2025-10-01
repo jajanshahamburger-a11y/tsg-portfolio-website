@@ -5,18 +5,19 @@ import SmartImage from "@/app/components/ui/SmartImage";
 
 export default function CV() {
   return (
-    <article className="about-container">
-      <Figure cover>
-        <SmartImage
-          src="/about/cv/cover.jpeg"
-          alt="CV"
-          width={1920}
-          height={1080}
-        />
-      </Figure>
+    <article className="about-container" data-kind="about">
       <header className="about-header">
-        <p className="about-meta">CV ⋅ 2025</p>
-        <h1 className="about-title">Curriculum Vitae</h1>
+        <div>
+          <p className="about-meta">CV ⋅ 2025</p>
+          <h1 className="about-title">Curriculum Vitae</h1>
+        </div>
+        <a
+          href="/about/cv/cv.pdf"
+          download="Tia-Simone_Gardner_CV.pdf"
+          className="about-download-button"
+        >
+          Download CV
+        </a>
       </header>
       <PdfViewer
         src="/about/cv/cv.pdf"

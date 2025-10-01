@@ -11,11 +11,9 @@ export default function Quote({
   children,
 }: PropsWithChildren<QuoteProps>) {
   return (
-    <blockquote className={`musing-quote project-quote ${className}`}>
-      <p className="musing-quote-text project-quote-text">{children}</p>
-      {cite && (
-        <div className="musing-quote-cite project-quote-cite">{cite}</div>
-      )}
+    <blockquote className={`content-quote ${className}`}>
+      <p className="content-quote-text">{children}</p>
+      {cite && <div className="content-quote-cite">{cite}</div>}
     </blockquote>
   );
 }

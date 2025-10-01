@@ -4,7 +4,7 @@ import SmartImage from "@/app/components/ui/SmartImage";
 
 export default function TheresSomethingInTheWater() {
   return (
-    <article className="musing-container">
+    <article className="" data-kind="musing">
       <Figure cover>
         <SmartImage
           src="/musings/theres-something-in-the-water/cover.jpeg"
@@ -17,7 +17,7 @@ export default function TheresSomethingInTheWater() {
         <p className="musing-meta">Essay ⋅ 2019</p>
         <h1 className="musing-title">There's Something in the Water</h1>
       </header>
-      <div className="musing-body prose max-w-none">
+      <div className="content-body ">
         <p>
           This essay was originally published as 'There's Something in the
           Water' in Open Rivers: Rethinking Water, Place & Community, no. 13,
@@ -28,13 +28,12 @@ export default function TheresSomethingInTheWater() {
           .
         </p>
       </div>
-      <div className="musing-pdf-container">
-        <PdfViewer
-          src="/musings/theres-something-in-the-water/There's Something in the Water.pdf"
-          title="There's Something in the Water"
-          height="1000px"
-        />
-      </div>
+
+      <PdfViewer
+        src="/musings/theres-something-in-the-water/There's Something in the Water.pdf"
+        title="There's Something in the Water"
+        height="1000px"
+      />
     </article>
   );
 }

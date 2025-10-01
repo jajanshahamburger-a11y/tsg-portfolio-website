@@ -10,7 +10,71 @@
   --color-black: rgba(0, 0, 0, 1);
   --color-text-muted: rgba(0, 0, 0, 0.6);
   --color-text-muted-stronger: rgba(0, 0, 0, 0.8);
-}
+
+  /* Content measures */
+  --measure-body-max: 80ch;
+  --measure-content-wide: 57vw;
+
+  /* Line Height */
+  --line-height-sm: 1.25;
+  --line-height-md: 1.5;
+  --line-height-lg: 1.75;
+  --line-height-xl: 2;
+  --line-height-2xl: 2.25;
+  --line-height-3xl: 2.5;
+
+  /* Corner Radius */
+  --corner-radius-sm: 6px;
+  --corner-radius-md: 12px;
+  --corner-radius-lg: 18px;
+  --corner-radius-xl: 24px;
+  --corner-radius-2xl: 30px;
+  --corner-radius-3xl: 36px;
+
+  /* Spacing tokens */
+  --space-xxs: 0.25rem;
+  --space-xs: 0.5rem;
+  --space-sm: 1rem;
+  --space-md: 1.5rem;
+  --space-lg: 2rem;
+  --space-xl: 2.5rem;
+  --space-2xl: 3rem;
+  --space-3xl: 4rem;
+  --space-4xl: 5rem;
+
+  /* Content layout spacing */
+  --space-body-top: var(--space-xl);
+  --space-body-horizontal: var(--space-lg);
+  --space-grid-gap: var(--space-md);
+  --space-section: var(--space-2xl);
+  --space-section-sm: var(--space-md);
+  --space-section-lg: var(--space-3xl);
+  --space-divider: var(--space-4xl);
+  --space-stack: 1.25rem;
+
+  /* Media sizing */
+  --media-height: 250px;
+  --media-height-tall: 500px;
+  --figure-cover-height: 450px;
+  --figure-centerpiece-height: clamp(320px, 60vh, 720px);
+  --figure-centerpiece-wide-height: clamp(100px, 40vh, 200px);
+
+  /* Font size tokens */
+  --font-size-sm: 0.75rem;
+  --font-size-sm-plus: 1rem;
+  --font-size-md: 1.125rem;
+  --font-size-lg: 1.25rem;
+  --font-size-xl: 1.5rem;
+  --font-size-2xl: 1.75rem;
+  --font-size-3xl: 2rem;
+  --font-size-4xl: 2.5rem;
+  --font-size-5xl: 3rem;
+  --font-size-6xl: 4rem;
+  --font-size-7xl: 5rem;
+  --font-size-8xl: 6rem;
+  --font-size-9xl: 7rem;
+  --font-size-10xl: 8rem;
+  }
 
 @theme inline {
   --color-background: var(--background);
@@ -40,6 +104,12 @@ body {
   font-family: var(--font-futura-triplex-regular), Arial, Helvetica, sans-serif;
 }
 
+/* Disable bounce/overscroll glow at viewport edges */
+html, body {
+  overscroll-behavior: none;
+  overscroll-behavior-y: none;
+}
+
 /* Global content layout utilities */
 .content-layout {
   display: flex;
@@ -64,6 +134,8 @@ body {
   background: var(--color-white);
   color: rgba(0, 0, 0, 1);
   padding: 2.5rem;
+  /* Prevent scroll chaining inside main content */
+  overscroll-behavior: contain;
 }
 
 /* Image loading helpers */

@@ -1,6 +1,7 @@
 "use client";
 
 import { useEffect, useState } from "react";
+import "@/app/styles/editorial.css";
 
 type PdfViewerProps = {
   src: string; // public path like "/musings/landscrapes/Landscrape.pdf"
@@ -24,13 +25,13 @@ export default function PdfViewer({
   }, [src]);
 
   return (
-    <div className={`w-full ${className}`}>
+    <div className={`content-pdf-container ${className}`}>
       {canEmbed ? (
         <embed
           src={src}
           type="application/pdf"
           title={title}
-          className="w-full border border-black/20 rounded"
+          className="w-full border border-black/20 rounded "
           style={{
             height: typeof height === "number" ? `${height}px` : height,
           }}

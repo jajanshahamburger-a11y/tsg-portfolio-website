@@ -1,4 +1,5 @@
 import { PropsWithChildren } from "react";
+import "@/app/styles/editorial.css";
 
 type FigureProps = {
   caption?: string;
@@ -15,19 +16,17 @@ export default function Figure({
   children,
 }: PropsWithChildren<FigureProps>) {
   const alignClass = cover
-    ? "musing-cover project-cover about-cover"
+    ? "content-cover"
     : align === "wide"
-    ? "musing-figure-centerpiece-wide project-figure-centerpiece"
+    ? "content-figure-centerpiece-wide"
     : align === "center"
-    ? "musing-figure-centerpiece project-figure-centerpiece"
+    ? "content-figure-centerpiece"
     : "";
   return (
     <figure className={`${alignClass} ${className}`}>
       {children}
       {caption && (
-        <figcaption className="musing-caption project-caption">
-          {caption}
-        </figcaption>
+        <figcaption className="content-media-caption">{caption}</figcaption>
       )}
     </figure>
   );

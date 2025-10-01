@@ -12,7 +12,7 @@ export default function GenericMusing({ musing }: GenericMusingProps) {
     : undefined;
   const meta = [typeTitle, musing.year].filter(Boolean).join(" ⋅ ");
   return (
-    <article className="musing-container">
+    <article className="musing-container" data-kind="musing">
       <header className="musing-header">
         {meta && <p className="musing-meta">{meta}</p>}
         <h1 className="musing-title">{musing.title}</h1>

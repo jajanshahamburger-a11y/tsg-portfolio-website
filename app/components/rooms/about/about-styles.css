@@ -10,6 +10,10 @@
 /* Header: left-aligned, simple spacing */
 .about-header {
   margin: 2rem 2rem 1rem 2rem;
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-end;
+  gap: 2rem;
 }
 
 .about-title {
@@ -24,16 +28,31 @@
   font-size: 1rem;
 }
 
-/* Cover image section */
-.about-cover {
-  margin-top: -2.5rem;
-  margin-left: -2.5rem;
-  margin-right: -2.5rem;
+/* Cover image handled by .content-cover */
+
+/* Download button */
+.about-download-button {
+  display: inline-block;
+  margin: 0;
+  padding: 0.75rem 1.5rem;
+  border: 1px dotted rgba(0, 0, 0, 1);
+  background: transparent;
+  color: rgba(0, 0, 0, 1);
+  text-decoration: none;
+  font-family: var(--font-futura-triplex-regular);
+  font-size: 0.875rem;
+  text-transform: uppercase;
+  letter-spacing: 0.05em;
+  transition: all 0.2s ease;
+  cursor: pointer;
+  flex-shrink: 0;
 }
 
-.about-cover img {
-  width: 100%;
-  max-height: 450px;
-  object-fit: cover;
-  display: block;
+.about-download-button:hover {
+  background: rgba(0, 0, 0, 0.05);
+  border-color: rgba(0, 0, 0, 0.8);
+}
+
+.about-download-button:active {
+  background: rgba(0, 0, 0, 0.1);
 }

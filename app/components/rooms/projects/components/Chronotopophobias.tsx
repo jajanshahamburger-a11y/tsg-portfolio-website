@@ -6,7 +6,7 @@ import "../project-styles.css";
 
 export default function Chronotopophobias() {
   return (
-    <article className="project-container">
+    <article className="content-container" data-kind="project">
       <Figure cover caption="Leaves">
         <SmartImage
           src="/projects/chronotopophobias/cover.jpeg"
@@ -16,13 +16,13 @@ export default function Chronotopophobias() {
           priority
         />
       </Figure>
-      <div className="project-title">
+      <div className="content-title">
         <h1>
-          Chronotopophobias <span className="project-year">2021</span>
+          Chronotopophobias <span> 2021 </span>
         </h1>
       </div>
-      <div className="project-body prose max-w-none">
-        <h2 className="project-heading"> ☞ Early Text</h2>
+      <div className="content-body ">
+        <h2 className="content-heading"> ☞ Early Text</h2>
         <p>
           I grew up on a street that abruptly ended in a greenish blockade of
           hedges. Not a cul-de-sac, that would allude to something more generous
@@ -47,7 +47,7 @@ export default function Chronotopophobias() {
         </p>{" "}
       </div>
       <MediaGrid>
-        <figure className="project-media-item">
+        <figure>
           <SmartImage
             src="/projects/chronotopophobias/mg-2.1.jpeg"
             alt="Chronotopophobias image 1"
@@ -55,9 +55,9 @@ export default function Chronotopophobias() {
             height={1080}
             priority
           />
-          <figcaption className="project-media-caption">image 1</figcaption>
+          <figcaption>image 1</figcaption>
         </figure>
-        <figure className="project-media-item">
+        <figure>
           <SmartImage
             src="/projects/chronotopophobias/mg-2.2.jpeg"
             alt="Chronotopophobias image 2"
@@ -65,9 +65,9 @@ export default function Chronotopophobias() {
             height={1080}
             priority
           />
-          <figcaption className="project-media-caption">image 2</figcaption>
+          <figcaption>image 2</figcaption>
         </figure>
-        <figure className="project-media-item">
+        <figure>
           <SmartImage
             src="/projects/chronotopophobias/mg-2.3.jpeg"
             alt="Chronotopophobias image 2"
@@ -75,9 +75,9 @@ export default function Chronotopophobias() {
             height={1080}
             priority
           />
-          <figcaption className="project-media-caption">image 3</figcaption>
+          <figcaption>image 3</figcaption>
         </figure>
-        <figure className="project-media-item">
+        <figure>
           <SmartImage
             src="/projects/chronotopophobias/mg-2.4.jpeg"
             alt="Chronotopophobias image 2"
@@ -85,10 +85,10 @@ export default function Chronotopophobias() {
             height={1080}
             priority
           />
-          <figcaption className="project-media-caption">image 4</figcaption>
+          <figcaption>image 4</figcaption>
         </figure>
       </MediaGrid>
-      <div className="project-body prose max-w-none">
+      <div className="content-body ">
         <p>
           There are many parts of the San Francisco landscape that I have not
           experienced, but they sound like other places that I have known. The
@@ -99,7 +99,7 @@ export default function Chronotopophobias() {
         </p>{" "}
       </div>{" "}
       <MediaGrid>
-        <figure className="project-media-item">
+        <figure>
           <SmartImage
             src="/projects/chronotopophobias/mg-1.1.jpeg"
             alt="Chronotopophobias image 1"
@@ -107,9 +107,9 @@ export default function Chronotopophobias() {
             height={1080}
             priority
           />
-          <figcaption className="project-media-caption">image 1</figcaption>
+          <figcaption>image 1</figcaption>
         </figure>
-        <figure className="project-media-item">
+        <figure>
           <SmartImage
             src="/projects/chronotopophobias/mg-1.2.jpeg"
             alt="Chronotopophobias image 2"
@@ -117,10 +117,10 @@ export default function Chronotopophobias() {
             height={1080}
             priority
           />
-          <figcaption className="project-media-caption">image 2</figcaption>
+          <figcaption>image 2</figcaption>
         </figure>
       </MediaGrid>
-      <div className="project-body prose max-w-none">
+      <div className="content-body ">
         {" "}
         <p>
           All cities are designed. The best places, and the worst ones, are
@@ -131,8 +131,8 @@ export default function Chronotopophobias() {
           situating within it the sites, sights, stories of another.{" "}
         </p>
       </div>
-      <div className="project-body prose max-w-none">
-        <h2 className="project-heading"> ☞ Later Text</h2>
+      <div className="content-body ">
+        <h2 className="content-heading"> ☞ Later Text</h2>
         <p>
           Chronotopophobias (Chrono-topo-phobias) is an atlas project, a series
           of questions about a single place that has taken on different forms.
@@ -144,7 +144,7 @@ export default function Chronotopophobias() {
         </p>{" "}
       </div>
       <MediaGrid>
-        <figure className="project-media-item">
+        <figure>
           <SmartImage
             src="/projects/chronotopophobias/mg-3.1.jpeg"
             alt="Chronotopophobias image 1"
@@ -152,11 +152,9 @@ export default function Chronotopophobias() {
             height={1080}
             priority
           />
-          <figcaption className="project-media-caption">
-            drone image 1
-          </figcaption>
+          <figcaption>drone image 1</figcaption>
         </figure>
-        <figure className="project-media-item">
+        <figure>
           <SmartImage
             src="/projects/chronotopophobias/mg-3.2.jpeg"
             alt="Chronotopophobias image 2"
@@ -164,11 +162,9 @@ export default function Chronotopophobias() {
             height={1080}
             priority
           />
-          <figcaption className="project-media-caption">
-            drone image 2
-          </figcaption>
+          <figcaption>drone image 2</figcaption>
         </figure>
-        <figure className="project-media-item">
+        <figure>
           <SmartImage
             src="/projects/chronotopophobias/mg-3.3.jpeg"
             alt="Chronotopophobias image 3"
@@ -176,11 +172,9 @@ export default function Chronotopophobias() {
             height={1080}
             priority
           />
-          <figcaption className="project-media-caption">
-            drone image 3
-          </figcaption>
+          <figcaption>drone image 3</figcaption>
         </figure>
-        <figure className="project-media-item">
+        <figure>
           <SmartImage
             src="/projects/chronotopophobias/mg-3.4.jpeg"
             alt="Chronotopophobias image 4"
@@ -188,11 +182,9 @@ export default function Chronotopophobias() {
             height={1080}
             priority
           />
-          <figcaption className="project-media-caption">
-            drone image 4
-          </figcaption>
+          <figcaption>drone image 4</figcaption>
         </figure>
-        <figure className="project-media-item">
+        <figure>
           <SmartImage
             src="/projects/chronotopophobias/mg-3.5.jpeg"
             alt="Chronotopophobias image 5"
@@ -200,11 +192,9 @@ export default function Chronotopophobias() {
             height={1080}
             priority
           />
-          <figcaption className="project-media-caption">
-            drone image 5
-          </figcaption>
+          <figcaption>drone image 5</figcaption>
         </figure>
-        <figure className="project-media-item">
+        <figure>
           <SmartImage
             src="/projects/chronotopophobias/mg-3.6.jpeg"
             alt="Chronotopophobias image 6"
@@ -212,11 +202,9 @@ export default function Chronotopophobias() {
             height={1080}
             priority
           />
-          <figcaption className="project-media-caption">
-            drone image 6
-          </figcaption>
+          <figcaption>drone image 6</figcaption>
         </figure>
-        <figure className="project-media-item">
+        <figure>
           <SmartImage
             src="/projects/chronotopophobias/mg-3.7.jpeg"
             alt="Chronotopophobias image 7"
@@ -224,11 +212,9 @@ export default function Chronotopophobias() {
             height={1080}
             priority
           />
-          <figcaption className="project-media-caption">
-            drone image 7
-          </figcaption>
+          <figcaption>drone image 7</figcaption>
         </figure>
-        <figure className="project-media-item">
+        <figure>
           <SmartImage
             src="/projects/chronotopophobias/mg-3.8.jpeg"
             alt="Chronotopophobias image 8"
@@ -236,12 +222,10 @@ export default function Chronotopophobias() {
             height={1080}
             priority
           />
-          <figcaption className="project-media-caption">
-            drone image 8
-          </figcaption>
+          <figcaption>drone image 8</figcaption>
         </figure>
       </MediaGrid>
-      <div className="project-body prose max-w-none">
+      <div className="content-body ">
         <p>
           The majority of my life so far, has been lived in Fairfield, Alabama.
           Though I now live and work in Minnesota, Fairfield was my first
@@ -252,7 +236,7 @@ export default function Chronotopophobias() {
         </p>{" "}
       </div>
       <MediaGrid>
-        <figure className="project-media-item">
+        <figure>
           <SmartImage
             src="/projects/chronotopophobias/mg-4.1.jpeg"
             alt="Chronotopophobias image 1"
@@ -260,11 +244,9 @@ export default function Chronotopophobias() {
             height={1080}
             priority
           />
-          <figcaption className="project-media-caption">
-            drone image 1
-          </figcaption>
+          <figcaption>drone image 1</figcaption>
         </figure>
-        <figure className="project-media-item">
+        <figure>
           <SmartImage
             src="/projects/chronotopophobias/mg-4.2.jpeg"
             alt="Chronotopophobias image 2"
@@ -272,11 +254,9 @@ export default function Chronotopophobias() {
             height={1080}
             priority
           />
-          <figcaption className="project-media-caption">
-            drone image 2
-          </figcaption>
+          <figcaption>drone image 2</figcaption>
         </figure>
-        <figure className="project-media-item">
+        <figure>
           <SmartImage
             src="/projects/chronotopophobias/mg-4.3.jpeg"
             alt="Chronotopophobias image 3"
@@ -284,11 +264,9 @@ export default function Chronotopophobias() {
             height={1080}
             priority
           />
-          <figcaption className="project-media-caption">
-            drone image 3
-          </figcaption>
+          <figcaption>drone image 3</figcaption>
         </figure>
-        <figure className="project-media-item">
+        <figure>
           <SmartImage
             src="/projects/chronotopophobias/mg-4.4.jpeg"
             alt="Chronotopophobias image 4"
@@ -296,11 +274,9 @@ export default function Chronotopophobias() {
             height={1080}
             priority
           />
-          <figcaption className="project-media-caption">
-            drone image 4
-          </figcaption>
+          <figcaption>drone image 4</figcaption>
         </figure>
-        <figure className="project-media-item">
+        <figure>
           <SmartImage
             src="/projects/chronotopophobias/mg-4.5.jpeg"
             alt="Chronotopophobias image 5"
@@ -308,11 +284,9 @@ export default function Chronotopophobias() {
             height={1080}
             priority
           />
-          <figcaption className="project-media-caption">
-            drone image 5
-          </figcaption>
+          <figcaption>drone image 5</figcaption>
         </figure>
-        <figure className="project-media-item">
+        <figure>
           <SmartImage
             src="/projects/chronotopophobias/mg-4.6.jpeg"
             alt="Chronotopophobias image 6"
@@ -320,11 +294,9 @@ export default function Chronotopophobias() {
             height={1080}
             priority
           />
-          <figcaption className="project-media-caption">
-            drone image 6
-          </figcaption>
+          <figcaption>drone image 6</figcaption>
         </figure>
-        <figure className="project-media-item">
+        <figure>
           <SmartImage
             src="/projects/chronotopophobias/mg-4.7.jpeg"
             alt="Chronotopophobias image 7"
@@ -332,11 +304,9 @@ export default function Chronotopophobias() {
             height={1080}
             priority
           />
-          <figcaption className="project-media-caption">
-            drone image 7
-          </figcaption>
+          <figcaption>drone image 7</figcaption>
         </figure>
-        <figure className="project-media-item">
+        <figure>
           <SmartImage
             src="/projects/chronotopophobias/mg-4.8.jpeg"
             alt="Chronotopophobias image 8"
@@ -344,12 +314,10 @@ export default function Chronotopophobias() {
             height={1080}
             priority
           />
-          <figcaption className="project-media-caption">
-            drone image 8
-          </figcaption>
+          <figcaption>drone image 8</figcaption>
         </figure>
       </MediaGrid>
-      <div className="project-body prose max-w-none">
+      <div className="content-body ">
         <p>
           Over the past two years I have worked with my mother, to visit,
           document, and describe the houses that she and her sisters, my
@@ -371,7 +339,7 @@ export default function Chronotopophobias() {
           truths of these places and what a more experimental approach to
           Blackness and cartography might yield.
         </p>
-        <div className="project-divider"></div>
+        <div className="content-divider"></div>
       </div>
     </article>
   );
