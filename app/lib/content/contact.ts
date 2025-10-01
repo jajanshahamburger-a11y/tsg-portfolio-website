@@ -5,8 +5,7 @@ import type { ContactItem } from "../definitions";
 // Add items here; each must specify a component name found in
 // app/components/rooms/contact/ (or .../contact/components/)
 export const contactItems: ContactItem[] = [
-  // Example:
-  // { slug: 'general', title: 'General Contact', component: 'GeneralContact' },
+  { slug: "general", title: "General Contact", component: "GeneralContact" },
 ];
 
 

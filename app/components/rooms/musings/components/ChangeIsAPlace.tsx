@@ -20,6 +20,14 @@ export default function ChangeIsAPlace() {
         <h1 className="musing-title">Change is a Place: Black Landscapes</h1>
       </header>
       <div className="content-body ">
+        <p>
+          This essay was originally published as 'Change is a Place: Black
+          Landscapes' in Issue 4 of New Suns: <i>Unearthing Common Ground</i>,
+          February 2022.{" "}
+          <a href="https://newsuns.net/tia-simone-gardner-change-is-a-place/">
+            You can read the full article here.
+          </a>
+        </p>
         <Callout>
           <Quote cite="Octavia Butler, Parable of the Sower">
             {" "}
@@ -29,8 +37,6 @@ export default function ChangeIsAPlace() {
             <br /> God Is Change.”
           </Quote>
         </Callout>
-      </div>
-      <div className="content-body ">
         <p>
           <i>When was the last time you went home? </i>
           <br /> <br /> I currently live in Saint Paul, Minnesota but it is hard

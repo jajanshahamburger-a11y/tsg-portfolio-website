@@ -5,6 +5,5 @@ import type { Course } from '../definitions';
 // Add a course entry; each must specify a component name found in
 // app/components/rooms/teaching/ (or .../teaching/components/)
 export const courses: Course[] = [
-  // Example:
-  // { slug: 'intro-to-urbanism', title: 'Intro to Urbanism', year: 2024, component: 'IntroToUrbanism' },
+  { slug: "river-gulf-ocean", title: "The River, the Gulf, and theOcean", year: 2022, component: "RiverGulfOcean" },
 ];

@@ -32,20 +32,15 @@
 
 /* Download button */
 .about-download-button {
-  display: inline-block;
-  margin: 0;
   padding: 0.75rem 1.5rem;
+  padding-bottom: var(--space-xxs);
   border: 1px dotted rgba(0, 0, 0, 1);
-  background: transparent;
-  color: rgba(0, 0, 0, 1);
   text-decoration: none;
   font-family: var(--font-futura-triplex-regular);
-  font-size: 0.875rem;
+  font-size: var(--font-size-sm-plus);
+  border-radius: var(--corner-radius-sm);
   text-transform: uppercase;
-  letter-spacing: 0.05em;
   transition: all 0.2s ease;
-  cursor: pointer;
-  flex-shrink: 0;
 }
 
 .about-download-button:hover {

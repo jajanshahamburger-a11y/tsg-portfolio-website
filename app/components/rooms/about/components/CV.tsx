@@ -1,7 +1,5 @@
 import PdfViewer from "@/app/components/ui/PdfViewer";
 import "../about-styles.css";
-import Figure from "@/app/components/typography/Figure";
-import SmartImage from "@/app/components/ui/SmartImage";
 
 export default function CV() {
   return (
@@ -16,7 +14,7 @@ export default function CV() {
           download="Tia-Simone_Gardner_CV.pdf"
           className="about-download-button"
         >
-          Download CV
+          ⤵︎ Download CV
         </a>
       </header>
       <PdfViewer
