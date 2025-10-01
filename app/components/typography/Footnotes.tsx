@@ -20,7 +20,11 @@ export function FootnoteRef({
       id={refId}
       className={`align-super text-xs font-futura-triplex-regular ${className}`}
     >
-      <a className="cursor-help" href={`#${noteId}`}>
+      <a
+        className="cursor-help"
+        href={`#${noteId}`}
+        style={{ textDecoration: "none" }}
+      >
         {label}
       </a>
     </sup>

@@ -1,5 +1,6 @@
 import SmartImage from "@/app/components/ui/SmartImage";
 import Figure from "@/app/components/typography/Figure";
+import Quote from "@/app/components/typography/Quote";
 import Callout from "@/app/components/typography/Callout";
 import "../musing-styles.css";
 
@@ -15,21 +16,18 @@ export default function ChangeIsAPlace() {
         />
       </Figure>
       <header className="musing-header">
-        <p className="musing-meta">Essay ⋅ 2025</p>
+        <p className="musing-meta">Essay ⋅ 2022</p>
         <h1 className="musing-title">Change is a Place: Black Landscapes</h1>
       </header>
       <div className="musing-body prose max-w-none">
         <Callout>
-          <p className="musing-quote-text">
+          <Quote cite="Octavia Butler, Parable of the Sower">
             {" "}
             “All that you touch you Change.
             <br /> All that you Change Changes you. <br />
             The only lasting truth Is Change.
             <br /> God Is Change.”
-          </p>
-          <div className="musing-quote-cite">
-            — Octavia Butler, <i>Parable of the Sower</i>
-          </div>
+          </Quote>
         </Callout>
       </div>
       <div className="musing-body prose max-w-none">

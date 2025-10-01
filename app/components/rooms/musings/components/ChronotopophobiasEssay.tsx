@@ -29,7 +29,7 @@ export default function ChronotopophobiasEssay() {
       </Figure>
 
       <header className="musing-header">
-        <p className="musing-meta">Essay ⋅ 2025</p>
+        <p className="musing-meta">Essay ⋅ 2020</p>
         <h1 className="musing-title">Chronotopophobias</h1>
       </header>
 
@@ -48,14 +48,11 @@ export default function ChronotopophobiasEssay() {
             proximities. Proximities to colorlines, the earth, the past, and to
             one another.
           </p>
-          <div className="musing-quote">
-            <p className="musing-quote-text">
-              “In the process of recollecting the story of the past, we
-              repeatedly lose the plot.”
-              <FootnoteRef n={1} />
-            </p>
-            <div className="musing-quote-cite">— Tavia Nyong’o</div>
-          </div>
+          <Quote cite="Tavia Nyong’o">
+            “In the process of recollecting the story of the past, we repeatedly
+            lose the plot.”
+            <FootnoteRef n={1} />
+          </Quote>
         </div>
         <p>
           On the periphery of Birmingham, Alabama, a former swamp, the future of
@@ -504,7 +501,7 @@ export default function ChronotopophobiasEssay() {
         </p>
       </div>
       <div className="musing-body">
-        <h2 className="musing-heading"> Prologue</h2>
+        <h2 className="musing-heading"> Epilogue </h2>
         <p>
           Of course I started writing this during an epic event, the beginning
           verses of the COVID-19 pandemic. And during this writing, another epic

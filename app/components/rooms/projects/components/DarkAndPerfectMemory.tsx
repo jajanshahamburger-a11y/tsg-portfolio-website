@@ -1,4 +1,6 @@
 // app/components/rooms/projects/DarkAndPerfectMemory.tsx
+"use client";
+
 import SmartImage from "@/app/components/ui/SmartImage";
 import "../project-styles.css";
 import Figure from "@/app/components/typography/Figure";
@@ -9,8 +11,12 @@ import {
   Footnotes,
   FootnoteItem,
 } from "@/app/components/typography/Footnotes";
+import Callout from "@/app/components/typography/Callout";
+import { useState } from "react";
 
 export default function DarkAndPerfectMemory() {
+  const [isIframeLoaded, setIsIframeLoaded] = useState(false);
+
   return (
     <article className="project-container">
       <Figure
@@ -30,9 +36,108 @@ export default function DarkAndPerfectMemory() {
           Dark and Perfect Memory <span className="project-year">2021</span>
         </h1>
       </div>
+      <div className="project-body prose max-w-none">
+        <p>
+          An introductory excerpt from{" "}
+          <a
+            target="_blank"
+            rel="noopener noreferrer"
+            href="https://www.gallery44.org/exhibitions/dark-and-perfect-memories"
+          >
+            the Gallery 44 website:
+          </a>
+        </p>
+        <Quote>
+          "Tia-Simone Gardner’s first Canadian exhibition will explore the
+          legacy of the Mississippi River, the second-largest watershed in North
+          America, its relationship to the transatlantic slave trade and the
+          development of the United States’ economy. Gardner uses archival
+          documentation and digital mapping technology to reflect on how the
+          river is a tool of enclosure within the slavery industrial complex.
+          The Mississippi River, is the basis of the carceral landscape; the
+          riverboats represent technologies of transportation and enclosure.
+          This landscape is used as a tool of oppression, involving the
+          formation of oppositional geography where Black people are treated as
+          economic objects. The slave ship is a location of Black subjectivity,
+          human terror and Black resistance."
+        </Quote>
+      </div>
+      <MediaGrid>
+        <figure className="project-media-item">
+          <SmartImage
+            src="/projects/dark-and-perfect-memory/mg1.jpg"
+            alt="Dark and Perfect Memory image 1"
+            width={1920}
+            height={1080}
+          />
+          <figcaption className="project-media-caption">
+            Dark and Perfect Memory image 1
+          </figcaption>
+        </figure>
+        <figure className="project-media-item">
+          <SmartImage
+            src="/projects/dark-and-perfect-memory/mg2.jpg"
+            alt="Dark and Perfect Memory image 1"
+            width={1920}
+            height={1080}
+          />
+          <figcaption className="project-media-caption">
+            Dark and Perfect Memory image 1
+          </figcaption>
+        </figure>
+      </MediaGrid>
+      <Figure
+        align="wide"
+        caption="Embedded Iframe: The River — an Annotated Archival Video. (Gallery 44)"
+      >
+        <div className="relative overflow-hidden border-2 border-dotted border-gray-400">
+          {!isIframeLoaded && (
+            <div className="absolute inset-0 animate-pulse bg-[linear-gradient(110deg,_#e5e7eb,_45%,_#f3f4f6,_55%,_#e5e7eb)] bg-[length:200%_100%]"></div>
+          )}
+          <iframe
+            src="https://theriver.gallery44.org/"
+            title="The River — Gallery 44"
+            loading="lazy"
+            allowFullScreen
+            style={{ width: "100%", height: "70vh", border: 0 }}
+            referrerPolicy="no-referrer-when-downgrade"
+            onLoad={() => setIsIframeLoaded(true)}
+            className={`transition-opacity duration-500 ${
+              isIframeLoaded ? "opacity-100" : "opacity-0"
+            }`}
+          />
+        </div>
+        <figcaption className="project-media-caption text-center">
+          <a
+            href="https://theriver.gallery44.org/"
+            className="underline decoration-dotted underline-offset-2"
+          >
+            View full site here
+          </a>
+        </figcaption>
+      </Figure>
       {/* Body */}
       <div className="project-body prose max-w-none">
-        <h2>The carceral landscape had a water birth.</h2>{" "}
+        <Callout>
+          <h2 className="uppercase">
+            There is Something in the Water <br /> by Lillian O’Brien Davis
+          </h2>
+          <p>
+            The following essay was written as an accompaniment to the
+            exhibition "Dark and Perfect Memories" by Tia-Simone Gardner. You
+            can view the PDF of the essay{" "}
+            <a
+              className="underline decoration-dotted underline-offset-2"
+              href="/projects/dark-and-perfect-memory/essay.pdf"
+            >
+              here
+            </a>
+            .
+          </p>
+        </Callout>
+        <h2 className="project-heading">
+          The carceral landscape had a water birth.
+        </h2>{" "}
         <p>
           With the exhibition, Dark and Perfect Memories, artist Tia-Simone
           Gardner continues her exploration of the relationship between
@@ -57,17 +162,16 @@ export default function DarkAndPerfectMemory() {
           crops and sugarcane were transported by riverboat from plantations to
           waiting ships who took the raw materials to England to be processed.
         </p>
+        <p>In her essay “The Site of Memory,” Toni Morrison writes:</p>
+        <Quote>
+          they straightened out the Mississippi river in places, to make room
+          for houses and livable acreage. Occasionally the river floods these
+          places. “Floods” is the word they use, but in fact it is not flooding;
+          it is remembering. Remembering where it used to be. All water has a
+          perfect memory and is forever trying to get back to where it was.
+          <FootnoteRef n={2} />
+        </Quote>
         <p>
-          In her essay “The Site of Memory,” Toni Morrison writes,{" "}
-          <Quote>
-            they straightened out the Mississippi river in places, to make room
-            for houses and livable acreage. Occasionally the river floods these
-            places. “Floods” is the word they use, but in fact it is not
-            flooding; it is remembering. Remembering where it used to be. All
-            water has a perfect memory and is forever trying to get back to
-            where it was.
-            <FootnoteRef n={2} />
-          </Quote>
           Along with understanding the vessels themselves as site of
           carcerality, Gardner reflects on the river as a place where the
           economic boom of the slavery industrial complex is conscentrated. The
@@ -81,7 +185,7 @@ export default function DarkAndPerfectMemory() {
           enslaved people who lost their lives—and created their freedom—along
           its shores.
         </p>
-        <h2>Carcerality & Surveillance</h2>
+        <h2 className="project-heading">Carcerality & Surveillance</h2>
         <p>
           Theorist Simone Browne explores the view from “under the hatches” in
           her book, Dark Matters: On the Surveillance of Blackness (2015)—a view
@@ -151,14 +255,16 @@ export default function DarkAndPerfectMemory() {
 model, 2021"
       >
         <SmartImage
-          src="/projects/dark-and-perfect-memory/image1.jpeg"
+          src="/projects/dark-and-perfect-memory/marktwain.jpg"
           alt="Dark and Perfect Memory image 1"
           width={1920}
           height={1080}
         />
       </Figure>
       <div className="project-body prose max-w-none">
-        <h2> Here is an image that tells part of the story. </h2>
+        <h2 className="project-heading">
+          Here is an image that tells part of the story.
+        </h2>
         <p>
           As Toni Morrison writes “...memories and recollections won’t give me
           total access to the unwritten interior life of these people. Only the
@@ -185,6 +291,20 @@ model, 2021"
           the graves in its depths remain.
         </p>
       </div>
+      <Figure
+        caption="Tia-Simone Gardner, “...when we had a smooth sea and moderate
+wind, two of my wearied countrymen who were chained together,
+(I was near them at the time) preferring death to such a life
+of misery somehow made through the nettings and jumped into
+the sea”, velvet on wood, 2019, courtesy of the artist"
+      >
+        <SmartImage
+          src="/projects/dark-and-perfect-memory/centerpiece.jpg"
+          alt="Compass"
+          width={1920}
+          height={1080}
+        />
+      </Figure>
       <Footnotes>
         <FootnoteItem n={1}>
           Lee Sandlin, Wicked River: The Mississippi When It Last Ran Wild. New
@@ -246,11 +366,6 @@ model, 2021"
           Place.” Social and Cultural Geography, 12:8, 947– 963.
         </FootnoteItem>
       </Footnotes>
-      <p>
-        <a href="https://www.tia-simone.com/dark-and-perfect-memory">
-          View PDF of essay
-        </a>
-      </p>
     </article>
   );
 }

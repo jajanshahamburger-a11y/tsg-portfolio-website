@@ -71,12 +71,17 @@ body {
 .img-fade-enter-active { opacity: 1; transition: opacity 500ms ease; }
 
 h2 {
+  color: rgba(0, 0, 0, 1);
   font-family: var(--font-futura-triplex-regular);
-  text-transform: uppercase;
   margin-left: 1.5rem;
   font-size: 1.25rem;
   line-height: 1.25;
   margin-bottom: 1rem;
+}
+
+a {
+  text-decoration: underline;
+  text-decoration-style: dotted;
 }
 
 /* Font utility classes */

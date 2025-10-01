@@ -15,7 +15,7 @@ export default function Figure({
   children,
 }: PropsWithChildren<FigureProps>) {
   const alignClass = cover
-    ? "musing-cover project-cover"
+    ? "musing-cover project-cover about-cover"
     : align === "wide"
     ? "musing-figure-centerpiece-wide project-figure-centerpiece"
     : align === "center"

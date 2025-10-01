@@ -1,0 +1,39 @@
+/* About Page Styles - Specific to About section */
+
+/* Container */
+.about-container {
+  max-width: none;
+  margin: 0;
+  padding: 0;
+}
+
+/* Header: left-aligned, simple spacing */
+.about-header {
+  margin: 2rem 2rem 1rem 2rem;
+}
+
+.about-title {
+  font-family: var(--font-times-triplex-italic);
+  font-size: 2.25rem;
+  line-height: 1.2;
+  margin: 0.5rem 0 0.25rem 0;
+}
+
+.about-meta {
+  font-family: var(--font-times-triplex-regular);
+  font-size: 1rem;
+}
+
+/* Cover image section */
+.about-cover {
+  margin-top: -2.5rem;
+  margin-left: -2.5rem;
+  margin-right: -2.5rem;
+}
+
+.about-cover img {
+  width: 100%;
+  max-height: 450px;
+  object-fit: cover;
+  display: block;
+}

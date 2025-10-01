@@ -25,20 +25,6 @@
 }
 
 
-
-/* Ensure Tailwind Typography prose uses black text in content areas */
-.project-body.prose,
-.musing-body.prose {
-  --tw-prose-body: rgba(0, 0, 0, 1);
-  --tw-prose-headings: rgba(0, 0, 0, 1);
-  --tw-prose-bold: rgba(0, 0, 0, 1);
-  --tw-prose-quotes: rgba(0, 0, 0, 1);
-  --tw-prose-counters: rgba(0, 0, 0, 1);
-  --tw-prose-bullets: rgba(0, 0, 0, 1);
-  --tw-prose-hr: rgba(0, 0, 0, 0.2);
-  --tw-prose-captions: var(--color-text-muted);
-}
-
 /* Media grid */
 .project-media,
 .musing-media {
@@ -157,12 +143,19 @@
 
 .project-quote-cite,
 .musing-quote-cite {
-  margin-top: 0.75rem;
+  color: rgba(0, 0, 0, 1);
+  margin-top: 2rem;
   text-transform: uppercase;
   font-family: var(--font-futura-triplex-regular);
   font-size: 0.875rem;
   letter-spacing: 0.03em;
-  color: rgba(0, 0, 0, 1);
+}
+.project-quote-cite::before,
+.musing-quote-cite::before {
+  content: " — ";
+  font-family: inherit;
+  font-size: inherit;
+  letter-spacing: inherit;
 }
 
 .project-heading,
@@ -171,7 +164,6 @@
   font-size: 1.25rem;
   line-height: 1.85;
   letter-spacing: 0.03em;
-  color: rgba(0, 0, 0, 1);
 }
 
 /* Callouts */

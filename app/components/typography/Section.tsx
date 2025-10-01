@@ -1,4 +1,5 @@
 import { PropsWithChildren, HTMLAttributes } from "react";
+import type { JSX } from "react";
 
 type SectionProps = HTMLAttributes<HTMLElement> & {
   as?: keyof JSX.IntrinsicElements;
