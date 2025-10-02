@@ -27,9 +27,9 @@ export default function SubpageSidebar({ roomId }: SubpageSidebarProps) {
   return (
     <aside className="content-aside">
       {/* Top header: Floorplan (left) + RETURN (right) */}
-      <div className="p-6 pt-6 pb-0 flex items-start justify-between">
+      <div className="p-6 pb-0 flex items-start justify-between">
         <div className="flex justify-start">
-          <div className="w-[14vh] h-auto">
+          <div className="w-[16vh] h-auto">
             <Floorplan hoveredRoom={roomId} />
           </div>
         </div>

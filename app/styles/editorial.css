@@ -327,6 +327,8 @@
   font-size: var(--font-size-4xl);
   line-height: var(--line-height-sm);
 }
+
+[data-kind="about"] .content-title h1,
 [data-kind="musing"] .content-title h1 {
   font-family: var(--font-times-triplex-italic);
   font-size: var(--font-size-3xl);
