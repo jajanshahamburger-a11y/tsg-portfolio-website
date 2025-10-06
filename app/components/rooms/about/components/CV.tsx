@@ -18,7 +18,7 @@ export default function CV() {
         </a>
       </header>
       <PdfViewer
-        src="/about/cv/cv.pdf"
+        src="/about/cv/CV.pdf"
         title="Curriculum Vitae"
         height="1000px"
       />

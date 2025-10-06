@@ -7,17 +7,6 @@ import "../project-styles.css";
 export default function SayItBackToMe() {
   return (
     <article className="project-container" data-kind="project">
-      <Figure cover>
-        <SmartImage
-          src="/projects/say-it-back-to-me/cover.jpg"
-          alt="Say It Back to Me cover"
-          width={1920}
-          height={1080}
-        />
-        <figcaption className="content-media-caption">
-          Say It Back to Me Installation Opening
-        </figcaption>
-      </Figure>
       <div className="content-title">
         <h1>
           Say It Back to Me <span> 2021 </span>
