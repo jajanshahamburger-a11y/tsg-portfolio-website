@@ -1,124 +1,176 @@
 ---
 alwaysApply: true
 ---
+
 ## Foundational Directory Tree
 
 ```
 tsg-portfolio-website/
 ├── app/
-│   ├── (pages)/                  # Group for all main pages/rooms
-│   │   ├── projects/             # The Driveway
+│   ├── (pages)/                  # Route group for all main pages/rooms
+│   │   ├── about/
+│   │   │   ├── [slug]/
+│   │   │   │   └── page.tsx
 │   │   │   └── page.tsx
-│   │   ├── musings/              # The Garage
+│   │   ├── attic/
+│   │   │   └── page.tsx         # Placeholder (empty page)
+│   │   ├── contact/
+│   │   │   ├── [slug]/
+│   │   │   │   └── page.tsx
 │   │   │   └── page.tsx
-│   │   ├── about/                # The Living Room
+│   │   ├── crawl-space/
+│   │   │   └── page.tsx         # Placeholder (empty page)
+│   │   ├── floors/              # (present; reserved for future use)
+│   │   ├── musings/
+│   │   │   ├── [slug]/
+│   │   │   │   └── page.tsx
 │   │   │   └── page.tsx
-│   │   ├── teaching/             # The Kitchen
+│   │   ├── projects/
+│   │   │   ├── [slug]/
+│   │   │   │   └── page.tsx
 │   │   │   └── page.tsx
-│   │   └── contact/              # The Bedroom
+│   │   └── teaching/
+│   │       ├── [slug]/
+│   │       │   └── page.tsx
 │   │       └── page.tsx
 │   │
 │   ├── components/
 │   │   ├── navigation/
 │   │   │   ├── FloorNavigator.tsx
 │   │   │   ├── RoomNavigator.tsx
-│   │   │   └── SidebarNavigator.tsx
+│   │   │   ├── SidebarNavigator.tsx
+│   │   │   └── SubpageSidebar.tsx
 │   │   ├── rooms/
+│   │   │   ├── about/
+│   │   │   │   ├── about-styles.css
+│   │   │   │   └── components/
+│   │   │   │       ├── AboutMe.tsx
+│   │   │   │       └── CV.tsx
+│   │   │   ├── contact/
+│   │   │   │   └── components/
+│   │   │   │       └── GeneralContact.tsx
 │   │   │   ├── landing/
-│   │   │   │   └── Floorplan.tsx
-│   │   │   ├── projects/         # Components for Projects
-│   │   │   │   └── ProjectCard.tsx
-│   │   │   ├── musings/           # Components for Musings
-│   │   │   │   └── MusingEntry.tsx
-│   │   │   ├── about/      # Components for About
-│   │   │   │   └── CV.tsx
-│   │   │   └── teaching/          # Components for Teaching
-│   │   │       └── CourseCard.tsx
-│   │   └── ui/                   # General, reusable UI components
-│   │       ├── Button.tsx
-│   │       └── Card.tsx
-│   │
-│   ├── lib/
-│   │   ├── data.ts               # Functions to fetch content
-│   │   ├── definitions.ts        # TypeScript type definitions
-│   │   ├── content/              # Where all editable content lives
-│   │   │   ├── projects.ts
+│   │   │   │   ├── Floorplan.tsx
+│   │   │   │   └── RoomInfoPanel.tsx
 │   │   │   ├── musings/
-│   │   │   │   ├── my-first-musing.mdx
-│   │   │   │   └── another-musing.mdx
-│   │   │   └── teaching.ts
-│   │   └── utils.ts              # Utility functions
+│   │   │   │   ├── GenericMusing.tsx
+│   │   │   │   ├── musing-styles.css
+│   │   │   │   └── components/
+│   │   │   │       [4 files in subtree: 4 *.tsx]
+│   │   │   ├── projects/
+│   │   │   │   ├── GenericProject.tsx
+│   │   │   │   ├── project-styles.css
+│   │   │   │   ├── ProjectCard.tsx
+│   │   │   │   └── components/
+│   │   │   │       [8 files in subtree: 8 *.tsx]
+│   │   │   └── teaching/
+│   │   │       ├── CourseCard.tsx
+│   │   │       └── components/
+│   │   │           [1 file in subtree: 1 *.tsx]
+│   │   ├── typography/
+│   │   │   ├── Callout.tsx
+│   │   │   ├── Figure.tsx
+│   │   │   ├── Footnotes.tsx
+│   │   │   ├── MediaGrid.tsx
+│   │   │   ├── Quote.tsx
+│   │   │   └── Section.tsx
+│   │   └── ui/
+│   │       ├── ArrowIcon.tsx
+│   │       ├── PdfViewer.tsx
+│   │       └── SmartImage.tsx
 │   │
-│   ├── globals.css
-│   ├── layout.tsx                # Root layout
-│   └── page.tsx                  # The Porch (Landing Page)
+│   ├── favicon.ico
+│   ├── globals.css               # Tailwind + CSS tokens + global utilities
+│   ├── layout.tsx                # Root layout (fonts + body class)
+│   ├── lib/
+│   │   ├── content/              # Editable content manifests (slug → component)
+│   │   │   ├── about.ts
+│   │   │   ├── contact.ts
+│   │   │   ├── musings.ts
+│   │   │   ├── projects.ts
+│   │   │   └── teaching.ts
+│   │   ├── data.ts               # Derived navigation + getters + href builder
+│   │   ├── definitions.ts        # Shared types for content/navigation
+│   │   └── utils.ts
+│   ├── page.tsx                  # Landing (Porch) with Floorplan + Sidebar
+│   └── styles/
+│       └── editorial.css
 │
-├── public/
-│   ├── floorplan-ground.svg
-│   └── ...other assets
-│
-├── FILE_STRUCTURE_GUIDE.md     # This file
+├── next-env.d.ts
 ├── next.config.ts
 ├── package.json
+├── postcss.config.mjs
+├── public/
+│   ├── about/
+│   │   ├── cv/
+│   │   │   ├── cover.jpeg
+│   │   │   └── CV.pdf
+│   │   └── headshot.jpg
+│   ├── arrow.svg
+│   ├── fonts/                    # Local fonts used via next/font/local
+│   │   ├── Futura-Simplex-Light.otf
+│   │   ├── Futura-Simplex-Regular.otf
+│   │   ├── Futura-Triplex-Bold.otf
+│   │   ├── Futura-Triplex-Regular.otf
+│   │   ├── Times-Duplex-Regular.otf
+│   │   ├── Times-Triplex-Bold.otf
+│   │   ├── Times-Triplex-Italic-Regular.otf
+│   │   └── Times-Triplex-Regular.otf
+│   ├── mainfloor.svg
+│   ├── musings/
+│   │   ├── change-is-a-place/
+│   │   │   ├── 1.jpeg
+│   │   │   └── 2.jpeg
+│   │   ├── chronotopophobias/
+│   │   │   ├── 1.jpeg
+│   │   │   ├── 2.jpeg
+│   │   │   ├── 3.jpeg
+│   │   │   ├── 4.jpeg
+│   │   │   ├── 5.jpeg
+│   │   │   ├── 6.jpeg
+│   │   │   └── 7.jpeg
+│   │   ├── landscrapes/
+│   │   │   ├── cover.jpeg
+│   │   │   └── Landscrape.pdf
+│   │   └── theres-something-in-the-water/
+│   │       ├── cover.jpeg
+│   │       └── There's Something in the Water.pdf
+│   └── projects/
+│       ├── black-power-station/  # images + video
+│       ├── chronotopophobias/
+│       ├── dark-and-perfect-memory/
+│       ├── magic-mountains-magic-cities/
+│       ├── neither-one-or-somewhere-inbetween/
+│       ├── salt-water-sweet-water/
+│       ├── say-it-back-to-me/
+│       └── unvessel/
+├── README.md
 └── tsconfig.json
-```## Foundational Directory Tree
+```
 
-```
-tsg-portfolio-website/
-├── app/
-│   ├── (pages)/                  # Group for all main pages/rooms
-│   │   ├── projects/             # The Driveway
-│   │   │   └── page.tsx
-│   │   ├── musings/              # The Garage
-│   │   │   └── page.tsx
-│   │   ├── about/                # The Living Room
-│   │   │   └── page.tsx
-│   │   ├── teaching/             # The Kitchen
-│   │   │   └── page.tsx
-│   │   └── contact/              # The Bedroom
-│   │       └── page.tsx
-│   │
-│   ├── components/
-│   │   ├── navigation/
-│   │   │   ├── FloorNavigator.tsx
-│   │   │   ├── RoomNavigator.tsx
-│   │   │   └── SidebarNavigator.tsx
-│   │   ├── rooms/
-│   │   │   ├── landing/
-│   │   │   │   └── Floorplan.tsx
-│   │   │   ├── projects/         # Components for Projects
-│   │   │   │   └── ProjectCard.tsx
-│   │   │   ├── musings/           # Components for Musings
-│   │   │   │   └── MusingEntry.tsx
-│   │   │   ├── about/      # Components for About
-│   │   │   │   └── CV.tsx
-│   │   │   └── teaching/          # Components for Teaching
-│   │   │       └── CourseCard.tsx
-│   │   └── ui/                   # General, reusable UI components
-│   │       ├── Button.tsx
-│   │       └── Card.tsx
-│   │
-│   ├── lib/
-│   │   ├── data.ts               # Functions to fetch content
-│   │   ├── definitions.ts        # TypeScript type definitions
-│   │   ├── content/              # Where all editable content lives
-│   │   │   ├── projects.ts
-│   │   │   ├── musings/
-│   │   │   │   ├── my-first-musing.mdx
-│   │   │   │   └── another-musing.mdx
-│   │   │   └── teaching.ts
-│   │   └── utils.ts              # Utility functions
-│   │
-│   ├── globals.css
-│   ├── layout.tsx                # Root layout
-│   └── page.tsx                  # The Porch (Landing Page)
-│
-├── public/
-│   ├── floorplan-ground.svg
-│   └── ...other assets
-│
-├── FILE_STRUCTURE_GUIDE.md     # This file
-├── next.config.ts
-├── package.json
-└── tsconfig.json
-```
+## Routing and Content Model
+
+- Uses Next.js App Router with a `(pages)` group for the five main rooms: `projects`, `musings`, `about`, `teaching`, `contact`. Additional floors: `attic`, `crawl-space`.
+- Each room has an index `page.tsx` and a dynamic `[slug]/page.tsx` that
+  dynamically imports a component based on the manifest in `app/lib/content/*`.
+- Content manifests (e.g., `projects.ts`, `musings.ts`) declare `{ slug, title, year?, type?, component }`.
+  The `[slug]` routes import from `app/components/rooms/{room}/components/{component}.tsx`.
+- `app/lib/data.ts` builds `navigationData` for sidebars and provides `elementHref` plus getters like `getProjectSlugs()` for `generateStaticParams`.
+
+## Navigation and Layout
+
+- Landing `app/page.tsx` renders a black left panel with `RoomInfoPanel` and an SVG `Floorplan` overlay mapping room ids (2–6) to sections, plus a right `SidebarNavigator` listing rooms/elements.
+- Subpages use the two-column layout via utilities `.content-layout`, `.content-aside`, `.content-main`.
+  `SubpageSidebar` provides a mini floorplan, room title, RETURN link, and the section’s elements.
+- `FloorNavigator` (top-left) switches between `attic`, main floor `/`, and `crawl-space`.
+
+## Styling and Typography
+
+- `app/globals.css` imports Tailwind and defines design tokens (colors, spacing, line-heights, radii, measures) as CSS custom properties.
+- Local fonts are loaded in `app/layout.tsx` via `next/font/local` (Futura Simplex/Triplex, Times Triplex/Duplex) and exposed as CSS variables used by utility classes like `.font-futura-*` and `.font-times-*`.
+- Additional reusable typography components live in `app/components/typography/*` and room-specific styles in each room folder.
+
+## House Metaphor Mapping
+
+- Room ids map to sections: `1 Porch (Landing)` • `2 Driveway (Projects)` • `3 Garage (Musings)` • `4 Living Room (About)` • `5 Kitchen (Teaching)` • `6 Bedroom (Contact)`.
+- `getRoomAnchor(id)` in `Floorplan.tsx` provides stable anchor points for overlay lines connecting the SVG floorplan to the table list.

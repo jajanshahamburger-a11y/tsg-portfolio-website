@@ -98,7 +98,7 @@ export default function DarkAndPerfectMemory() {
             style={{ width: "100%", height: "70vh", border: 0 }}
             referrerPolicy="no-referrer-when-downgrade"
             onLoad={() => setIsIframeLoaded(true)}
-            className={`transition-opacity duration-500 ${
+            className={`transition-opacity duration-1000 ${
               isIframeLoaded ? "opacity-100" : "opacity-0"
             }`}
           />

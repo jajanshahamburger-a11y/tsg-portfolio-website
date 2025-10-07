@@ -1,0 +1,113 @@
+---
+status: accepted
+date: 2025-10-06
+---
+
+# ADR-0001: Crawl Space Interactive Graph
+
+## Context
+
+- Site uses Next.js App Router with a manifest-driven content model and strict black/white typography aesthetics.
+- The Crawl Space should be a full-bleed black expanse with an interactive node-link visualization.
+- Nodes can be abstract media/text/link/video or composites; edges are directional (upstream → downstream) to imply hierarchy.
+- Target scale ≤ ~250 nodes (with headroom); lightweight; easy authoring via TypeScript manifest.
+- UX: consent dialog before entry, fade-to-black, short audio cues; nodes appear progressively. Clicking a node opens a modal with content and connections.
+
+## Decision
+
+1. Data source and authoring
+   - Store the graph in a TypeScript manifest at `app/lib/content/crawl-space.ts`.
+   - Provide a narrow, type-safe schema for nodes, edges, and block-based content, with an optional “component” escape hatch.
+
+```ts
+// Types live in app/lib/definitions.ts (or colocated in crawl-space.ts)
+export type CrawlNodeId = string;
+
+export type CrawlBlock =
+  | { kind: "text"; prose: string }
+  | { kind: "image"; src: string; alt?: string; caption?: string }
+  | { kind: "video"; src: string; poster?: string }
+  | { kind: "audio"; src: string }
+  | { kind: "pdf"; src: string }
+  | { kind: "link"; href: string; label?: string }
+  | { kind: "iframe"; src: string; title?: string }
+  | { kind: "component"; name: string }; // dynamic import escape hatch
+
+export type CrawlNode = {
+  id: CrawlNodeId;
+  title?: string;
+  blocks: CrawlBlock[]; // order defines composition
+  tags?: string[];
+  initialPos?: { x: number; y: number }; // optional seeded layout
+};
+
+export type CrawlEdge = { from: CrawlNodeId; to: CrawlNodeId }; // upstream → downstream
+
+export type CrawlSpaceGraph = { nodes: CrawlNode[]; edges: CrawlEdge[] };
+```
+
+2. Graph renderer
+
+   - Use `react-force-graph` (2D) with Canvas rendering and dynamic import on the crawl-space route.
+   - Force-directed layout; indicate direction via arrowheads and/or directional particles.
+   - Pan/zoom/hover/click interactions provided by the library; custom link/node styling matches black/white theme.
+
+3. Route and UI
+
+   - Implement as a client page at `app/(pages)/crawl-space/page.tsx`.
+   - On first entry, show a consent dialog; upon acceptance, fade to black and play brief audio cues; progressively reveal nodes (opacity/scale-in).
+   - Click on node → open an accessible modal rendering `blocks` with existing typography and media components; include a “Connections” panel listing upstream/downstream neighbors (click to focus/center).
+
+4. Audio
+
+   - Use plain `HTMLAudioElement` (or `howler.js` if we want fades/crossfades) gated by user interaction.
+
+5. Accessibility and preferences
+
+   - Respect `prefers-reduced-motion` (disable particle animations, shorten fades).
+   - Modal is focus-trapped, ESC closable, and keyboard accessible. Provide visible focus on nodes.
+
+6. Performance
+
+   - Dynamic import the graph library only on this route.
+   - Canvas-based rendering; lazy-load heavy media only when a node modal opens.
+   - Configure force sim `cooldownTicks` and seed positions when provided for stability.
+   - 250-node target is well within expected performance for Canvas + force-graph on modern devices.
+
+7. Repositioning scope
+   - Phase 1: observe-only layout with optional hover highlight.
+   - Phase 2 (stretch): enable node drag to reposition locally; persist ephemeral positions to `localStorage` (per-user) without affecting the manifest.
+
+## Rationale
+
+- Mirrors the project’s manifest-first content model; simple TS arrays enable quick edits and code review.
+- `react-force-graph` balances performance, flexibility, and minimal integration effort; dynamic import keeps other routes lean.
+- A block-based node content model maximizes future extensibility (PDF, audio, iframe, custom components) while keeping the default renderer straightforward.
+
+## Consequences
+
+- Adds one dependency (scoped to this route via dynamic import).
+- Requires a small renderer for content blocks and a modal component wired to existing typography and media components.
+- Authoring is simple but expects IDs to be unique and edges to be validated (we can add a dev-only validator).
+
+## Alternatives Considered
+
+- `d3-force` + custom Canvas: lightest runtime, highest control; more engineering (zoom/pan, hit-testing, drag, arrowheads, accessibility basics).
+- Cytoscape.js: strong layouts and plugins; heavier and visually more “diagram” than “art space”.
+- Sigma.js + graphology: great for larger graphs; higher conceptual overhead.
+- PIXI/Three: overkill for current scope; more code and bundle.
+
+## Implementation Outline (no code)
+
+- Data: add `app/lib/content/crawl-space.ts` manifest; optionally extend `app/lib/definitions.ts` with Crawl types.
+- Page: make `app/(pages)/crawl-space/page.tsx` a client component; dynamic-import `react-force-graph` and render from the manifest.
+- Entry: show consent dialog; after accept, fade and play audio; start rendering and reveal nodes.
+- Modal: build a small block renderer; reuse `SmartImage`, `PdfViewer`, and typography components; add `audio`/`iframe` handling.
+- Styling: adhere to `globals.css` tokens; use existing font utilities; keep high contrast on black.
+- A11y/Perf: implement focus management, reduced motion guardrails, lazy media load.
+
+## Open Questions (tracked for later)
+
+- Do we want a mini-map or “center on selection” command? (nice-to-have) yes, i do! a mini map would be great, as well as a center on selection command.
+- Should we support manifest-driven groups/collections for themed reveals? yes, this sounds good.
+- Any need to export/import a user-adjusted layout snapshot? no, there should be no need for this.

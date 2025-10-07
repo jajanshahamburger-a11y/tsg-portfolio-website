@@ -9,6 +9,12 @@ const futuraSimplexLight = localFont({
   display: "swap",
 });
 
+const futuraSimplexRegular = localFont({
+  src: "../public/fonts/Futura-Simplex-Regular.otf",
+  variable: "--font-futura-simplex-regular",
+  display: "swap",
+});
+
 const futuraTriplexRegular = localFont({
   src: "../public/fonts/Futura-Triplex-Regular.otf",
   variable: "--font-futura-triplex-regular",
@@ -60,7 +66,7 @@ export default function RootLayout({
   return (
     <html lang="en">
       <body
-        className={`${futuraSimplexLight.variable} ${futuraTriplexRegular.variable} ${futuraTriplexBold.variable} ${timesTriplexRegular.variable} ${timesTriplexItalic.variable} ${timesDuplexRegular.variable} ${timesTriplexBold.variable} antialiased`}
+        className={`${futuraSimplexLight.variable} ${futuraSimplexRegular.variable} ${futuraTriplexRegular.variable} ${futuraTriplexBold.variable} ${timesTriplexRegular.variable} ${timesTriplexItalic.variable} ${timesDuplexRegular.variable} ${timesTriplexBold.variable} antialiased`}
       >
         {children}
       </body>

@@ -7,9 +7,15 @@ import Floorplan, {
   getRoomAnchor,
 } from "./components/rooms/landing/Floorplan";
 import RoomInfoPanel from "./components/rooms/landing/RoomInfoPanel";
+import FloorNavigator from "./components/navigation/FloorNavigator";
+import Modal from "@/app/components/ui/Modal";
+import { useRouter } from "next/navigation";
 
 export default function Home() {
   const [hoveredRoom, setHoveredRoom] = useState<number | null>(null);
+  const [showCrawlModal, setShowCrawlModal] = useState(false);
+  const [fadeOut, setFadeOut] = useState(false);
+  const router = useRouter();
 
   // Refs for measurement and overlay
   const layoutRef = useRef<HTMLDivElement | null>(null);
@@ -18,7 +24,6 @@ export default function Home() {
   const textCellRefs = useRef<Record<number, HTMLTableCellElement | null>>({});
   const [overlayPath, setOverlayPath] = useState<string | null>(null);
 
-  // Helper: build connector path from room anchor (in viewBox coords) to table cell center (in page coords)
   const recomputeOverlay = useCallback(() => {
     if (!hoveredRoom) {
       setOverlayPath(null);
@@ -33,7 +38,6 @@ export default function Home() {
       return;
     }
 
-    // Get room anchor in viewBox coordinates and convert to screen/client coords
     const anchor = getRoomAnchor(hoveredRoom);
     if (!anchor) {
       setOverlayPath(null);
@@ -43,32 +47,26 @@ export default function Home() {
     const svgRect = svg.getBoundingClientRect();
     const layoutRect = layout.getBoundingClientRect();
 
-    // Convert anchor (viewBox) to pixels using current SVG transform
     const scaleX = svgRect.width / FLOORPLAN_VIEWBOX.width;
     const scaleY = svgRect.height / FLOORPLAN_VIEWBOX.height;
     const anchorClientX = svgRect.left + anchor.x * scaleX;
     const anchorClientY = svgRect.top + anchor.y * scaleY;
 
-    // Compute start point in layout-local coordinates
     const startX = anchorClientX - layoutRect.left;
     const startY = anchorClientY - layoutRect.top;
 
-    // Target: center-left of hovered table row
     const cellRect = cellEl.getBoundingClientRect();
-    // Aim to the RIGHT edge-middle of the right-hand text cell
-    const targetClientX = cellRect.right; // slight inset from the right border
+    const targetClientX = cellRect.right;
     const targetClientY = cellRect.top + cellRect.height / 2;
     const endX = targetClientX - layoutRect.left;
     const endY = targetClientY - layoutRect.top;
 
-    // Build a two-segment polyline: go horizontal halfway, then angle to end
     const halfX = startX + (endX - startX) * 0.4;
     const midX = halfX;
     const path = `M ${startX},${startY} L ${midX},${startY} L ${endX},${endY}`;
     setOverlayPath(path);
   }, [hoveredRoom]);
 
-  // Recompute on hover change and on resize/scroll
   useEffect(() => {
     recomputeOverlay();
   }, [recomputeOverlay]);
@@ -92,14 +90,24 @@ export default function Home() {
   const handleCellRefReady = useCallback(
     (map: Record<number, HTMLTableCellElement | null>) => {
       textCellRefs.current = map;
-      // Trigger measurement once refs available
       requestAnimationFrame(() => recomputeOverlay());
     },
     [recomputeOverlay]
   );
 
+  const openCrawlSpaceModal = () => setShowCrawlModal(true);
+  const handleEnterCrawlSpace = () => {
+    // Fade to full black, then navigate
+    setFadeOut(true);
+    setTimeout(() => router.push("/crawl-space"), 1000);
+  };
+
   return (
     <div className="flex min-h-screen bg-white">
+      {/* Top-left floor navigator */}
+      <div className="absolute top-4 left-4 z-20">
+        <FloorNavigator onOpenCrawlSpace={openCrawlSpaceModal} />
+      </div>
       <div
         ref={layoutRef}
         className="relative w-2/3 h-screen bg-black flex items-end justify-between pl-8 pr-8"
@@ -140,6 +148,41 @@ export default function Home() {
         </div>
       </div>
       <SidebarNavigator onRoomHover={setHoveredRoom} />
+
+      {/* Entry modal rendered on top of landing */}
+      <Modal
+        open={showCrawlModal}
+        onClose={() => setShowCrawlModal(false)}
+        ariaLabel="Enter Crawl Space"
+        overlayClassName="bg-black/70"
+      >
+        <h1 className="text-3xl font-futura-light mb-3 uppercase tracking-wide">
+          Enter the Crawl Space?
+        </h1>
+        <p className="font-times-regular text-white/80 mb-6">
+          A black expanse with an interactive graph. Audio may play.
+        </p>
+        <div className="flex gap-4 justify-end">
+          <button
+            className="px-4 py-2 border border-white/30 hover:bg-white hover:text-black transition font-futura-triplex-regular"
+            onClick={handleEnterCrawlSpace}
+          >
+            Enter
+          </button>
+          <button
+            className="px-4 py-2 border border-white/10 text-white/60 font-futura-triplex-regular"
+            onClick={() => setShowCrawlModal(false)}
+          >
+            Cancel
+          </button>
+        </div>
+      </Modal>
+
+      {/* Global fade to black when entering */}
+      {fadeOut && (
+        <div className="fixed inset-0 z-[1200] bg-black animate-[fadeout_0.5s_ease_forwards]" />
+      )}
+      <style>{`@keyframes fadeout { from { opacity: 0; } to { opacity: 1; } }`}</style>
     </div>
   );
 }
