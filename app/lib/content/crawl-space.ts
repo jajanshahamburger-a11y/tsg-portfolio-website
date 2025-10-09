@@ -10,6 +10,7 @@ import type { CrawlSpaceGraph } from "../definitions";
  * - blocks: content blocks rendered in the modal
  * - initialPos?: { x, y } optional seeded position in force layout
  * - thumbnailSrc?: string optional circular thumbnail (enlarges node)
+ * - size?: "sm" | "md" | "lg"
  * - headwaters?: boolean draws a halo and always-visible label
  * - icon?: string optional Unicode/icon for non-thumbnail nodes (overrides auto glyph)
  */
@@ -17,70 +18,116 @@ import type { CrawlSpaceGraph } from "../definitions";
 export const crawlSpace: CrawlSpaceGraph = {
   nodes: [
     {
-      id: "entry",
-      title: "boo boo booo booooo booo boo booo",
+      id: "green",
+      title: "green",
       blocks: [
-        { kind: "text", prose: "Welcome to the crawl space." },
-        { kind: "audio", src: "/audio/creak.mp3" },
+        { kind: "text", prose: "To make a prairie it takes a clover and one bee, One clover, and a bee. And revery. The revery alone will do, If bees are few." },
       ],
-      initialPos: { x: 0, y: 0 },
       headwaters: true,
-      icon: "✹",
+      thumbnailSrc: "/crawl-space/images/thumbnails/clover.png",
     },
     {
-      id: "zampa",
-      title: "ddff boo booo booooo booo boo booo",
+      id: "green1",
+      title: "a field of grass",
       blocks: [
-        { kind: "text", prose: "Welcome to the crawl space." },
-        { kind: "audio", src: "/audio/creak.mp3" },
+        { kind: "image", src: "/crawl-space/images/green1.jpg" },
       ],
-      initialPos: { x: 0, y: 0 },
+      thumbnailSrc: "/crawl-space/images/green1.jpg",
+    },
+    {
+      id: "green2",
+      title: "a field of clover",
+      blocks: [
+        { kind: "image", src: "/crawl-space/images/green2.jpg" },
+      ],
+      size: "lg",
+      thumbnailSrc: "/crawl-space/images/green2.jpg",
+    },
+    {
+      id: "green3",
+      title: "a tennis court",
+      blocks: [
+        { kind: "text", prose: "pong pong pong" },
+        { kind: "image", src: "/crawl-space/images/green3.jpg" },
+      ],
+      size: "lg",
+      thumbnailSrc: "/crawl-space/images/green3.jpg",
+    },
+    {
+      id: "onion",
+      title: "a red onion",
+      blocks: [
+        { kind: "text", prose: "hurts when you cut it" },
+        { kind: "image", src: "/crawl-space/images/thumbnails/onion.png" },
+      ],
       headwaters: true,
+      thumbnailSrc: "/crawl-space/images/thumbnails/onion.png",
     },
     {
-      id: "image-1",
-      title: "Image Node",
+      id: "cookie",
+      title: "baked goods",
       blocks: [
-        { kind: "image", src: "/musings/change-is-a-place/1.jpeg", alt: "", caption: "A still." },
+        { kind: "text", prose: "yummy" },
+        { kind: "image", src: "/crawl-space/images/thumbnails/cookie.png" },
       ],
-      thumbnailSrc: "/musings/change-is-a-place/1.jpeg",
+      headwaters: true,
+      thumbnailSrc: "/crawl-space/images/thumbnails/cookie.png",
     },
     {
-      id: "essay-1",
-      title: "Essay Excerpt",
+      id: "cookie-recipe",
+      title: "cookie recipe",
       blocks: [
-        { kind: "text", prose: "An excerpt from an essay…" },
-        { kind: "link", href: "/musings/landscrapes", label: "Read full" },
+        { kind: "text", prose: "1 cup flour, 1 cup sugar, 1 cup butter, 1 cup chocolate chips" },
       ],
-      icon: "✎",
+      icon: "☃︎",
     },
     {
-      id: "pdf-1",
-      title: "PDF Node",
+      id: "cookie-recipe2",
+      title: "cookie recipe 2",
       blocks: [
-        { kind: "pdf", src: "/musings/landscrapes/Landscrape.pdf" },
+        { kind: "text", prose: "1 cup flour, 1 cup sugar, 1 cup butter, 1 cup chocolate chips" },
       ],
+      size: "lg",
+      icon: "⛲︎",
     },
     {
-      id: "video-1",
-      title: "Video Node",
+      id: "cookie-recipe3",
+      title: "cookie recipe 3",
       blocks: [
-        { kind: "video", src: "/projects/black-power-station/screen-recording.mp4" },
+        { kind: "text", prose: "1 cup flour, 1 cup sugar, 1 cup butter, 1 cup chocolate chips" },
       ],
+      icon: "⏳︎",
     },
     {
-      id: "custom-1",
-      title: "Custom Component",
+      id: "cookie-recipe4",
+      title: "cookie recipe 4",
       blocks: [
-        { kind: "component", name: "Starburst" },
+        { kind: "text", prose: "1 cup flour, 1 cup sugar, 1 cup butter, 1 cup chocolate chips" },
       ],
+      icon: "⏲︎",
     },
+    {
+      id: "melonpan",
+      title: "melonpan",
+      blocks: [
+        { kind: "image", src: "/crawl-space/images/thumbnails/melonpan.png" },
+      ],
+      thumbnailSrc: "/crawl-space/images/thumbnails/melonpan.png",
+
+    },
+
   ],
   edges: [
-    { from: "entry", to: "image-1" },
-    { from: "entry", to: "essay-1" },
-    { from: "essay-1", to: "pdf-1" },
-    { from: "image-1", to: "video-1" },
-    { from: "entry", to: "custom-1" },
+    { from: "green", to: "green1" },
+    { from: "green", to: "green2" },
+    { from: "green", to: "green3" },
+    { from: "green1", to: "green2" },
+
+    { from: "cookie", to: "cookie-recipe" },
+    { from: "cookie", to: "melonpan" },
+    { from: "cookie-recipe", to: "cookie-recipe2" },
+    { from: "cookie-recipe2", to: "cookie-recipe3" },
+    { from: "cookie-recipe2", to: "cookie-recipe4" },
+    { from: "cookie-recipe4", to: "onion" },
   ],
 };

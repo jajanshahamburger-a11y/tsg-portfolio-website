@@ -8,6 +8,7 @@ import CrawlBlockRenderer from "@/app/components/rooms/crawl-space/CrawlBlockRen
 import Controls from "@/app/components/rooms/crawl-space/Controls";
 import GraphView from "@/app/components/rooms/crawl-space/GraphView";
 import ConnectionsModal from "@/app/components/rooms/crawl-space/ConnectionsModal";
+import { graphPhysics } from "@/app/lib/graphPhysics";
 
 const LS_KEY = "crawl-space-node-positions";
 
@@ -22,7 +23,8 @@ export default function Page() {
   const [graph, setGraph] = useState<CrawlSpaceGraph>({ nodes: [], edges: [] });
   const [selectedNodeId, setSelectedNodeId] = useState<string | null>(null);
   const [focusedNodeId, setFocusedNodeId] = useState<string | null>(null);
-  const [imgVersion, setImgVersion] = useState(0);
+  const [graphVersion, setGraphVersion] = useState(0);
+  // Removed imgVersion to avoid graphData rebuilds on image load
   const [veilVisible, setVeilVisible] = useState(true);
   const [engineReady, setEngineReady] = useState(false);
   const [thumbsLoaded, setThumbsLoaded] = useState(0);
@@ -52,22 +54,28 @@ export default function Page() {
   }, []);
 
   const data = useMemo(() => {
-    const mapped = graph.nodes.map((n: any) => ({
-      id: n.id,
-      name: n.title ?? n.id,
-      x: n.initialPos?.x,
-      y: n.initialPos?.y,
-      thumbnailSrc: n.thumbnailSrc,
-      headwaters: n.headwaters,
-      blocks: n.blocks,
-      icon: (n as any).icon,
-    }));
-    const nodes = mapped.sort(
-      (a, b) => (a.headwaters ? 1 : 0) - (b.headwaters ? 1 : 0)
-    );
+    const sizeToRadius: Record<string, number> = { sm: 10, md: 14, lg: 18 };
+    const mapped = graph.nodes.map((n: any) => {
+      const isHeadwaters = !!n.headwaters;
+      const base = sizeToRadius[n.size ?? "md"] ?? sizeToRadius.md;
+      const r = isHeadwaters ? 28 : base;
+      return {
+        id: n.id,
+        name: n.title ?? n.id,
+        x: n.initialPos?.x,
+        y: n.initialPos?.y,
+        thumbnailSrc: n.thumbnailSrc,
+        headwaters: n.headwaters,
+        blocks: n.blocks,
+        icon: (n as any).icon,
+        radius: r,
+      };
+    });
+    // If ordering is not visually required, skip sorting to reduce work
+    const nodes = mapped; // .sort((a, b) => (a.headwaters ? 1 : 0) - (b.headwaters ? 1 : 0));
     const links = graph.edges.map((e) => ({ source: e.from, target: e.to }));
-    return { nodes, links };
-  }, [graph, imgVersion]);
+    return { nodes, links } as any;
+  }, [graph]);
 
   useEffect(() => {
     dataRef.current = data as any;
@@ -101,7 +109,6 @@ export default function Page() {
   };
 
   const onNodeImageLoad = () => {
-    setImgVersion((v) => v + 1);
     setThumbsLoaded((prev) => {
       const next = prev + 1;
       const elapsed = Date.now() - mountTsRef.current;
@@ -111,28 +118,34 @@ export default function Page() {
     });
   };
 
+  const pendingFitRef = useRef(false);
   const onEngineStop = () => {
     setEngineReady(true);
     const elapsed = Date.now() - mountTsRef.current;
     if ((thumbsLoaded > 0 || elapsed > 1200) && veilVisible)
       setTimeout(() => setVeilVisible(false), 200);
+    if (pendingFitRef.current) {
+      const fg = (window as any).__fg as any;
+      if (fg?.zoomToFit) fg.zoomToFit(800, 80);
+      pendingFitRef.current = false;
+    }
   };
 
   const resetView = () => {
     try {
       localStorage.removeItem(LS_KEY);
     } catch {}
+    // Reset positions back to initial manifest state
     setGraph({
       nodes: crawlSpace.nodes.map((n: any) => ({ ...n })),
       edges: crawlSpace.edges,
     });
     setFocusedNodeId(null);
-    // Reheat via global (exposed in GraphView)
-    setTimeout(() => {
-      const fg = (window as any).__fg as any;
-      if (fg?.d3ReheatSimulation) fg.d3ReheatSimulation();
-      if (fg?.zoomToFit) fg.zoomToFit(800, 80);
-    }, 50);
+    setSelectedNodeId(null);
+    // Bump version to force remount of ForceGraph for a clean camera/engine reset
+    setGraphVersion((v) => v + 1);
+    // Defer fit until engine stops after layout expands
+    pendingFitRef.current = true;
   };
 
   const findTitle = (id: string) =>
@@ -150,10 +163,12 @@ export default function Page() {
         onDragEnd={schedulePersist}
         onImageLoad={onNodeImageLoad}
         onEngineStop={onEngineStop}
+        version={graphVersion}
+        physics={graphPhysics}
         linkDistance={(link: any) =>
           (link?.source as any)?.headwaters || (link?.target as any)?.headwaters
-            ? 300
-            : 250
+            ? graphPhysics.linkDistanceHeadwaters
+            : graphPhysics.linkDistanceDefault
         }
       />
 
@@ -167,12 +182,13 @@ export default function Page() {
 
       <ConnectionsModal
         open={!!selectedNodeId}
-        title={findTitle(selectedNodeId ?? "")}
-        nodeId={selectedNodeId ?? ""}
-        edges={graph.edges}
-        findTitle={findTitle}
-        onSelect={(id) => {
-          setSelectedNodeId(id);
+        node={graph.nodes.find((n) => n.id === selectedNodeId) ?? null}
+        neighbors={graph.edges
+          .filter((e) => e.from === selectedNodeId || e.to === selectedNodeId)
+          .map((e) => (e.from === selectedNodeId ? e.to : e.from))}
+        getTitle={findTitle}
+        onFocusNode={(id) => {
+          setFocusedNodeId(id);
           handleCenterOn(id);
         }}
         onClose={() => setSelectedNodeId(null)}

@@ -157,6 +157,9 @@ a {
   text-decoration-style: dotted;
 }
 
+/* Ensure rfg canvas respects crosshair cursor without re-rendered inline style */
+.crawl-graph canvas { cursor: crosshair !important; }
+
 /* Font utility classes */
 .font-futura-light {
   font-family: var(--font-futura-simplex-light);

@@ -40,8 +40,13 @@ export function renderNodeCanvas({
   const hasThumb = !!(node as any).thumbnailSrc;
   const isHeadwaters = !!(node as any).headwaters;
   const dpr = typeof window !== "undefined" ? window.devicePixelRatio || 1 : 1;
-  const rBase = hasThumb ? 18 : 10;
-  const r = isHeadwaters ? rBase + 10 : rBase;
+  // Validate coordinates early; skip draw until simulation assigns finite positions
+  if (!Number.isFinite(x) || !Number.isFinite(y)) return;
+  // Resolve radius with safe fallback
+  const rCandidate = (node as any).radius;
+  const r = Number.isFinite(rCandidate)
+    ? Math.max(1, Number(rCandidate))
+    : (isHeadwaters ? 28 : (hasThumb ? 18 : 10));
 
   // Halo for headwaters
   if (isHeadwaters) {
@@ -66,6 +71,11 @@ export function renderNodeCanvas({
       imgCache.set(src, img);
     }
     if (img.complete && img.naturalWidth > 0) {
+      // Paint black underlay to ensure solid interior even if image has transparency/antialias
+      ctx.beginPath();
+      ctx.arc(x, y, r, 0, Math.PI * 2);
+      ctx.fillStyle = "#000000";
+      ctx.fill();
       drawCircularImage(ctx, img, x, y, r);
     } else {
       ctx.beginPath();

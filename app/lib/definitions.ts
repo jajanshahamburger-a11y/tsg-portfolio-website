@@ -77,6 +77,8 @@ export type CrawlNode = {
   thumbnailSrc?: string;
   // Optional emphasis for core sources
   headwaters?: boolean;
+  // Optional size hint for node bubble
+  size?: "sm" | "md" | "lg";
   // Optional creator-defined Unicode/icon to render at center (when no thumbnail)
   icon?: string;
 };
