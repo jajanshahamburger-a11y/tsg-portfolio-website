@@ -1,0 +1,27 @@
+---
+alwaysApply: false
+---
+
+# the crawl space
+
+the crawl space will be a more creative side of this project, with a more abstract and freeform approach.
+
+## the core functionality
+
+the crawl space will be a black blank expanse. populating this vast blank space will be nodes and connections in a graph/map style interactive visualization. the nodes will be extremely abstract objects, like text, an image, a link, a video ( or multiples of each / combinations of each or all ), with connections to each other. this space will be navigable and interactive.
+
+## some notes on the backend
+
+it should be very intuitive and easy to add elements to this graph visualization. (perhaps through a types file, or whatever is approachable) as well as this, establishing the connections between nodes should be easy as well, with any combination of nodes possible. connections should be able to be established in a binary of upstream or downstream, so that when inputting the connections, there can be an established hierarchy. (the user interface will reflect this in some capacity)
+
+this part of the site should be quite lightweight if possible.
+
+## some notes on the user experience
+
+this experience will be in contrast to the rest of the site thus far, with a more creative and narritive based flow. when the user clicks to enter the basement from the landing page, a popup will confirm with the user if they would like to enter the crawl space. if they select yes, the screen will fade into the black expanse, (a creak mp3, then a walk up the stairs mp3 will play as this is happening) and the nodes will slowly appear.
+
+clicking on a node will open a modal where the user can see the full content of the node. from this modal, there should also be a way to see the connections to this node.
+
+## some notes on the user interface
+
+this page will maintain the black and white stylings of the rest of the site, as well as the typography standards, simple yet creative.

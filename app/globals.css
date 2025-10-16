@@ -80,6 +80,7 @@
   --color-background: var(--background);
   --color-foreground: var(--foreground);
   --font-futura-simplex-light: var(--font-futura-simplex-light);
+  --font-futura-simplex-regular: var(--font-futura-simplex-regular);
   --font-futura-triplex-regular: var(--font-futura-triplex-regular);
   --font-futura-triplex-bold: var(--font-futura-triplex-bold);
   --font-times-triplex-bold: var(--font-times-triplex-bold);
@@ -155,6 +156,9 @@ a {
   text-decoration: underline;
   text-decoration-style: dotted;
 }
+
+/* Ensure rfg canvas respects crosshair cursor without re-rendered inline style */
+.crawl-graph canvas { cursor: crosshair !important; }
 
 /* Font utility classes */
 .font-futura-light {

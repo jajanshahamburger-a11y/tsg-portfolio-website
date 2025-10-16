@@ -6,6 +6,7 @@ import Floorplan from "@/app/components/rooms/landing/Floorplan";
 import { navigationData } from "@/app/lib/data";
 import { elementHref } from "@/app/lib/data";
 import React from "react";
+import ArrowIcon from "@/app/components/ui/ArrowIcon";
 
 interface SubpageSidebarProps {
   roomId: number; // 2.6
@@ -35,8 +36,14 @@ export default function SubpageSidebar({ roomId }: SubpageSidebarProps) {
         </div>
         <Link
           href="/"
-          className="font-futura-triplex-regular tracking-wide underline decoration-dotted decoration-1 underline-offset-4"
+          className="group inline-flex items-center gap-2 font-futura-triplex-regular tracking-wide underline decoration-dotted decoration-1 underline-offset-4"
         >
+          <ArrowIcon
+            width={36}
+            height={18}
+            className="text-white mt-[-0.4rem] transition-colors [&>path]:fill-transparent group-hover:[&>path]:fill-current"
+            title="Return"
+          />
           RETURN
         </Link>
       </div>

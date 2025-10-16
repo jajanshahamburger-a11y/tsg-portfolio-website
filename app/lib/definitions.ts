@@ -52,3 +52,43 @@ export type ContactItem = {
   title: string;
   component: string;
 };
+
+// --- Crawl Space Types ---
+
+export type CrawlNodeId = string;
+
+export type CrawlBlock =
+  | { kind: "text"; prose: string }
+  | { kind: "image"; src: string; alt?: string; caption?: string }
+  | { kind: "video"; src: string; poster?: string }
+  | { kind: "audio"; src: string }
+  | { kind: "pdf"; src: string }
+  | { kind: "link"; href: string; label?: string }
+  | { kind: "iframe"; src: string; title?: string }
+  | { kind: "component"; name: string };
+
+export type CrawlNode = {
+  id: CrawlNodeId;
+  title?: string;
+  blocks: CrawlBlock[];
+  tags?: string[];
+  initialPos?: { x: number; y: number };
+  // Optional thumbnail image to render inside the node bubble
+  thumbnailSrc?: string;
+  // Optional emphasis for core sources
+  headwaters?: boolean;
+  // Optional size hint for node bubble
+  size?: "sm" | "md" | "lg";
+  // Optional creator-defined Unicode/icon to render at center (when no thumbnail)
+  icon?: string;
+};
+
+export type CrawlEdge = {
+  from: CrawlNodeId;
+  to: CrawlNodeId;
+};
+
+export type CrawlSpaceGraph = {
+  nodes: CrawlNode[];
+  edges: CrawlEdge[];
+};
