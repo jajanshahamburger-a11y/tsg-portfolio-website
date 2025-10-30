@@ -51,7 +51,7 @@ export const crawlSpace: CrawlSpaceGraph = {
   nodes: [
     {
       id: "green",
-      title: "green",
+      title: "page",
       blocks: [
         { kind: "text", prose: "To make a prairie it takes a clover and one bee, One clover, and a bee. And revery. The revery alone will do, If bees are few." },
       ],
