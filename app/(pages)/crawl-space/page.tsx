@@ -1,6 +1,6 @@
 "use client";
 
-import { useEffect, useMemo, useRef, useState } from "react";
+import { useEffect, useMemo, useRef, useState, useCallback } from "react";
 import type { CrawlSpaceGraph } from "@/app/lib/definitions";
 import { crawlSpace } from "@/app/lib/content/crawl-space";
 import { validateCrawlSpaceGraph } from "@/app/lib/utils";
@@ -9,6 +9,7 @@ import Controls from "@/app/components/rooms/crawl-space/Controls";
 import GraphView from "@/app/components/rooms/crawl-space/GraphView";
 import ConnectionsModal from "@/app/components/rooms/crawl-space/ConnectionsModal";
 import { graphPhysics } from "@/app/lib/graphPhysics";
+import { CRAWL_SPACE_AUDIO, CRAWL_SPACE_SESSION_KEYS } from "@/app/lib/audio";
 
 const LS_KEY = "crawl-space-node-positions";
 
@@ -33,6 +34,63 @@ export default function Page() {
     links: [],
   });
   const mountTsRef = useRef<number>(Date.now());
+  const footstepsAudioRef = useRef<HTMLAudioElement | null>(null);
+  const [shouldPlayFootsteps, setShouldPlayFootsteps] = useState(false);
+  const previousVeilVisibleRef = useRef(true);
+
+  const stopFootsteps = useCallback(() => {
+    const audio = footstepsAudioRef.current;
+    if (!audio) return;
+    audio.pause();
+    audio.currentTime = 0;
+    audio.volume = 0;
+  }, []);
+
+  useEffect(() => {
+    const audio = new Audio(CRAWL_SPACE_AUDIO.footsteps);
+    audio.preload = "auto";
+    audio.volume = 0;
+    footstepsAudioRef.current = audio;
+
+    return () => {
+      stopFootsteps();
+      footstepsAudioRef.current = null;
+    };
+  }, [stopFootsteps]);
+
+  useEffect(() => {
+    if (typeof window === "undefined") return;
+    const flag = sessionStorage.getItem(CRAWL_SPACE_SESSION_KEYS.enterFlag);
+    if (flag) {
+      sessionStorage.removeItem(CRAWL_SPACE_SESSION_KEYS.enterFlag);
+      setShouldPlayFootsteps(true);
+    }
+  }, []);
+
+  useEffect(() => {
+    if (!shouldPlayFootsteps) return;
+    const audio = footstepsAudioRef.current;
+    if (!audio) return;
+    stopFootsteps();
+    audio.currentTime = 0;
+    audio.volume = 0.75;
+    void audio.play().catch(() => {});
+  }, [shouldPlayFootsteps, stopFootsteps]);
+
+  useEffect(() => {
+    if (!shouldPlayFootsteps) {
+      previousVeilVisibleRef.current = veilVisible;
+      return;
+    }
+
+    const wasVeilVisible = previousVeilVisibleRef.current;
+    if (wasVeilVisible && !veilVisible) {
+      stopFootsteps();
+      setShouldPlayFootsteps(false);
+    }
+
+    previousVeilVisibleRef.current = veilVisible;
+  }, [shouldPlayFootsteps, stopFootsteps, veilVisible]);
 
   useEffect(() => {
     if (process.env.NODE_ENV !== "production") {

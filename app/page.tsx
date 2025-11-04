@@ -12,14 +12,28 @@ import HamburgerIcon from "@/app/components/ui/HamburgerIcon";
 import Modal from "@/app/components/ui/Modal";
 import Image from "next/image";
 import { usePathname, useRouter } from "next/navigation";
+import { CRAWL_SPACE_AUDIO, CRAWL_SPACE_SESSION_KEYS } from "@/app/lib/audio";
+
+const AUDIO_TIMINGS = {
+  navigationPadding: 300,
+  creakFallbackDuration: 2000,
+} as const;
 
 export default function Home() {
   const [hoveredRoom, setHoveredRoom] = useState<number | null>(null);
   const [showCrawlModal, setShowCrawlModal] = useState(false);
   const [fadeOut, setFadeOut] = useState(false);
+  const [fadeDurationMs, setFadeDurationMs] = useState<number>(
+    AUDIO_TIMINGS.creakFallbackDuration
+  );
   const router = useRouter();
   const pathname = usePathname();
   const [isMobileNavOpen, setMobileNavOpen] = useState(false);
+
+  const audioRefs = useRef<{
+    creak: HTMLAudioElement | null;
+  }>({ creak: null });
+  const timeoutsRef = useRef<number[]>([]);
 
   // Refs for measurement and overlay
   const layoutRef = useRef<HTMLDivElement | null>(null);
@@ -27,6 +41,67 @@ export default function Home() {
   const svgRef = useRef<SVGSVGElement | null>(null);
   const textCellRefs = useRef<Record<number, HTMLTableCellElement | null>>({});
   const [overlayPath, setOverlayPath] = useState<string | null>(null);
+
+  const clearTimers = useCallback(() => {
+    timeoutsRef.current.forEach((id) => window.clearTimeout(id));
+    timeoutsRef.current = [];
+  }, []);
+
+  const stopAudio = useCallback((audio: HTMLAudioElement | null) => {
+    if (!audio) return;
+    audio.pause();
+    audio.currentTime = 0;
+    audio.volume = 0;
+  }, []);
+
+  const registerTimeout = useCallback((fn: () => void, delay: number) => {
+    const id = window.setTimeout(() => {
+      timeoutsRef.current = timeoutsRef.current.filter(
+        (storedId) => storedId !== id
+      );
+      fn();
+    }, delay);
+    timeoutsRef.current.push(id);
+    return id;
+  }, []);
+
+  const playEntrySounds = useCallback(() => {
+    clearTimers();
+
+    const { creak } = audioRefs.current;
+    if (!creak) {
+      return { audioDuration: AUDIO_TIMINGS.creakFallbackDuration };
+    }
+
+    stopAudio(creak);
+
+    creak.currentTime = 0;
+    creak.volume = 0.9;
+    void creak.play().catch(() => {});
+
+    const durationMs =
+      Number.isFinite(creak.duration) && creak.duration > 0
+        ? creak.duration * 1000
+        : AUDIO_TIMINGS.creakFallbackDuration;
+
+    return { audioDuration: durationMs };
+  }, [clearTimers, stopAudio]);
+
+  useEffect(() => {
+    const creak = new Audio(CRAWL_SPACE_AUDIO.creak);
+    creak.preload = "auto";
+    creak.volume = 0;
+    const handleEnded = () => stopAudio(creak);
+    creak.addEventListener("ended", handleEnded);
+    audioRefs.current.creak = creak;
+
+    return () => {
+      clearTimers();
+      stopAudio(audioRefs.current.creak);
+      audioRefs.current.creak = null;
+      creak.removeEventListener("ended", handleEnded);
+    };
+  }, [clearTimers, stopAudio]);
 
   const recomputeOverlay = useCallback(() => {
     if (!hoveredRoom) {
@@ -122,8 +197,23 @@ export default function Home() {
   };
   const handleEnterCrawlSpace = () => {
     // Fade to full black, then navigate
+    setShowCrawlModal(false);
     setFadeOut(true);
-    setTimeout(() => router.push("/crawl-space"), 1000);
+    try {
+      sessionStorage.setItem(
+        CRAWL_SPACE_SESSION_KEYS.enterFlag,
+        Date.now().toString()
+      );
+    } catch {}
+    const result = playEntrySounds();
+    const audioDuration =
+      result?.audioDuration ?? AUDIO_TIMINGS.creakFallbackDuration;
+    setFadeDurationMs(audioDuration);
+    const navigationDelay = Math.max(
+      audioDuration + AUDIO_TIMINGS.navigationPadding,
+      1400
+    );
+    registerTimeout(() => router.push("/crawl-space"), navigationDelay);
   };
 
   return (
@@ -251,31 +341,32 @@ export default function Home() {
         ariaLabel="Enter Crawl Space"
         overlayClassName="bg-black/70"
       >
-        <h1 className="text-3xl font-futura-light mb-3 uppercase tracking-wide">
-          Enter the Crawl Space?
+        <h1 className="text-3xl font-futura-light mb-3 uppercase tracking-wide text-center leading-tight">
+          Would you like to <br /> enter the crawl space?
         </h1>
-        <p className="font-times-regular text-white/80 mb-6">
-          A black expanse with an interactive graph. Audio may play.
-        </p>
-        <div className="flex gap-4 justify-end">
+        <p className="text-white/60 text-center mb-4">( audio will play )</p>
+        <div className="flex gap-4 justify-center">
           <button
-            className="px-4 py-2 border border-white/30 hover:bg-white hover:text-black transition font-futura-triplex-regular"
+            className="px-4 pt-2 border border-white/30 hover:bg-white hover:text-black transition font-futura-triplex-regular cursor-pointer"
             onClick={handleEnterCrawlSpace}
           >
-            Enter
+            ENTER
           </button>
           <button
-            className="px-4 py-2 border border-white/10 text-white/60 font-futura-triplex-regular"
+            className="px-4 pt-2 border border-white/10 text-white/60 font-futura-triplex-regular cursor-pointer"
             onClick={() => setShowCrawlModal(false)}
           >
-            Cancel
+            CANCEL
           </button>
         </div>
       </Modal>
 
       {/* Global fade to black when entering */}
       {fadeOut && (
-        <div className="fixed inset-0 z-[1200] bg-black animate-[fadeout_0.5s_ease_forwards]" />
+        <div
+          className="fixed inset-0 z-[1200] bg-black"
+          style={{ animation: `fadeout ${fadeDurationMs}ms ease forwards` }}
+        />
       )}
       <style>{`@keyframes fadeout { from { opacity: 0; } to { opacity: 1; } }`}</style>
     </div>
