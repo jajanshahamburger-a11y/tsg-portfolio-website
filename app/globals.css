@@ -42,22 +42,22 @@
   --space-3xl: 4rem;
   --space-4xl: 5rem;
 
-  /* Content layout spacing */
-  --space-body-top: var(--space-xl);
-  --space-body-horizontal: var(--space-lg);
-  --space-grid-gap: var(--space-md);
-  --space-section: var(--space-2xl);
+  /* Content layout spacing (mobile-first defaults) */
+  --space-body-top: var(--space-lg);
+  --space-body-horizontal: var(--space-sm);
+  --space-grid-gap: var(--space-sm);
+  --space-section: var(--space-xl);
   --space-section-sm: var(--space-md);
   --space-section-lg: var(--space-3xl);
   --space-divider: var(--space-4xl);
   --space-stack: 1.25rem;
 
-  /* Media sizing */
-  --media-height: 250px;
-  --media-height-tall: 500px;
-  --figure-cover-height: 450px;
-  --figure-centerpiece-height: clamp(320px, 60vh, 720px);
-  --figure-centerpiece-wide-height: clamp(100px, 40vh, 200px);
+  /* Media sizing (mobile-first defaults) */
+  --media-height: 200px;
+  --media-height-tall: 360px;
+  --figure-cover-height: 300px;
+  --figure-centerpiece-height: clamp(220px, 50vh, 640px);
+  --figure-centerpiece-wide-height: clamp(100px, 35vh, 200px);
 
   /* Font size tokens */
   --font-size-sm: 0.75rem;
@@ -116,13 +116,16 @@ html, body {
   display: flex;
   min-height: 100vh;
   background: var(--color-white);
+  /* Mobile-first: stack */
+  flex-direction: column;
 }
 
 .content-aside {
-  width: 33.333333%;
-  height: 100vh;
-  position: sticky;
-  top: 0;
+  /* Mobile-first: full width, non-sticky */
+  width: 100%;
+  height: auto;
+  position: static;
+  top: auto;
   background: var(--color-black);
   color: var(--color-white);
   display: flex;
@@ -130,13 +133,47 @@ html, body {
 }
 
 .content-main {
-  width: 66.666667%;
+  /* Mobile-first: full width with tighter padding */
+  width: 100%;
   min-height: 100vh;
   background: var(--color-white);
   color: rgba(0, 0, 0, 1);
-  padding: 2.5rem;
+  padding: 1rem;
   /* Prevent scroll chaining inside main content */
   overscroll-behavior: contain;
+}
+
+/* Responsive escalations */
+@media (min-width: 768px) {
+  :root {
+    /* Restore larger-screen measures */
+    --space-body-top: var(--space-xl);
+    --space-body-horizontal: var(--space-lg);
+    --space-grid-gap: var(--space-md);
+    --space-section: var(--space-2xl);
+
+    --media-height: 250px;
+    --media-height-tall: 500px;
+    --figure-cover-height: 450px;
+    --figure-centerpiece-height: clamp(320px, 60vh, 720px);
+    --figure-centerpiece-wide-height: clamp(100px, 40vh, 200px);
+  }
+
+  .content-layout {
+    flex-direction: row;
+  }
+
+  .content-aside {
+    width: 33.333333%;
+    height: 100vh;
+    position: sticky;
+    top: 0;
+  }
+
+  .content-main {
+    width: 66.666667%;
+    padding: 2.5rem;
+  }
 }
 
 /* Image loading helpers */

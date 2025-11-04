@@ -54,7 +54,7 @@ export default function FloorNavigator({ onOpenCrawlSpace }: Props) {
               }`}
               title={`${floor.label}`}
             />
-            <span className="font-futura-simplex-regular tracking-wide uppercase text-2xl">
+            <span className="font-futura-simplex-regular tracking-wide uppercase md:text-2xl text-xl">
               {floor.label}
             </span>
           </Link>

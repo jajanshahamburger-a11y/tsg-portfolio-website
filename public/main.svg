@@ -1,0 +1,73 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg id="Layer_2" data-name="Layer 2" xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" viewBox="0 0 172.49 196.97">
+  <defs>
+    <style>
+      .cls-1, .cls-2, .cls-3 {
+        fill: none;
+      }
+
+      .cls-2 {
+        stroke: #fff;
+      }
+
+      .cls-2, .cls-3 {
+        stroke-miterlimit: 10;
+      }
+
+      .cls-4 {
+        fill: #fff;
+      }
+
+      .cls-3 {
+        stroke: #000;
+      }
+
+      .cls-5 {
+        clip-path: url(#clippath);
+      }
+    </style>
+    <clipPath id="clippath">
+      <polygon class="cls-1" points="172 98.48 121.74 124.94 86.26 143.61 50.78 124.94 .51 98.48 50.78 72.03 86.26 53.35 121.74 72.03 172 98.48"/>
+    </clipPath>
+  </defs>
+  <g id="Layer_1-2" data-name="Layer 1">
+    <g>
+      <g>
+        <polyline class="cls-2" points="171.99 151.39 171.99 98.48 171.99 45.57"/>
+        <polyline class="cls-2" points=".5 151.39 .5 98.48 .5 45.57"/>
+        <line class="cls-2" x1="86.25" y1=".44" x2=".5" y2="45.57"/>
+        <line class="cls-2" x1="171.99" y1="45.57" x2="86.25" y2=".44"/>
+        <line class="cls-2" x1="50.77" y1="72.03" x2=".5" y2="45.57"/>
+        <line class="cls-2" x1="171.99" y1="45.57" x2="121.73" y2="72.03"/>
+        <line class="cls-2" x1="50.77" y1="124.94" x2=".5" y2="151.39"/>
+        <line class="cls-2" x1="171.99" y1="151.39" x2="121.73" y2="124.94"/>
+        <line class="cls-2" x1="86.25" y1="196.52" x2=".5" y2="151.39"/>
+        <line class="cls-2" x1="171.99" y1="151.39" x2="86.25" y2="196.52"/>
+        <line class="cls-2" x1="86.25" y1="53.35" x2="86.25" y2=".44"/>
+        <line class="cls-2" x1="86.25" y1="196.52" x2="86.25" y2="143.61"/>
+      </g>
+      <g>
+        <polygon class="cls-4" points="172 98.49 86.26 143.62 .51 98.49 50.78 72.04 86.26 53.36 121.74 72.04 172 98.49"/>
+        <g class="cls-5">
+          <g>
+            <path class="cls-3" d="M.5,45.57L86.25.44"/>
+            <path class="cls-3" d="M171.99,45.57L86.25.44"/>
+            <path class="cls-3" d="M.5,45.57l85.75,45.13"/>
+            <path class="cls-3" d="M171.99,45.57l-85.74,45.13"/>
+            <path class="cls-1" d="M.5,98.48l85.75-45.13"/>
+            <path class="cls-1" d="M171.99,98.48l-85.74-45.13"/>
+            <path class="cls-1" d="M.5,98.48l85.75,45.13"/>
+            <path class="cls-1" d="M171.99,98.48l-85.74,45.13"/>
+            <path class="cls-3" d="M.5,151.39l85.75-45.13"/>
+            <path class="cls-3" d="M171.99,151.39l-85.74-45.13"/>
+            <path class="cls-3" d="M.5,151.39l85.75,45.13"/>
+            <path class="cls-3" d="M171.99,151.39l-85.74,45.13"/>
+            <path class="cls-3" d="M86.25,196.52V.44"/>
+            <path class="cls-3" d="M171.99,45.57v105.82"/>
+            <path class="cls-3" d="M.5,45.57v105.82"/>
+          </g>
+        </g>
+      </g>
+    </g>
+  </g>
+</svg>

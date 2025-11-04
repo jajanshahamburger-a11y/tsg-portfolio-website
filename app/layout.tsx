@@ -54,8 +54,9 @@ const timesTriplexBold = localFont({
 });
 
 export const metadata: Metadata = {
-  title: "TSG Portfolio",
-  description: "Portfolio website with house metaphor",
+  title: "Tia-Simone Gardner",
+  description:
+    "Tia-Simone Gardner's Personal Website — writing, projects, musings and more.",
 };
 
 export default function RootLayout({

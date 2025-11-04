@@ -2,6 +2,7 @@
 "use client";
 
 import React, { useEffect, useRef } from "react";
+import Image from "next/image";
 
 interface RoomInfoPanelProps {
   hoveredRoom: number | null;
@@ -41,17 +42,25 @@ export default function RoomInfoPanel({
   }, [onCellRefReady]);
 
   return (
-    <div className="w-full pb-8 px-4 text-white flex flex-col items-start font-times-regular">
+    <div className="w-full pb-8 px-4 flex flex-col items-start font-times-regular">
       {/* Header */}
+      <Image
+        src="/main.svg"
+        alt="Main floor schematic"
+        width={140}
+        height={140}
+        className="hidden md:block w-[5rem] h-auto mb-4"
+        priority
+      />
       <p className="text-lg capitalize">
         The {currentRoom.name.toLowerCase()}:
       </p>
-      <h1 className="text-6xl leading-none uppercase tracking-wide font-futura-light mb-2">
+      <h1 className="text-4xl md:text-6xl leading-none uppercase tracking-wide font-futura-light mb-2">
         {currentRoom.purpose}
       </h1>
 
       {/* Table */}
-      <table className="w-3/5 text-center border-collapse font-futura-regular text-lg">
+      <table className="w-full md:w-3/5 text-center border-collapse font-futura-regular text-base md:text-lg">
         <tbody>
           {rooms.map((room) => (
             <tr
