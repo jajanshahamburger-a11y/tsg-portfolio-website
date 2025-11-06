@@ -219,7 +219,7 @@ export default function Home() {
   return (
     <div className="min-h-screen bg-white flex flex-col">
       {/* Mobile hamburger navigator */}
-      <div className="md:hidden relative z-40">
+      <div className="md:hidden sticky top-0 z-40">
         {!isMobileNavOpen && (
           <div className="bg-black text-white flex items-center justify-between px-4 py-3 border-b border-white/10">
             <span className="text-2xl font-times-triplex-bold uppercase tracking-wide">

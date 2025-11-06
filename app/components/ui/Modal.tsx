@@ -8,6 +8,7 @@ type ModalProps = {
   children: ReactNode;
   ariaLabel?: string;
   overlayClassName?: string;
+  panelClassName?: string;
 };
 
 export default function Modal({
@@ -16,6 +17,7 @@ export default function Modal({
   children,
   ariaLabel = "Dialog",
   overlayClassName = "bg-black/10",
+  panelClassName = "max-w-[90vw] max-h-[85vh] overflow-auto bg-black border border-white/20 p-6 outline-none",
 }: ModalProps) {
   const panelRef = useRef<HTMLDivElement | null>(null);
 
@@ -76,7 +78,7 @@ export default function Modal({
     >
       <div
         ref={panelRef}
-        className="max-w-[90vw] max-h-[85vh] overflow-auto bg-black border border-white/20 p-6 outline-none"
+        className={panelClassName}
         onClick={(e) => e.stopPropagation()}
         tabIndex={-1}
       >

@@ -1,0 +1,31 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg id="Layer_2" data-name="Layer 2" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 224.06 127.07">
+  <defs>
+    <style>
+      .cls-1 {
+        fill: #fff;
+        stroke: #221f20;
+        stroke-miterlimit: 10;
+        stroke-width: .25px;
+      }
+    </style>
+  </defs>
+  <g id="Layer_1-2" data-name="Layer 1">
+    <g>
+      <path class="cls-1" d="M112.03,6.85H.13v30.21h19.08c6.68-13.72,20.76-23.18,37.04-23.18h111.55c16.29,0,30.36,9.46,37.04,23.18h19.08V6.85h-111.91Z"/>
+      <path class="cls-1" d="M.12,46.05h26.68v4.4c0,3.04-2.47,5.51-5.51,5.51H.12v-9.91H.12Z"/>
+      <rect class="cls-1" x=".12" y="37.06" width="26.68" height="8.99"/>
+      <rect class="cls-1" x=".12" y="55.96" width="14.95" height="70.99"/>
+      <circle class="cls-1" cx="7.6" cy="30.48" r="3.95"/>
+      <circle class="cls-1" cx="7.6" cy="22.59" r="3.95"/>
+      <circle class="cls-1" cx="7.6" cy="14.69" r="3.95"/>
+      <path class="cls-1" d="M197.26,46.05h21.17c3.04,0,5.51,2.47,5.51,5.51v4.4h-26.68v-9.91h0Z" transform="translate(421.19 102) rotate(-180)"/>
+      <rect class="cls-1" x="197.26" y="37.06" width="26.68" height="8.99" transform="translate(421.19 83.11) rotate(-180)"/>
+      <rect class="cls-1" x="208.98" y="55.96" width="14.95" height="70.99" transform="translate(432.92 182.9) rotate(-180)"/>
+      <polygon class="cls-1" points="112.03 .12 .13 .12 .13 6.73 112.03 6.73 223.94 6.73 223.94 .12 112.03 .12"/>
+      <circle class="cls-1" cx="216.46" cy="30.48" r="3.95"/>
+      <circle class="cls-1" cx="216.46" cy="22.59" r="3.95"/>
+      <circle class="cls-1" cx="216.46" cy="14.69" r="3.95"/>
+    </g>
+  </g>
+</svg>

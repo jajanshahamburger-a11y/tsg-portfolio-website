@@ -227,3 +227,91 @@ a {
 .font-times-bold {
   font-family: var(--font-times-triplex-bold);
 }
+
+/* Landing window component */
+.landing-window {
+  display: flex;
+  flex-direction: column;
+  gap: 0.5rem;
+  width: 100%;
+}
+
+.landing-window--compact {
+  width: min(100%, 388px);
+}
+
+.landing-window--expanded {
+  width: min(100%, 1200px);
+}
+
+.landing-window__viewport {
+  position: relative;
+  width: 100%;
+  aspect-ratio: 223.8108 / 126.8209;
+  border-radius: 0;
+  overflow: visible;
+}
+
+.landing-window__bounds {
+  position: relative;
+  width: 100%;
+  height: 100%;
+  overflow: hidden;
+}
+
+.landing-window__scene {
+  position: absolute;
+  inset: 0;
+  transition: background-image 0.8s ease;
+}
+
+.landing-window__veil {
+  position: absolute;
+  left: 0;
+  right: 0;
+  top: 0;
+  background: linear-gradient(
+    to bottom,
+    rgba(255, 255, 255, 0.85),
+    rgba(255, 255, 255, 0.6) 40%,
+    rgba(255, 255, 255, 0) 100%
+  );
+  transition: height 0.25s ease;
+  pointer-events: none;
+  z-index: 2;
+}
+
+.landing-window__sash {
+  position: absolute;
+  inset: 0;
+  background: url("/intframe.svg") center / 98% 98% no-repeat;
+  cursor: ns-resize;
+  z-index: 3;
+  outline: none;
+  transition: transform 0.2s ease;
+}
+
+.landing-window__sash--dragging {
+  transition: none;
+}
+
+.landing-window__sash:focus-visible {
+  box-shadow: inset 0 0 0 2px rgba(255, 255, 255, 0.8), 0 0 0 2px rgba(0, 0, 0, 0.4);
+}
+
+.landing-window__frame {
+  position: absolute;
+  inset: 0;
+  background: url("/extframe.svg") center / contain no-repeat;
+  pointer-events: none;
+  z-index: 4;
+}
+
+.landing-window__meta {
+  text-align: center;
+  font-family: var(--font-times-triplex-regular);
+  font-size: 0.875rem;
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
+  color: rgba(0, 0, 0, 0.55);
+}
