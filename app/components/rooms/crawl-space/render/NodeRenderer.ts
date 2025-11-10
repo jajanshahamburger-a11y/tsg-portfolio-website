@@ -1,7 +1,9 @@
 // app/components/rooms/crawl-space/render/NodeRenderer.ts
 
+import type { GraphNode } from "@/app/lib/definitions";
+
 export type RenderNodeArgs = {
-  node: any;
+  node: GraphNode;
   ctx: CanvasRenderingContext2D;
   globalScale: number;
   focusedNodeId: string | null;
@@ -35,17 +37,17 @@ export function renderNodeCanvas({
   onImageLoad,
   imgCache,
 }: RenderNodeArgs) {
-  const x = (node as any).x;
-  const y = (node as any).y;
-  const hasThumb = !!(node as any).thumbnailSrc;
-  const isHeadwaters = !!(node as any).headwaters;
-  const dpr = typeof window !== "undefined" ? window.devicePixelRatio || 1 : 1;
   // Validate coordinates early; skip draw until simulation assigns finite positions
-  if (!Number.isFinite(x) || !Number.isFinite(y)) return;
+  if (!Number.isFinite(node.x) || !Number.isFinite(node.y)) return;
+  
+  const x = node.x!;
+  const y = node.y!;
+  const hasThumb = !!node.thumbnailSrc;
+  const isHeadwaters = !!node.headwaters;
+  const dpr = typeof window !== "undefined" ? window.devicePixelRatio || 1 : 1;
   // Resolve radius with safe fallback
-  const rCandidate = (node as any).radius;
-  const r = Number.isFinite(rCandidate)
-    ? Math.max(1, Number(rCandidate))
+  const r = Number.isFinite(node.radius)
+    ? Math.max(1, node.radius)
     : (isHeadwaters ? 28 : (hasThumb ? 18 : 10));
 
   // Halo for headwaters
@@ -60,8 +62,8 @@ export function renderNodeCanvas({
   }
 
   // Fill (thumbnail or black)
-  if (hasThumb) {
-    const src = (node as any).thumbnailSrc as string;
+  if (hasThumb && node.thumbnailSrc) {
+    const src = node.thumbnailSrc;
     let img = imgCache.get(src);
     if (!img) {
       img = new Image();
@@ -111,9 +113,9 @@ export function renderNodeCanvas({
 
   // Glyph/icon for non-thumbnail
   if (!hasThumb) {
-    const customIcon = (node as any).icon as string | undefined;
+    const customIcon = node.icon;
     // Fallback glyph based on first block kind
-    const blocks = (node as any).blocks as Array<{ kind: string }> | undefined;
+    const blocks = node.blocks;
     const kind = blocks?.[0]?.kind;
     const fallback = kind
       ? (
@@ -142,7 +144,7 @@ export function renderNodeCanvas({
   // Headwaters label (Futura Simplex Light, all caps)
   if (isHeadwaters) {
     const family = getFuturaFamily();
-    const label = (node as any).name as string | undefined;
+    const label = node.name;
     if (label) {
       const text = label.toUpperCase();
       const labelSize = Math.max(14, 18 / Math.max(0.5, globalScale));

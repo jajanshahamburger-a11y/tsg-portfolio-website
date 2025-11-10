@@ -10,8 +10,16 @@ import GraphView from "@/app/components/rooms/crawl-space/GraphView";
 import ConnectionsModal from "@/app/components/rooms/crawl-space/ConnectionsModal";
 import { graphPhysics } from "@/app/lib/graphPhysics";
 import { CRAWL_SPACE_AUDIO, CRAWL_SPACE_SESSION_KEYS } from "@/app/lib/audio";
+import {
+  calculateInitialPositions,
+  type PositionMap,
+  type ClusterInfo,
+} from "@/app/lib/graphPhysicsUtils";
 
 const LS_KEY = "crawl-space-node-positions";
+const LS_CLUSTER_KEY = "crawl-space-clusters";
+const LS_VERSION_KEY = "crawl-space-layout-version";
+const LAYOUT_VERSION = "2"; // Increment when physics changes significantly
 
 type Pos = Record<string, { x: number; y: number }>;
 
@@ -24,73 +32,98 @@ export default function Page() {
   const [graph, setGraph] = useState<CrawlSpaceGraph>({ nodes: [], edges: [] });
   const [selectedNodeId, setSelectedNodeId] = useState<string | null>(null);
   const [focusedNodeId, setFocusedNodeId] = useState<string | null>(null);
-  const [graphVersion, setGraphVersion] = useState(0);
-  // Removed imgVersion to avoid graphData rebuilds on image load
+  const [graphVersion, setGraphVersion] = useState(1); // Start at 1 to prevent empty mount
   const [veilVisible, setVeilVisible] = useState(true);
   const [engineReady, setEngineReady] = useState(false);
+  const [warmupComplete, setWarmupComplete] = useState(false);
   const [thumbsLoaded, setThumbsLoaded] = useState(0);
-  const dataRef = useRef<{ nodes: any[]; links: any[] }>({
-    nodes: [],
-    links: [],
-  });
   const mountTsRef = useRef<number>(Date.now());
   const footstepsAudioRef = useRef<HTMLAudioElement | null>(null);
-  const [shouldPlayFootsteps, setShouldPlayFootsteps] = useState(false);
-  const previousVeilVisibleRef = useRef(true);
+  const fgRef = useRef<any>(null);
+  const dataRef = useRef<{ nodes: any[]; links: any[] }>({ nodes: [], links: [] });
+  const clusterInfoRef = useRef<Map<string, ClusterInfo>>(new Map());
 
-  const stopFootsteps = useCallback(() => {
-    const audio = footstepsAudioRef.current;
-    if (!audio) return;
-    audio.pause();
-    audio.currentTime = 0;
-    audio.volume = 0;
+  // Initialize graph with fresh layout
+  const initializeGraph = useCallback((forceFresh: boolean = false) => {
+    // Load saved positions only if version matches
+    let savedPositions: PositionMap | null = null;
+    if (!forceFresh) {
+      try {
+        const savedVersion = localStorage.getItem(LS_VERSION_KEY);
+        if (savedVersion === LAYOUT_VERSION) {
+          const saved = localStorage.getItem(LS_KEY);
+          if (saved) {
+            savedPositions = JSON.parse(saved) as PositionMap;
+          }
+        } else {
+          // Version mismatch - clear old data
+          localStorage.removeItem(LS_KEY);
+          localStorage.removeItem(LS_CLUSTER_KEY);
+          localStorage.removeItem(LS_VERSION_KEY);
+        }
+      } catch {}
+    }
+    
+    // Calculate optimal positions
+    const { positions, clusterMap, clusterInfo } = calculateInitialPositions(
+      crawlSpace,
+      savedPositions,
+      {
+        clusterSeparation: graphPhysics.clusterSeparation,
+        gridSpacing: graphPhysics.gridSpacing,
+        gridJitter: graphPhysics.gridJitter,
+        minNodeDistance: graphPhysics.minNodeDistance,
+      }
+    );
+    
+    clusterInfoRef.current = clusterInfo;
+    
+    // Apply positions and cluster data to nodes
+    const seeded = crawlSpace.nodes.map((n) => {
+      const pos = positions[n.id];
+      const clusterId = clusterMap.get(n.id);
+      const cluster = clusterId ? clusterInfo.get(clusterId) : undefined;
+      
+      return {
+        ...n,
+        initialPos: pos || n.initialPos,
+        clusterId,
+        clusterCenterX: cluster?.centerX,
+        clusterCenterY: cluster?.centerY,
+      };
+    });
+    
+    setGraph({ nodes: seeded, edges: crawlSpace.edges });
+    setGraphVersion((v) => v + 1);
   }, []);
 
+  // Audio setup and playback
   useEffect(() => {
     const audio = new Audio(CRAWL_SPACE_AUDIO.footsteps);
     audio.preload = "auto";
     audio.volume = 0;
     footstepsAudioRef.current = audio;
 
-    return () => {
-      stopFootsteps();
-      footstepsAudioRef.current = null;
-    };
-  }, [stopFootsteps]);
-
-  useEffect(() => {
-    if (typeof window === "undefined") return;
+    // Check for entry flag and play if present
     const flag = sessionStorage.getItem(CRAWL_SPACE_SESSION_KEYS.enterFlag);
     if (flag) {
       sessionStorage.removeItem(CRAWL_SPACE_SESSION_KEYS.enterFlag);
-      setShouldPlayFootsteps(true);
+      audio.volume = 0.75;
+      void audio.play().catch(() => {});
     }
+
+    return () => {
+      audio.pause();
+      footstepsAudioRef.current = null;
+    };
   }, []);
 
+  // Stop audio when veil fades
   useEffect(() => {
-    if (!shouldPlayFootsteps) return;
-    const audio = footstepsAudioRef.current;
-    if (!audio) return;
-    stopFootsteps();
-    audio.currentTime = 0;
-    audio.volume = 0.75;
-    void audio.play().catch(() => {});
-  }, [shouldPlayFootsteps, stopFootsteps]);
-
-  useEffect(() => {
-    if (!shouldPlayFootsteps) {
-      previousVeilVisibleRef.current = veilVisible;
-      return;
+    if (!veilVisible && footstepsAudioRef.current) {
+      footstepsAudioRef.current.pause();
     }
-
-    const wasVeilVisible = previousVeilVisibleRef.current;
-    if (wasVeilVisible && !veilVisible) {
-      stopFootsteps();
-      setShouldPlayFootsteps(false);
-    }
-
-    previousVeilVisibleRef.current = veilVisible;
-  }, [shouldPlayFootsteps, stopFootsteps, veilVisible]);
+  }, [veilVisible]);
 
   useEffect(() => {
     if (process.env.NODE_ENV !== "production") {
@@ -100,16 +133,10 @@ export default function Page() {
           "Crawl Space manifest validation errors:\n" + errs.join("\n")
         );
     }
-    let persisted: Pos = {};
-    try {
-      persisted = JSON.parse(localStorage.getItem(LS_KEY) || "{}") as Pos;
-    } catch {}
-    const seeded = crawlSpace.nodes.map((n) => {
-      const p = persisted[n.id] ?? n.initialPos;
-      return p ? ({ ...n, initialPos: p } as typeof n) : n;
-    });
-    setGraph({ nodes: seeded, edges: crawlSpace.edges });
-  }, []);
+    
+    // Initialize graph on mount - force fresh to avoid any cached issues
+    initializeGraph(true);
+  }, [initializeGraph]);
 
   const data = useMemo(() => {
     const sizeToRadius: Record<string, number> = { sm: 10, md: 14, lg: 18 };
@@ -127,25 +154,27 @@ export default function Page() {
         blocks: n.blocks,
         icon: (n as any).icon,
         radius: r,
+        clusterId: n.clusterId,
+        clusterCenterX: n.clusterCenterX,
+        clusterCenterY: n.clusterCenterY,
       };
     });
-    // If ordering is not visually required, skip sorting to reduce work
-    const nodes = mapped; // .sort((a, b) => (a.headwaters ? 1 : 0) - (b.headwaters ? 1 : 0));
+    const nodes = mapped;
     const links = graph.edges.map((e) => ({ source: e.from, target: e.to }));
     return { nodes, links } as any;
   }, [graph]);
 
+  // Keep dataRef in sync for callbacks that need stable access to node positions
   useEffect(() => {
-    dataRef.current = data as any;
+    dataRef.current = data;
   }, [data]);
 
   const handleCenterOn = (nodeId: string) => {
     const obj = dataRef.current.nodes.find((n: any) => n.id === nodeId);
-    if (!obj) return;
-    const fg = (window as any).__fg as any;
-    if (fg && fg.centerAt) {
-      fg.centerAt(obj.x, obj.y, 800);
-      fg.zoom(2, 800);
+    if (!obj || !fgRef.current) return;
+    if (fgRef.current.centerAt) {
+      fgRef.current.centerAt(obj.x, obj.y, 800);
+      fgRef.current.zoom(2, 800);
     }
   };
 
@@ -159,6 +188,7 @@ export default function Page() {
     });
     try {
       localStorage.setItem(LS_KEY, JSON.stringify(map));
+      localStorage.setItem(LS_VERSION_KEY, LAYOUT_VERSION);
     } catch {}
   };
   const schedulePersist = () => {
@@ -167,44 +197,78 @@ export default function Page() {
   };
 
   const onNodeImageLoad = () => {
-    setThumbsLoaded((prev) => {
-      const next = prev + 1;
-      const elapsed = Date.now() - mountTsRef.current;
-      if (engineReady && (next > 0 || elapsed > 1200) && veilVisible)
-        setTimeout(() => setVeilVisible(false), 100);
-      return next;
-    });
+    setThumbsLoaded((prev) => prev + 1);
   };
 
   const pendingFitRef = useRef(false);
   const onEngineStop = () => {
     setEngineReady(true);
-    const elapsed = Date.now() - mountTsRef.current;
-    if ((thumbsLoaded > 0 || elapsed > 1200) && veilVisible)
-      setTimeout(() => setVeilVisible(false), 200);
-    if (pendingFitRef.current) {
-      const fg = (window as any).__fg as any;
-      if (fg?.zoomToFit) fg.zoomToFit(800, 80);
+    if (pendingFitRef.current && fgRef.current?.zoomToFit) {
+      fgRef.current.zoomToFit(800, 80);
       pendingFitRef.current = false;
     }
   };
 
+  // Consolidated loading veil logic - wait for warmup + (images OR timeout)
+  useEffect(() => {
+    const elapsed = Date.now() - mountTsRef.current;
+    const hasImages = thumbsLoaded > 0;
+    const earlyTimeout = elapsed > 1500; // Quick fallback
+    const lateTimeout = elapsed > 4000; // Force reveal after 4s
+    
+    // Reveal if: warmup done + (images loaded OR early timeout) OR forced late timeout
+    const shouldReveal = 
+      (warmupComplete && engineReady && (hasImages || earlyTimeout)) || 
+      lateTimeout;
+
+    if (shouldReveal && veilVisible) {
+      setTimeout(() => setVeilVisible(false), 150);
+    }
+  }, [engineReady, warmupComplete, thumbsLoaded, veilVisible]);
+  
+  // Warmup completion callback
+  const handleWarmupComplete = useCallback(() => {
+    setWarmupComplete(true);
+  }, []);
+
   const resetView = () => {
     try {
       localStorage.removeItem(LS_KEY);
+      localStorage.removeItem(LS_CLUSTER_KEY);
+      localStorage.removeItem(LS_VERSION_KEY);
     } catch {}
-    // Reset positions back to initial manifest state
-    setGraph({
-      nodes: crawlSpace.nodes.map((n: any) => ({ ...n })),
-      edges: crawlSpace.edges,
-    });
+    
+    // Reinitialize with fresh layout
+    initializeGraph(true);
+    
     setFocusedNodeId(null);
     setSelectedNodeId(null);
-    // Bump version to force remount of ForceGraph for a clean camera/engine reset
-    setGraphVersion((v) => v + 1);
-    // Defer fit until engine stops after layout expands
+    setWarmupComplete(false);
+    setVeilVisible(true);
     pendingFitRef.current = true;
   };
+
+  // Trigger reset view once on initial load to ensure proper layout
+  const hasTriggeredInitialReset = useRef(false);
+  useEffect(() => {
+    if (hasTriggeredInitialReset.current) return;
+    if (graph.nodes.length === 0) return;
+    
+    // Small delay to ensure graph is mounted, then trigger reset
+    const timer = setTimeout(() => {
+      if (!hasTriggeredInitialReset.current && graph.nodes.length > 0) {
+        hasTriggeredInitialReset.current = true;
+        // Don't clear localStorage on initial reset - just reinitialize
+        initializeGraph(true);
+        setGraphVersion((v) => v + 1);
+        setWarmupComplete(false);
+        setVeilVisible(true);
+        pendingFitRef.current = true;
+      }
+    }, 100);
+    
+    return () => clearTimeout(timer);
+  }, [graph.nodes.length, initializeGraph]);
 
   const findTitle = (id: string) =>
     graph.nodes.find((n) => n.id === id)?.title ?? id;
@@ -213,22 +277,26 @@ export default function Page() {
     <div className="relative w-screen h-screen bg-black text-white">
       <Controls onReset={resetView} />
 
-      <GraphView
-        data={data}
-        focusedNodeId={focusedNodeId}
-        onFocus={setFocusedNodeId}
-        onSelect={setSelectedNodeId as any}
-        onDragEnd={schedulePersist}
-        onImageLoad={onNodeImageLoad}
-        onEngineStop={onEngineStop}
-        version={graphVersion}
-        physics={graphPhysics}
-        linkDistance={(link: any) =>
-          (link?.source as any)?.headwaters || (link?.target as any)?.headwaters
-            ? graphPhysics.linkDistanceHeadwaters
-            : graphPhysics.linkDistanceDefault
-        }
-      />
+      {graph.nodes.length > 0 && (
+        <GraphView
+          ref={fgRef}
+          data={data}
+          focusedNodeId={focusedNodeId}
+          onFocus={setFocusedNodeId}
+          onSelect={setSelectedNodeId}
+          onDragEnd={schedulePersist}
+          onImageLoad={onNodeImageLoad}
+          onEngineStop={onEngineStop}
+          onWarmupComplete={handleWarmupComplete}
+          version={graphVersion}
+          physics={graphPhysics}
+          linkDistance={(link: any) =>
+            (link?.source as any)?.headwaters || (link?.target as any)?.headwaters
+              ? graphPhysics.linkDistanceHeadwaters
+              : graphPhysics.linkDistanceDefault
+          }
+        />
+      )}
 
       {veilVisible && (
         <div className="absolute inset-0 z-30 bg-black transition-opacity duration-700 opacity-100 flex items-center justify-center">

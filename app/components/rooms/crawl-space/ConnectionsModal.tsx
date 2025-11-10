@@ -1,11 +1,13 @@
 "use client";
 
+import { useEffect, useState } from "react";
 import Modal from "@/app/components/ui/Modal";
 import CrawlBlockRenderer from "@/app/components/rooms/crawl-space/CrawlBlockRenderer";
+import type { CrawlNode } from "@/app/lib/definitions";
 
 type ConnectionsModalProps = {
   open: boolean;
-  node: any | null;
+  node: CrawlNode | null;
   neighbors: string[];
   getTitle: (id: string) => string;
   onFocusNode: (id: string) => void;
@@ -20,7 +22,13 @@ export default function ConnectionsModal({
   onFocusNode,
   onClose,
 }: ConnectionsModalProps) {
-  if (!open) return null;
+  const [mounted, setMounted] = useState(false);
+
+  useEffect(() => {
+    setMounted(true);
+  }, []);
+
+  if (!open || !mounted) return null;
 
   const title = node ? getTitle(node.id) : "Connections";
 

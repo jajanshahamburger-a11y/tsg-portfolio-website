@@ -1,35 +1,31 @@
 "use client";
 
 import dynamic from "next/dynamic";
-import { useEffect, useRef, useState } from "react";
+import { forwardRef, useEffect, useImperativeHandle, useRef, useState } from "react";
 import { forceManyBody, forceCollide } from "d3-force-3d";
 import { renderNodeCanvas } from "./render/NodeRenderer";
-import { graphPhysics } from "@/app/lib/graphPhysics";
+import { graphPhysics, GraphPhysicsConfig } from "@/app/lib/graphPhysics";
+import type { GraphNode, GraphLink } from "@/app/lib/definitions";
 
 const ForceGraph2D = dynamic(() => import("react-force-graph-2d"), {
   ssr: false,
 }) as any;
 
 type GraphViewProps = {
-  data: { nodes: any[]; links: any[] };
+  data: { nodes: GraphNode[]; links: GraphLink[] };
   focusedNodeId: string | null;
   onFocus: (nodeId: string | null) => void;
   onSelect: (nodeId: string) => void;
   onDragEnd?: () => void;
-  linkDistance?: (link: any) => number;
+  linkDistance?: (link: GraphLink) => number;
   onImageLoad?: () => void;
   onEngineStop?: () => void;
+  onWarmupComplete?: () => void;
   version?: number;
-  physics?: {
-    chargeStrength: number;
-    velocityDecay: number;
-    cooldownTicks: number;
-    linkDistanceHeadwaters: number;
-    collisionPadding?: number;
-  };
+  physics?: GraphPhysicsConfig;
 };
 
-export default function GraphView({
+const GraphView = forwardRef<any, GraphViewProps>(({
   data,
   focusedNodeId,
   onFocus,
@@ -38,10 +34,13 @@ export default function GraphView({
   linkDistance,
   onImageLoad,
   onEngineStop,
+  onWarmupComplete,
   version,
   physics,
-}: GraphViewProps) {
+}, ref) => {
   const fgRef = useRef<any>(null);
+  
+  useImperativeHandle(ref, () => fgRef.current);
   const imgCacheRef = useRef<Map<string, HTMLImageElement>>(new Map());
   const [hovered, setHovered] = useState<{
     id: string;
@@ -52,12 +51,16 @@ export default function GraphView({
   const prevHoverIdRef = useRef<string | null>(null);
   const futuraFamilyRef = useRef<string>("sans-serif");
   const timesDuplexFamilyRef = useRef<string>("serif");
+  const warmupTicksRef = useRef<number>(0);
+  const warmupCompleteRef = useRef<boolean>(false);
 
-  // Configure forces; update when physics changes
+  // Configure forces when graph is ready
   useEffect(() => {
     if (!fgRef.current) return;
-    (window as any).__fg = fgRef.current;
+    
     const cfg = physics ?? graphPhysics;
+    
+    // Charge force (repulsion)
     const chargeForce: any = forceManyBody().strength(cfg.chargeStrength);
     if (typeof chargeForce.distanceMax === "function") {
       try {
@@ -65,33 +68,69 @@ export default function GraphView({
       } catch {}
     }
     fgRef.current.d3Force("charge", chargeForce);
+    
+    // Collision force
     fgRef.current.d3Force(
       "collide",
       forceCollide((node: any) => {
         const n: any = node;
         const base = typeof n.radius === "number" ? n.radius : 14;
-        const pad = cfg.collisionPadding ?? graphPhysics.collisionPadding ?? 10;
+        const pad = cfg.collisionPadding;
         return base + pad;
       })
     );
-    if (fgRef.current.d3VelocityDecay)
+    
+    // Center force
+    const centerForce = fgRef.current.d3Force("center");
+    if (centerForce && typeof centerForce.strength === "function") {
+      centerForce.strength(cfg.centerForceStrength);
+    }
+    
+    // Link force
+    const linkForce = fgRef.current.d3Force("link");
+    if (linkForce && typeof linkForce.strength === "function") {
+      linkForce.strength(cfg.linkStrength);
+    }
+    
+    // Velocity decay
+    if (fgRef.current.d3VelocityDecay) {
       fgRef.current.d3VelocityDecay(cfg.velocityDecay);
-    // Do not override link strength; keep defaults for a softer network
+    }
+    
+    // Alpha parameters
+    if (fgRef.current.d3AlphaMin) {
+      fgRef.current.d3AlphaMin(0.001);
+    }
+    if (fgRef.current.d3AlphaDecay) {
+      fgRef.current.d3AlphaDecay(1 - Math.pow(0.001, 1 / 300));
+    }
+    
+    warmupTicksRef.current = 0;
+    warmupCompleteRef.current = false;
+    
     fgRef.current.d3ReheatSimulation?.();
-  }, [
-    physics?.chargeStrength,
-    physics?.velocityDecay,
-    physics?.linkDistanceHeadwaters,
-    physics?.collisionPadding,
-  ]);
+  }, [version, physics]);
 
-  // Reheat when data shape changes
+  // Warmup with timeout-based tracking
   useEffect(() => {
-    if (!fgRef.current) return;
-    fgRef.current.d3ReheatSimulation?.();
-  }, [data?.nodes?.length, data?.links?.length]);
-
-  // Note: we avoid reapplying linkDistance on every change to keep dynamics soft
+    if (!fgRef.current || warmupCompleteRef.current) return;
+    const cfg = physics ?? graphPhysics;
+    
+    // Use setTimeout as reliable warmup mechanism
+    // Each tick is roughly 16-20ms, so warmupTicks * 20ms is a good estimate
+    const warmupDuration = (cfg.warmupTicks * 20); // ~6 seconds for 300 ticks
+    
+    const timer = setTimeout(() => {
+      if (!warmupCompleteRef.current) {
+        warmupCompleteRef.current = true;
+        onWarmupComplete?.();
+      }
+    }, warmupDuration);
+    
+    return () => {
+      clearTimeout(timer);
+    };
+  }, [onWarmupComplete, physics?.warmupTicks, version]);
 
   // Cache font families once on mount
   useEffect(() => {
@@ -124,8 +163,46 @@ export default function GraphView({
         linkColor={() => "#d4d4d4"}
         linkDirectionalParticles={0}
         linkDistance={linkDistance}
+        d3AlphaDecay={0.02}
+        d3VelocityDecay={(physics ?? graphPhysics).velocityDecay}
         cooldownTicks={(physics ?? graphPhysics).cooldownTicks}
+        warmupTicks={(physics ?? graphPhysics).warmupTicks}
+        enableNodeDrag={true}
+        enableZoomInteraction={true}
+        enablePanInteraction={true}
         nodeLabel={() => ""}
+        onEngineStart={() => {
+          // Configure forces immediately when simulation starts
+          if (!fgRef.current) return;
+          const cfg = physics ?? graphPhysics;
+          
+          const chargeForce: any = forceManyBody().strength(cfg.chargeStrength);
+          if (typeof chargeForce.distanceMax === "function") {
+            try {
+              chargeForce.distanceMax(cfg.linkDistanceHeadwaters);
+            } catch {}
+          }
+          fgRef.current.d3Force("charge", chargeForce);
+          
+          fgRef.current.d3Force(
+            "collide",
+            forceCollide((node: any) => {
+              const n: any = node;
+              const base = typeof n.radius === "number" ? n.radius : 14;
+              return base + cfg.collisionPadding;
+            })
+          );
+          
+          const centerForce = fgRef.current.d3Force("center");
+          if (centerForce && typeof centerForce.strength === "function") {
+            centerForce.strength(cfg.centerForceStrength);
+          }
+          
+          const linkForce = fgRef.current.d3Force("link");
+          if (linkForce && typeof linkForce.strength === "function") {
+            linkForce.strength(cfg.linkStrength);
+          }
+        }}
         onEngineStop={onEngineStop}
         nodeCanvasObjectMode={() => "replace"}
         nodeCanvasObject={(
@@ -192,4 +269,8 @@ export default function GraphView({
       )}
     </div>
   );
-}
+});
+
+GraphView.displayName = "GraphView";
+
+export default GraphView;

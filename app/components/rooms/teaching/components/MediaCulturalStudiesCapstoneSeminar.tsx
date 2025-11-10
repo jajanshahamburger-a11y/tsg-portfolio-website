@@ -104,42 +104,6 @@ export default function MediaCulturalStudiesCapstoneSeminar() {
       </div>
 
       <div className="content-body content-section">
-        <h2 className="content-heading">Assignments &amp; Assessment</h2>
-        <ul>
-          <li>
-            <strong>Artist-Researcher Profile (10%)</strong> — Students research
-            a practitioner-scholar whose work bridges creative practice and
-            critical theory, presenting their methods and contributions to the
-            class.
-          </li>
-          <li>
-            <strong>Research Proposal &amp; Bibliography (15%)</strong> — Formal
-            proposal outlining research questions, theoretical frameworks,
-            methodology, and comprehensive preliminary bibliography.
-          </li>
-          <li>
-            <strong>Literature Review Draft (15%)</strong> — Substantial
-            engagement with existing scholarship (8–10 pages), demonstrating
-            command of relevant theoretical conversations.
-          </li>
-          <li>
-            <strong>Case Study/Project Draft (20%)</strong> — For written
-            projects: analytical section applying theoretical frameworks to case
-            studies. For practice-based projects: the creative work itself
-            (video, sound, installation, performance, etc.).
-          </li>
-          <li>
-            <strong>Final Capstone Project (25%)</strong> — Complete written
-            work (~25 pages) or practice-based project with supporting
-            documentation (introduction, literature review, reflection,
-            bibliography).
-          </li>
-          <li>
-            <strong>Capstone Presentation (15%)</strong> — Public presentation
-            at end-of-semester symposium, demonstrating ability to communicate
-            research to broader audiences.
-          </li>
-        </ul>
         <Callout label="☞ Skills Students Develop">
           <ul>
             <li>Designing and executing original research projects</li>

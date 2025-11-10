@@ -92,3 +92,31 @@ export type CrawlSpaceGraph = {
   nodes: CrawlNode[];
   edges: CrawlEdge[];
 };
+
+// --- Graph Visualization Types ---
+
+export type GraphNode = {
+  id: string;
+  name: string;
+  x?: number;
+  y?: number;
+  thumbnailSrc?: string;
+  headwaters?: boolean;
+  blocks?: CrawlBlock[];
+  icon?: string;
+  radius: number;
+  clusterId?: string;
+  clusterCenterX?: number;
+  clusterCenterY?: number;
+};
+
+export type GraphLink = {
+  source: string;
+  target: string;
+};
+
+export type PositionMetadata = {
+  timestamp: number;
+  nodeCount: number;
+  hasClusterInfo: boolean;
+};
