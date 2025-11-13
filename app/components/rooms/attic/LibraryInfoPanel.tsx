@@ -62,7 +62,7 @@ export default function LibraryInfoPanel({
           </p>
         )}
         {displayBook.note && (
-          <p className="library-info-panel__note font-times-italic text-white/60">
+          <p className="library-info-panel__note font-times-duplex">
             {displayBook.note}
           </p>
         )}

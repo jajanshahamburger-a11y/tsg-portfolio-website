@@ -76,7 +76,7 @@ export default function BookDetailModal({
           )}
           
           {book.note && (
-            <p className="book-detail-modal__note font-times-italic text-white/60">
+            <p className="book-detail-modal__note font-times-duplex text-white">
               {book.note}
             </p>
           )}

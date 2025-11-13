@@ -1,11 +1,11 @@
 // app/lib/content/attic.ts
-// Useful Unicode glyphs: ☃︎⚒︎⋆♊︎♋︎♌︎♍︎♎︎♏︎♐︎♑︎♒︎♓︎☀︎☁︎☂︎☄︎☎︎☏︎☐︎☑︎☒︎☓︎☔︎☕︎☖︎
+// glyphs:☃︎⚒︎⋆♊︎♋︎♌︎♍︎♎︎♏︎♐︎♑︎♒︎♓︎☀︎☁︎☂︎☄︎☎︎☏︎☐︎☑︎☒︎☓︎☔︎☕︎☖︎
 // ☗︎☘︎☙︎☚︎☛︎☜︎☝︎☞︎☟︎☠︎☡︎☢︎☣︎☤︎☥︎☦︎☧︎☨︎☩︎☪︎☫︎☬︎☭︎☮︎☯︎☰︎☱︎☲︎☳︎☴︎☵︎☶︎☷︎☸︎☹︎☺︎☻︎☼︎☽︎☾︎☿︎♀︎♁︎♂︎♃︎♄︎♅︎♆︎♇︎
 // ♈︎♉︎♊︎♋︎♌︎♍︎♎︎♏︎♐︎♑︎♒︎♓︎♔︎♕︎♖︎♗︎♘︎♙︎♚︎♛︎♜︎♝︎♞︎♟︎♠︎♡︎♢︎♣︎♤︎♥︎♦︎♧︎♨︎♩︎♪︎♫︎♬︎♭︎♮︎♯︎♰︎♱︎♲︎♳︎♴︎♵︎♶︎♷︎♸︎♹︎♺︎
 // ♻︎♼︎♽︎♾︎♿︎⚀︎⚁︎⚂︎⚃︎⚄︎⚅︎⚆︎⚇︎⚈︎⚉︎⚊︎⚋︎⚌︎⚍︎⚎︎⚏︎⚐︎⚑︎⚒︎⚓︎⚔︎⚕︎⚖︎⚗︎⚘︎⚙︎⚚︎⚛︎⚜︎⚝︎⚞︎⚟︎⚠︎⚡︎⚢︎⚣︎⚤︎⚥︎⚦︎⚧︎⚨︎⚩︎⚪︎⚫︎⚬︎⚭︎
 // ⚮︎⚯︎⚰︎⚱︎⚲︎⚳︎⚴︎⚵︎⚶︎⚷︎⚸︎⚹︎⚺︎⚻︎⚼︎⚽︎⚾︎⚿︎⛀︎⛁︎⛂︎⛃︎⛅︎⛆︎⛇︎⛈︎⛉︎⛊︎⛋︎⛌︎⛍︎⛎︎⛏︎⛐︎⛑︎⛒︎⛓︎⛔︎⛕︎⛖︎⛗︎⛘︎⛙︎⛚︎⛛︎⛜︎⛝︎⛞︎⛟︎⛠︎⛡︎
 // ⛢︎⛣︎⛤︎⛥︎⛦︎⛧︎⛨︎⛩︎⛪︎⛫︎⛬︎⛭︎⛮︎⛯︎⛰︎⛱︎⛲︎⛳︎⛴︎⛵︎⛶︎⛷︎⛸︎⛹︎⛺︎⛻︎⛼︎⛽︎⛾︎⛿︎⬛︎⬜︎⬝︎⬞︎⬟︎⬠︎⬡︎⬢︎⬣︎⬤︎⬥︎⬦︎⬧︎⬨︎⬩︎⬪︎⬫︎⬬︎⬭︎⬮︎
-// ⬯︎⬰︎⬱︎⬲︎⬳︎⬴︎⬵︎⬶︎⬷︎⬸︎⬹︎⬺︎⬻︎⬼︎⬽︎⬾︎⬿︎⭀︎⭁︎⭂︎⭃︎⭄︎⭅︎⭆︎⭇︎⭈︎⭉︎⭊︎⭋︎⭌︎⭍︎⭎︎⭏︎⭐︎
+// ⬯︎⬰︎⬱︎⬲︎⬳︎⬴︎⬵︎⬶︎⬷︎⬸︎⬹︎⬺︎⬻︎⬼︎⬽︎⬾︎⬿︎⭀︎⭁︎⭂︎⭃︎⭄︎⭅︎⭆︎⭇︎⭈︎⭉︎⭊︎⭋︎⭌︎⭍︎⭎︎⭏︎⭐︎⚜︎⚛︎⚙︎⛩︎
 
 import type { Book } from "../definitions";
 
@@ -37,7 +37,7 @@ export const books: Book[] = [
     name: "Infinite City: A San Francisco Atlas",
     author: "Rebecca Solnit",
     date: 2010,
-    glyph: "♋︎",
+    glyph: "♜︎",
   },
   {
     name: "Silencing the Past: Power and the Production of History",
@@ -45,125 +45,64 @@ export const books: Book[] = [
     date: 2015,
     glyph: "♌︎",
   },
+
   {
-    name: "The Order of Time",
-    author: "Carlo Rovelli",
-    date: 2018,
-    glyph: "♡︎",
+    name: "Hello",
+    author: "Mary Mary",
+    glyph: "☀︎",
   },
   {
-    name: "Downcast Eyes",
-    author: "Martin Jay",
-    date: 1993,
-    glyph: "♨︎",
+    name: "hello hello: hello hello",
+    author: "Mary Mary",
+    glyph: "☁︎",
   },
   {
-    name: "Imagined Communities",
-    author: "Benedict Anderson",
-    date: 1983,
-    glyph: "⚥︎",
+    name: "Zimbapula",
+    author: "Croshen Fuller",
+    glyph: "☁︎",
   },
   {
-    name: "The Practice of Everyday Life",
-    author: "Michel de Certeau",
-    date: 1980,
-    glyph: "⛅︎",
+    name: "Granduala's Secret Medicine",
+    author: "Granduala",
+    glyph: "☂︎",
   },
   {
-    name: "A Vocabulary of Urban Mass Housing",
-    author: "Lawrence Nield",
-    date: 2006,
-    glyph: "⛈︎",
+    name: "Fertwin and a Succulent Tuber",
+    author: "Kate Moss",
+    glyph: "♌︎",
   },
   {
-    name: "Suspensions of Perception",
-    author: "Jonathan Crary",
-    date: 1999,
-    glyph: "⛤︎",
+    name: "Something Nasty and Horrible",
+    author: "Sinestra",
+    glyph: "☠︎",
   },
   {
-    name: "Non-Places: Introduction to an Anthropology of Supermodernity",
-    author: "Marc Augé",
-    date: 1995,
-    glyph: "⛲︎",
+    name: "Farming for Animals",
+    author: "Ray of Light",
+    glyph: "♍︎",
   },
   {
-    name: "On Longing: Narratives of the Miniature, the Gigantic, the Souvenir, the Collection",
-    author: "Susan Stewart",
-    date: 1984,
-    glyph: "⛳︎",
+    name: "Thimble",
+    author: "Randy",
+    glyph: "♎︎",
   },
   {
-    name: "Ways of Seeing",
-    author: "John Berger",
-    date: 1972,
-    glyph: "⛪︎",
+    name: "Jajansha in the Hamburger Tunnel",
+    author: "Wend E.",
+    glyph: "♏︎",
+    note: "this story changed my life — I owe everything to Wend E. thank you, Wend E.",
   },
   {
-    name: "The Shape of a Pocket",
-    author: "John Berger",
-    date: 2001,
-    glyph: "⛵︎",
+    name: "miss tortilla goes to school",
+    author: "miss tortilla",
+    glyph: "♎︎",
   },
   {
-    name: "Invisible Cities",
-    author: "Italo Calvino",
-    date: 1972,
-    glyph: "⛫︎",
+    name: "How to make healing stew",
+    author: "Granduala",
+    glyph: "⚃︎",
   },
-  {
-    name: "Camera Lucida",
-    author: "Roland Barthes",
-    date: 1980,
-    glyph: "⛵︎",
-  },
-  {
-    name: "Volatile Places",
-    author: "Delphine Bedel",
-    date: 2021,
-    glyph: "⛰︎",
-  },
-  {
-    name: "The Mushroom at the End of the World",
-    author: "Anna Tsing",
-    date: 2015,
-    glyph: "⛿︎",
-  },
-  {
-    name: "Writing Machines",
-    author: "N. Katherine Hayles",
-    date: 2002,
-    glyph: "⛾︎",
-  },
-  {
-    name: "The Carrier Bag Theory of Fiction",
-    author: "Ursula K. Le Guin",
-    date: 1986,
-    glyph: "⛵︎",
-  },
-  {
-    name: "Dreams of Presence",
-    author: "Sarah Kember",
-    glyph: "⛱︎",
-  },
-  {
-    name: "The Poetics of Space",
-    author: "Gaston Bachelard",
-    date: 1958,
-    glyph: "⛲︎",
-  },
-  {
-    name: "Logistics: The Business of Buying and Selling",
-    author: "Graydon Carter",
-    date: 2018,
-    glyph: "⛳︎",
-  },
-  {
-    name: "Atlas of Remote Islands",
-    author: "Judith Schalansky",
-    date: 2009,
-    glyph: "⛵︎",
-  },
+
 ];
 
 
