@@ -1,11 +1,12 @@
 // app/(pages)/teaching/page.tsx
-import SubpageSidebar from "@/app/components/navigation/SubpageSidebar";
+import { redirect } from "next/navigation";
+import { getCourses, elementHref } from "@/app/lib/data";
 
 export default function Page() {
-  return (
-    <div className="content-layout">
-      <SubpageSidebar roomId={5} />
-      <main className="content-main">{/* Subpage content goes here */}</main>
-    </div>
-  );
+  const courses = getCourses();
+  if (courses.length > 0) {
+    const firstCourse = courses[0];
+    redirect(elementHref({ kind: "teaching", slug: firstCourse.slug, title: firstCourse.title, year: firstCourse.year }));
+  }
+  return null;
 }

@@ -4,7 +4,6 @@ export type Project = {
   slug: string;
   title: string;
   year?: number;
-  // Required component name in the corresponding components directory
   component: string;
 };
 
@@ -13,7 +12,6 @@ export type Musing = {
   title: string;
   type?: string;
   year?: number;
-  // Required component name in the corresponding components directory
   component: string;
 };
 
@@ -42,12 +40,6 @@ export type Room = {
 };
 
 export type AboutItem = {
-  slug: string;
-  title: string;
-  component: string;
-};
-
-export type ContactItem = {
   slug: string;
   title: string;
   component: string;
@@ -119,4 +111,36 @@ export type PositionMetadata = {
   timestamp: number;
   nodeCount: number;
   hasClusterInfo: boolean;
+};
+
+// --- Attic Library Types ---
+
+export type Book = {
+  name: string;
+  author: string;
+  date?: string | number;
+  glyph?: string; // Unicode glyph
+  note?: string;
+  coverImage?: string; // Path to cover image (optional)
+};
+
+export type BookSpineLayout = {
+  height: number; // in pixels
+  width: number; // in pixels
+  glyphPosition: "top-large" | "bottom-large" | "stripe-top" | "stripe-bottom" | "stripe-both" | "between";
+  titleAlignment: "top" | "center" | "bottom";
+  authorAlignment: "top" | "center" | "bottom";
+  // Two-tier title system
+  titleMain: string;
+  titleSubtitle?: string;
+  hasSubtitle: boolean;
+  titleMainFontSize: number;
+  titleSubtitleFontSize?: number;
+  authorFontSize: number;
+  titleFontFamily: "futura-light" | "futura-regular" | "futura-bold" | "times-regular" | "times-italic" | "times-duplex" | "times-bold";
+  authorFontFamily: "futura-light" | "futura-regular" | "futura-bold" | "times-regular" | "times-italic" | "times-duplex" | "times-bold";
+  // Layout results
+  titleMainLines: string[];
+  titleSubtitleLines?: string[];
+  authorLines: string[];
 };

@@ -7,6 +7,52 @@
   padding: 0;
 }
 
+/* Two-column layout for About Me */
+.about-me-layout {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-lg);
+}
+
+.about-me-image {
+  width: 100%;
+}
+
+.about-me-image figure {
+  margin: 0;
+}
+
+.about-me-image img {
+  width: 100%;
+  height: auto;
+  object-fit: cover;
+}
+
+.about-me-content {
+  width: 100%;
+  margin: 0;
+  padding: 0 var(--space-sm);
+}
+
+@media (min-width: 768px) {
+  .about-me-layout {
+    flex-direction: row;
+    align-items: flex-start;
+    gap: var(--space-xl);
+    margin-top: var(--space-lg);
+  }
+
+  .about-me-image {
+    width: 40%;
+    flex-shrink: 0;
+  }
+
+  .about-me-content {
+    width: 60%;
+    padding: 0;
+  }
+}
+
 /* Header: left-aligned, simple spacing */
 .about-header {
   margin: 2rem 2rem 1rem 2rem;

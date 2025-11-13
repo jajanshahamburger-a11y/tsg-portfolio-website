@@ -9,7 +9,7 @@ type ControlsProps = {
 export default function Controls({ onReset }: ControlsProps) {
   return (
     <>
-      <div className="absolute top-4 left-4 z-20">
+      <div className="hidden md:block absolute top-4 left-4 z-20">
         <FloorNavigator />
       </div>
       <div className="absolute top-4 right-4 z-20">

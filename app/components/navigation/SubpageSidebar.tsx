@@ -11,7 +11,7 @@ import ArrowIcon from "@/app/components/ui/ArrowIcon";
 import HamburgerIcon from "@/app/components/ui/HamburgerIcon";
 
 interface SubpageSidebarProps {
-  roomId: number; // 2.6
+  roomId: number; // 2-5
 }
 
 const ROOM_META: Record<number, { name: string; purpose: string }> = {
@@ -20,7 +20,6 @@ const ROOM_META: Record<number, { name: string; purpose: string }> = {
   3: { name: "Garage", purpose: "Musings" },
   4: { name: "Living Room", purpose: "About" },
   5: { name: "Kitchen", purpose: "Teaching" },
-  6: { name: "Bedroom", purpose: "Contact" },
 };
 
 export default function SubpageSidebar({ roomId }: SubpageSidebarProps) {
@@ -35,10 +34,16 @@ export default function SubpageSidebar({ roomId }: SubpageSidebarProps) {
 
   useEffect(() => {
     if (!isMobileMenuOpen) return;
-    const original = document.body.style.overflow;
+    const originalBodyOverflow = document.body.style.overflow;
+    const originalBodyOverflowX = document.body.style.overflowX;
+    const originalHtmlOverflowX = document.documentElement.style.overflowX;
     document.body.style.overflow = "hidden";
+    document.body.style.overflowX = "hidden";
+    document.documentElement.style.overflowX = "hidden";
     return () => {
-      document.body.style.overflow = original;
+      document.body.style.overflow = originalBodyOverflow;
+      document.body.style.overflowX = originalBodyOverflowX;
+      document.documentElement.style.overflowX = originalHtmlOverflowX;
     };
   }, [isMobileMenuOpen]);
 
@@ -46,66 +51,47 @@ export default function SubpageSidebar({ roomId }: SubpageSidebarProps) {
   const toggleMenu = () => setMobileMenuOpen((prev) => !prev);
 
   return (
-    <aside className="content-aside">
-      {/* Top header: RETURN primary action for mobile, floorplan below at small viewports */}
-      <div className="hidden md:flex items-start justify-between gap-6 p-6 pb-0">
-        <div className="w-[16vh] h-auto">
-          <Floorplan hoveredRoom={roomId} />
+    <>
+      {/* Mobile sticky header - placed outside aside for proper sticky behavior */}
+      <div className="md:hidden sticky top-0 z-40 bg-black">
+        <div className={`flex items-center justify-between bg-black text-white px-4 py-3 border-b border-white/10 ${isMobileMenuOpen ? 'hidden' : ''}`}>
+          <Link
+            href="/"
+            aria-label="Go back to landing"
+            className="inline-flex items-center justify-center text-white"
+          >
+            <ArrowIcon
+              width={28}
+              height={14}
+              className="text-white [&>path]:fill-transparent"
+              title="Return"
+            />
+          </Link>
+          <span className="text-2xl uppercase tracking-wide font-futura-light">
+            {meta.purpose}
+          </span>
+          <button
+            type="button"
+            onClick={toggleMenu}
+            aria-label="Open room menu"
+            aria-expanded={isMobileMenuOpen}
+            className="inline-flex items-center justify-center text-white"
+          >
+            <HamburgerIcon
+              width={28}
+              height={18}
+              strokeWidth={1.5}
+              title="Menu"
+            />
+          </button>
         </div>
-        <Link
-          href="/"
-          className="group inline-flex items-center gap-2 font-futura-triplex-regular tracking-wide underline decoration-dotted decoration-1 underline-offset-4 min-h-9"
-        >
-          <ArrowIcon
-            width={32}
-            height={16}
-            className="text-white mt-[-0.25rem] transition-colors [&>path]:fill-transparent group-hover:[&>path]:fill-current"
-            title="Return"
-          />
-          RETURN
-        </Link>
-      </div>
-      <div className="md:hidden">
-        {!isMobileMenuOpen && (
-          <div className="flex items-center justify-between bg-black text-white px-4 py-3 mb-3 border-b border-white/10">
-            <Link
-              href="/"
-              aria-label="Go back to landing"
-              className="inline-flex items-center justify-center text-white"
-            >
-              <ArrowIcon
-                width={28}
-                height={14}
-                className="text-white [&>path]:fill-transparent"
-                title="Return"
-              />
-            </Link>
-            <span className="text-2xl uppercase tracking-wide font-futura-light">
-              {meta.purpose}
-            </span>
-            <button
-              type="button"
-              onClick={toggleMenu}
-              aria-label="Open room menu"
-              aria-expanded={isMobileMenuOpen}
-              className="inline-flex items-center justify-center text-white"
-            >
-              <HamburgerIcon
-                width={28}
-                height={18}
-                strokeWidth={1.5}
-                title="Menu"
-              />
-            </button>
-          </div>
-        )}
         {isMobileMenuOpen ? (
-          <div className="fixed inset-x-0 top-0 h-[75vh] z-50 bg-black text-white flex flex-col shadow-lg">
-            <div className="flex items-center justify-between px-4 py-3 border-b border-white/10">
+          <div className="fixed left-0 right-0 top-0 h-[75vh] z-50 bg-black text-white flex flex-col shadow-lg overflow-hidden max-w-screen box-border">
+            <div className="flex items-center justify-between px-4 py-3 border-b border-white/10 flex-shrink-0 overflow-hidden">
               <Link
                 href="/"
                 aria-label="Go back to landing"
-                className="inline-flex items-center justify-center text-white"
+                className="inline-flex items-center justify-center text-white flex-shrink-0"
                 onClick={closeMenu}
               >
                 <ArrowIcon
@@ -114,7 +100,7 @@ export default function SubpageSidebar({ roomId }: SubpageSidebarProps) {
                   className="text-white [&>path]:fill-transparent"
                 />
               </Link>
-              <span className="text-2xl uppercase tracking-wide font-futura-light">
+              <span className="text-2xl uppercase tracking-wide font-futura-light flex-1 text-center px-2 min-w-0 truncate">
                 {meta.purpose}
               </span>
               <button
@@ -122,24 +108,24 @@ export default function SubpageSidebar({ roomId }: SubpageSidebarProps) {
                 onClick={toggleMenu}
                 aria-label="Close room menu"
                 aria-expanded={isMobileMenuOpen}
-                className="inline-flex items-center justify-center text-white"
+                className="inline-flex items-center justify-center text-white flex-shrink-0"
               >
                 <HamburgerIcon width={28} height={18} strokeWidth={1.5} />
               </button>
             </div>
-            <div className="flex-1 overflow-y-auto px-4 py-6">
+            <div className="flex-1 overflow-y-auto overflow-x-hidden px-4 py-6 w-full max-w-full">
               {room?.elements?.length ? (
-                <div className="flex flex-col gap-4">
+                <div className="flex flex-col gap-4 w-full max-w-full">
                   {room.elements.map((el) => (
                     <Link
                       key={`${el.kind}:${el.slug}`}
                       href={elementHref(el)}
                       onClick={closeMenu}
-                      className="flex justify-between items-center text-xl font-times-duplex underline decoration-dotted decoration-1 underline-offset-2"
+                      className="flex justify-between items-center text-base font-times-duplex underline decoration-dotted decoration-1 underline-offset-2 break-words w-full max-w-full"
                     >
-                      <span>{el.title}</span>
+                      <span className="flex-1 min-w-0 pr-2 overflow-hidden">{el.title}</span>
                       {el.year && (
-                        <span className="text-white/70 text-sm font-futura-triplex-regular">
+                        <span className="text-white/70 text-xs font-futura-triplex-regular flex-shrink-0">
                           {el.year}
                         </span>
                       )}
@@ -156,8 +142,28 @@ export default function SubpageSidebar({ roomId }: SubpageSidebarProps) {
         ) : null}
       </div>
 
-      {/* Content scroll area */}
-      <div className="hidden md:block flex-1 overflow-y-auto">
+      <aside className="content-aside">
+        {/* Top header: RETURN primary action for desktop */}
+        <div className="hidden md:flex items-start justify-between gap-6 p-6 pb-0">
+          <div className="w-[16vh] h-auto">
+            <Floorplan hoveredRoom={roomId} showNumbers={false} />
+          </div>
+          <Link
+            href="/"
+            className="group inline-flex items-center gap-2 font-futura-triplex-regular tracking-wide underline decoration-dotted decoration-1 underline-offset-4 min-h-9"
+          >
+            <ArrowIcon
+              width={32}
+              height={16}
+              className="text-white mt-[-0.25rem] transition-colors [&>path]:fill-transparent group-hover:[&>path]:fill-current"
+              title="Return"
+            />
+            RETURN
+          </Link>
+        </div>
+
+        {/* Content scroll area */}
+        <div className="hidden md:block flex-1 overflow-y-auto">
         <div className="px-4 md:px-8 pt-4 flex flex-col gap-4 md:gap-6">
           {/* Room title/purpose */}
           <div>
@@ -198,6 +204,7 @@ export default function SubpageSidebar({ roomId }: SubpageSidebarProps) {
           </div>
         </div>
       </div>
-    </aside>
+      </aside>
+    </>
   );
 }

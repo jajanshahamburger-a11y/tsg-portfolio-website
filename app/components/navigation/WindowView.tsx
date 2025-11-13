@@ -182,6 +182,7 @@ export default function WindowView({
     pointerId: number;
     startY: number;
     startProgress: number;
+    originalBodyOverflow?: string;
   } | null>(null);
   const [viewportSize, setViewportSize] = useState({ width: 0, height: 0 });
   const [isDragging, setIsDragging] = useState(false);
@@ -210,7 +211,23 @@ export default function WindowView({
     const fetchSunTimes = async () => {
       try {
         const url = `https://api.sunrise-sunset.org/json?lat=${MINNEAPOLIS_COORDS.lat}&lng=${MINNEAPOLIS_COORDS.lng}&formatted=0`;
-        const response = await fetch(url);
+        const controller = new AbortController();
+        const timeoutId = setTimeout(() => controller.abort(), 10000); // 10 second timeout
+        
+        const response = await fetch(url, {
+          signal: controller.signal,
+          headers: {
+            'Accept': 'application/json',
+          },
+        }).catch((fetchError) => {
+          if (fetchError.name === 'AbortError') {
+            throw new Error('Request timeout');
+          }
+          throw fetchError;
+        });
+        
+        clearTimeout(timeoutId);
+        
         if (!response.ok) {
           throw new Error(`Sunrise API error: ${response.status}`);
         }
@@ -223,7 +240,14 @@ export default function WindowView({
           setSunTimes(parsed);
         }
       } catch (error) {
-        console.error("Failed to load sun position data", error);
+        if (isActive) {
+          // Only log if component is still mounted
+          if (error instanceof Error) {
+            console.warn("Failed to load sun position data:", error.message);
+          } else {
+            console.warn("Failed to load sun position data:", error);
+          }
+        }
       } finally {
         if (isActive) setIsLoading(false);
       }
@@ -238,15 +262,21 @@ export default function WindowView({
   const updateColors = useCallback(() => {
     const now = new Date();
     setColors(computeGradientColors(now, sunTimes));
-    if (sunTimes) {
-      setLastUpdated(now);
-    }
+    // Always set lastUpdated so parent component knows we're ready
+    // (even if using default colors due to API failure)
+    setLastUpdated(now);
   }, [sunTimes]);
 
   useEffect(() => {
     updateColors();
     const interval = window.setInterval(updateColors, 60_000);
-    return () => window.clearInterval(interval);
+    return () => {
+      window.clearInterval(interval);
+      // Cleanup: restore body scroll if component unmounts during drag
+      if (pointerState.current?.originalBodyOverflow !== undefined) {
+        document.body.style.overflow = pointerState.current.originalBodyOverflow;
+      }
+    };
   }, [updateColors]);
 
   const releasePointer = useCallback(
@@ -254,6 +284,10 @@ export default function WindowView({
       try {
         target.releasePointerCapture(pointerId);
       } catch {}
+      // Restore body scroll
+      if (pointerState.current?.originalBodyOverflow !== undefined) {
+        document.body.style.overflow = pointerState.current.originalBodyOverflow;
+      }
       pointerState.current = null;
       setIsDragging(false);
     },
@@ -266,10 +300,14 @@ export default function WindowView({
       const maxLift = Math.max(viewportSize.height - SASH_MIN_VISIBLE, 0);
       if (maxLift <= 0) return;
       event.preventDefault();
+      // Prevent body scroll during drag on mobile
+      const originalBodyOverflow = document.body.style.overflow;
+      document.body.style.overflow = 'hidden';
       pointerState.current = {
         pointerId: event.pointerId,
         startY: event.clientY,
         startProgress: frameProgress,
+        originalBodyOverflow,
       };
       setIsDragging(true);
       event.currentTarget.setPointerCapture(event.pointerId);
@@ -284,6 +322,8 @@ export default function WindowView({
       if (!viewportRef.current || !state) return;
       const { startY, startProgress, pointerId } = state;
       if (event.pointerId !== pointerId) return;
+      // Prevent default to stop scrolling on mobile
+      event.preventDefault();
       const maxLift = Math.max(viewportSize.height - SASH_MIN_VISIBLE, 1);
       if (maxLift <= 0) return;
       const delta = startY - event.clientY;

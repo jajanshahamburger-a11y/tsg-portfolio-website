@@ -39,12 +39,14 @@ interface FloorplanProps {
   hoveredRoom: number | null;
   svgRef?: React.Ref<SVGSVGElement>;
   onRoomHover?: (roomId: number | null) => void;
+  showNumbers?: boolean;
 }
 
 export default function Floorplan({
   hoveredRoom,
   svgRef,
   onRoomHover,
+  showNumbers = true,
 }: FloorplanProps) {
   const numberColor = (roomId: number) =>
     hoveredRoom === roomId ? "#000000" : "#ffffff";
@@ -55,7 +57,6 @@ export default function Floorplan({
     3: "/musings",
     4: "/about",
     5: "/teaching",
-    6: "/contact",
   };
 
   const highlight = (roomId: number) =>
@@ -129,7 +130,7 @@ export default function Floorplan({
         onMouseEnter={() => onRoomHover?.(5)}
         onMouseLeave={() => onRoomHover?.(null)}
       />
-      {/* Contact - ID 6 */}
+
       <rect
         x="30.46"
         y="239.19"
@@ -137,13 +138,9 @@ export default function Floorplan({
         height="218.4"
         stroke="#ffffff"
         vectorEffect="non-scaling-stroke"
-        fill={highlight(6)}
-        className="cursor-pointer transition-colors"
-        onClick={() => handleRoomClick(6)}
-        onMouseEnter={() => onRoomHover?.(6)}
-        onMouseLeave={() => onRoomHover?.(null)}
+        fill="transparent"
       />
-      {/* Optional: Porch / Walkway ID 1 (non-interactive) */}
+
       <rect
         x="1.98"
         y="1405.17"
@@ -275,66 +272,60 @@ export default function Floorplan({
         vectorEffect="non-scaling-stroke"
       />
       {/* room labels */}
-      <text
-        x="554.93"
-        y="1453.61"
-        fill={numberColor(1)}
-        fontFamily="Hershey-Noailles-Futura-Duplex-Bold, fontName"
-        fontSize="32"
-        fontWeight="700"
-      >
-        1
-      </text>
-      <text
-        x="398.49"
-        y="1156.87"
-        fill={numberColor(2)}
-        fontFamily="Hershey-Noailles-Futura-Duplex-Bold, fontName"
-        fontSize="32"
-        fontWeight="700"
-      >
-        2
-      </text>
-      <text
-        x="339.03"
-        y="765.23"
-        fill={numberColor(3)}
-        fontFamily="Hershey-Noailles-Futura-Duplex-Bold, fontName"
-        fontSize="32"
-        fontWeight="700"
-      >
-        3
-      </text>
-      <text
-        x="14.75"
-        y="684.65"
-        fill={numberColor(4)}
-        fontFamily="Hershey-Noailles-Futura-Duplex-Bold, fontName"
-        fontSize="32"
-        fontWeight="700"
-      >
-        4
-      </text>
-      <text
-        x="44.67"
-        y="492.36"
-        fill={numberColor(5)}
-        fontFamily="Hershey-Noailles-Futura-Duplex-Bold, fontName"
-        fontSize="32"
-        fontWeight="700"
-      >
-        5
-      </text>
-      <text
-        x="44.67"
-        y="273.96"
-        fill={numberColor(6)}
-        fontFamily="Hershey-Noailles-Futura-Duplex-Bold, fontName"
-        fontSize="32"
-        fontWeight="700"
-      >
-        6
-      </text>
+      {showNumbers && (
+        <>
+          <text
+            x="554.93"
+            y="1453.61"
+            fill={numberColor(1)}
+            fontFamily="Hershey-Noailles-Futura-Duplex-Bold, fontName"
+            fontSize="32"
+            fontWeight="700"
+          >
+            1
+          </text>
+          <text
+            x="398.49"
+            y="1156.87"
+            fill={numberColor(2)}
+            fontFamily="Hershey-Noailles-Futura-Duplex-Bold, fontName"
+            fontSize="32"
+            fontWeight="700"
+          >
+            2
+          </text>
+          <text
+            x="339.03"
+            y="765.23"
+            fill={numberColor(3)}
+            fontFamily="Hershey-Noailles-Futura-Duplex-Bold, fontName"
+            fontSize="32"
+            fontWeight="700"
+          >
+            3
+          </text>
+          <text
+            x="14.75"
+            y="684.65"
+            fill={numberColor(4)}
+            fontFamily="Hershey-Noailles-Futura-Duplex-Bold, fontName"
+            fontSize="32"
+            fontWeight="700"
+          >
+            4
+          </text>
+          <text
+            x="44.67"
+            y="492.36"
+            fill={numberColor(5)}
+            fontFamily="Hershey-Noailles-Futura-Duplex-Bold, fontName"
+            fontSize="32"
+            fontWeight="700"
+          >
+            5
+          </text>
+        </>
+      )}
     </svg>
   );
 }

@@ -8,6 +8,7 @@ import CrawlBlockRenderer from "@/app/components/rooms/crawl-space/CrawlBlockRen
 import Controls from "@/app/components/rooms/crawl-space/Controls";
 import GraphView from "@/app/components/rooms/crawl-space/GraphView";
 import ConnectionsModal from "@/app/components/rooms/crawl-space/ConnectionsModal";
+import MobileTopBarNav from "@/app/components/navigation/MobileTopBarNav";
 import { graphPhysics } from "@/app/lib/graphPhysics";
 import { CRAWL_SPACE_AUDIO, CRAWL_SPACE_SESSION_KEYS } from "@/app/lib/audio";
 import {
@@ -97,23 +98,16 @@ export default function Page() {
     setGraphVersion((v) => v + 1);
   }, []);
 
-  // Audio setup and playback
+  // Play footsteps sound once when page loads
   useEffect(() => {
     const audio = new Audio(CRAWL_SPACE_AUDIO.footsteps);
-    audio.preload = "auto";
-    audio.volume = 0;
+    audio.volume = 0.75;
     footstepsAudioRef.current = audio;
-
-    // Check for entry flag and play if present
-    const flag = sessionStorage.getItem(CRAWL_SPACE_SESSION_KEYS.enterFlag);
-    if (flag) {
-      sessionStorage.removeItem(CRAWL_SPACE_SESSION_KEYS.enterFlag);
-      audio.volume = 0.75;
-      void audio.play().catch(() => {});
-    }
+    void audio.play().catch(() => {});
 
     return () => {
       audio.pause();
+      audio.currentTime = 0;
       footstepsAudioRef.current = null;
     };
   }, []);
@@ -274,7 +268,12 @@ export default function Page() {
     graph.nodes.find((n) => n.id === id)?.title ?? id;
 
   return (
-    <div className="relative w-screen h-screen bg-black text-white">
+    <>
+      <MobileTopBarNav
+        svgSrc="/crawlspace.svg"
+        svgAlt="Crawl space schematic"
+      />
+      <div className="relative w-screen h-screen bg-black text-white">
       <Controls onReset={resetView} />
 
       {graph.nodes.length > 0 && (
@@ -319,6 +318,7 @@ export default function Page() {
         }}
         onClose={() => setSelectedNodeId(null)}
       />
-    </div>
+      </div>
+    </>
   );
 }

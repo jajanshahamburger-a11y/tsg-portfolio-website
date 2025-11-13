@@ -107,10 +107,29 @@ body {
   font-family: var(--font-times-duplex-regular), Arial, Helvetica, sans-serif;
 }
 
+/* CSS Reset */
+html {
+  margin: 0;
+  padding: 0;
+  height: 100%;
+  overflow-x: hidden;
+}
+
+body {
+  margin: 0;
+  padding: 0;
+  height: 100%;
+}
+
 /* Disable bounce/overscroll glow at viewport edges */
 html, body {
   overscroll-behavior: none;
   overscroll-behavior-y: none;
+}
+
+/* Box-sizing reset */
+*, *::before, *::after {
+  box-sizing: border-box;
 }
 
 /* Global content layout utilities */
@@ -126,21 +145,28 @@ html, body {
   /* Mobile-first: full width, non-sticky */
   width: 100%;
   height: auto;
+  min-height: auto;
+  max-height: none;
   position: static;
   top: auto;
   background: var(--color-black);
   color: var(--color-white);
   display: flex;
   flex-direction: column;
+  flex-shrink: 0;
+  flex-grow: 0;
 }
 
 .content-main {
   /* Mobile-first: full width with tighter padding */
   width: 100%;
-  min-height: 100vh;
+  min-height: auto;
+  flex: 1 1 auto;
   background: var(--color-white);
   color: rgba(0, 0, 0, 1);
-  padding: 1rem;
+  padding: 0 1rem 1rem 1rem;
+  position: relative;
+  z-index: 1;
   /* Prevent scroll chaining inside main content */
   overscroll-behavior: contain;
 }
@@ -175,6 +201,7 @@ html, body {
   .content-main {
     width: 66.666667%;
     padding: 2.5rem;
+    min-height: 100vh;
   }
 }
 
@@ -289,6 +316,10 @@ a {
   z-index: 3;
   outline: none;
   transition: transform 0.2s ease;
+  touch-action: none;
+  -webkit-touch-callout: none;
+  -webkit-user-select: none;
+  user-select: none;
 }
 
 .landing-window__sash--dragging {

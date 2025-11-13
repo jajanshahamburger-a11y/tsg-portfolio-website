@@ -4,7 +4,6 @@ import { projects } from "./content/projects";
 import { musings } from "./content/musings";
 import { courses } from "./content/teaching";
 import { aboutItems } from "./content/about";
-import { contactItems } from "./content/contact";
 
 export const navigationData: Room[] = [
   {
@@ -26,11 +25,6 @@ export const navigationData: Room[] = [
     id: 5,
     name: "TEACHING",
     elements: courses.map((c) => ({ kind: "teaching", slug: c.slug, title: c.title, year: c.year })),
-  },
-  {
-    id: 6,
-    name: "CONTACT",
-    elements: contactItems.map((c) => ({ kind: "page", slug: `contact/${c.slug}`, title: c.title })),
   },
 ];
 
@@ -89,9 +83,4 @@ export function getCourseBySlug(slug: string) {
 }
 export function getCourseSlugs() {
   return courses.map((c) => c.slug);
-}
-
-// CONTACT
-export function getContactItems() {
-  return contactItems;
 }

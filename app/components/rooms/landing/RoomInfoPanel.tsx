@@ -3,6 +3,7 @@
 
 import React, { useEffect, useRef } from "react";
 import Image from "next/image";
+import { useRouter } from "next/navigation";
 
 interface RoomInfoPanelProps {
   hoveredRoom: number | null;
@@ -11,7 +12,6 @@ interface RoomInfoPanelProps {
 }
 
 const rooms = [
-  { id: 6, name: "Bedroom", purpose: "Contact" },
   { id: 5, name: "Kitchen", purpose: "Teaching" },
   { id: 4, name: "Living Room", purpose: "About" },
   { id: 3, name: "Garage", purpose: "Musings" },
@@ -24,11 +24,27 @@ export default function RoomInfoPanel({
   onCellRefReady,
   onRoomHover,
 }: RoomInfoPanelProps) {
-  // Default to the Porch when no room is hovered
+  // Default to the Porch when no room is hovered or when hovered room doesn't exist
   const currentId = hoveredRoom ?? 1;
-  const currentRoom = rooms.find((r) => r.id === currentId)!;
+  const currentRoom = rooms.find((r) => r.id === currentId) ?? rooms.find((r) => r.id === 1)!;
+  const router = useRouter();
 
   const textCellRefs = useRef<Record<number, HTMLTableCellElement | null>>({});
+
+  const roomPaths: Record<number, string> = {
+    1: "/",
+    2: "/projects",
+    3: "/musings",
+    4: "/about",
+    5: "/teaching",
+  };
+
+  const handleRoomClick = (roomId: number) => {
+    const path = roomPaths[roomId];
+    if (path) {
+      router.push(path);
+    }
+  };
 
   // Expose refs to parent
   useEffect(() => {
@@ -79,7 +95,10 @@ export default function RoomInfoPanel({
                 ref={(el) => {
                   textCellRefs.current[room.id] = el;
                 }}
-                className=" border-white w-3/4 p-2 font-times-regular text-right border-[0.5px]"
+                className="border-white w-3/4 p-2 font-times-regular text-right border-[0.5px] cursor-pointer transition-all"
+                onMouseEnter={() => onRoomHover?.(room.id)}
+                onMouseLeave={() => onRoomHover?.(null)}
+                onClick={() => handleRoomClick(room.id)}
               >
                 {room.name}
               </td>

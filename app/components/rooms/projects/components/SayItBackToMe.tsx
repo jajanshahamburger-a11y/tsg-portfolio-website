@@ -12,6 +12,38 @@ export default function SayItBackToMe() {
           Say It Back to Me <span> 2021 </span>
         </h1>
       </div>
+      <div className="content-album-art">
+        <SmartImage
+          src="/projects/say-it-back-to-me/albumart.png"
+          alt="Say It Back to Me album art"
+          width={1000}
+          height={1000}
+        />
+      </div>
+      <div className="content-audio-players">
+        <div className="content-audio-player">
+          <div className="content-audio-player-title">MJ Mixdown</div>
+          <div className="content-audio-player-label">Side A </div>
+          <audio controls preload="metadata">
+            <source
+              src="/projects/say-it-back-to-me/MJ-mixdown.mp3"
+              type="audio/mpeg"
+            />
+            Your browser does not support the audio element.
+          </audio>
+        </div>
+        <div className="content-audio-player">
+          <div className="content-audio-player-title">Boxing Mixdown</div>
+          <div className="content-audio-player-label">Side B</div>
+          <audio controls preload="metadata">
+            <source
+              src="/projects/say-it-back-to-me/boxing-mixdown.mp3"
+              type="audio/mpeg"
+            />
+            Your browser does not support the audio element.
+          </audio>
+        </div>
+      </div>
       <div className="content-body">
         <p>
           <i>Say it Back to Me (2015)</i> is a work by Jamal Cyrus, Tia-Simone

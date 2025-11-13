@@ -8,9 +8,8 @@ import Floorplan, {
 } from "./components/rooms/landing/Floorplan";
 import RoomInfoPanel from "./components/rooms/landing/RoomInfoPanel";
 import FloorNavigator from "./components/navigation/FloorNavigator";
-import HamburgerIcon from "@/app/components/ui/HamburgerIcon";
+import MobileTopBarNav from "./components/navigation/MobileTopBarNav";
 import Modal from "@/app/components/ui/Modal";
-import Image from "next/image";
 import { usePathname, useRouter } from "next/navigation";
 import { CRAWL_SPACE_AUDIO, CRAWL_SPACE_SESSION_KEYS } from "@/app/lib/audio";
 
@@ -28,7 +27,6 @@ export default function Home() {
   );
   const router = useRouter();
   const pathname = usePathname();
-  const [isMobileNavOpen, setMobileNavOpen] = useState(false);
 
   const audioRefs = useRef<{
     creak: HTMLAudioElement | null;
@@ -174,25 +172,7 @@ export default function Home() {
     [recomputeOverlay]
   );
 
-  useEffect(() => {
-    setMobileNavOpen(false);
-  }, [pathname]);
-
-  useEffect(() => {
-    if (!isMobileNavOpen) return;
-    const original = document.body.style.overflow;
-    document.body.style.overflow = "hidden";
-    return () => {
-      document.body.style.overflow = original;
-    };
-  }, [isMobileNavOpen]);
-
-  const handleMobileNavToggle = () => {
-    setMobileNavOpen((prev) => !prev);
-  };
-
   const openCrawlSpaceModal = () => {
-    setMobileNavOpen(false);
     setShowCrawlModal(true);
   };
   const handleEnterCrawlSpace = () => {
@@ -218,74 +198,11 @@ export default function Home() {
 
   return (
     <div className="min-h-screen bg-white flex flex-col">
-      {/* Mobile hamburger navigator */}
-      <div className="md:hidden sticky top-0 z-40">
-        {!isMobileNavOpen && (
-          <div className="bg-black text-white flex items-center justify-between px-4 py-3 border-b border-white/10">
-            <span className="text-2xl font-times-triplex-bold uppercase tracking-wide">
-              TIA-SIMONE GARDNER
-            </span>
-            <button
-              type="button"
-              onClick={handleMobileNavToggle}
-              aria-label="Open navigation menu"
-              aria-expanded={isMobileNavOpen}
-              className="inline-flex items-center justify-center text-white"
-            >
-              <HamburgerIcon
-                width={28}
-                height={18}
-                strokeWidth={1.5}
-                title="Close navigation menu"
-              />
-            </button>
-          </div>
-        )}
-      </div>
-
-      {isMobileNavOpen ? (
-        <div className="md:hidden fixed inset-x-0 top-0 h-[75vh] z-50 bg-black text-white flex flex-col shadow-lg">
-          <div className="flex items-center justify-between px-4 py-3 border-b border-white/10">
-            <span className="text-2xl font-times-triplex-bold uppercase tracking-wide">
-              TIA-SIMONE GARDNER
-            </span>
-            <button
-              type="button"
-              onClick={handleMobileNavToggle}
-              aria-label="Close navigation menu"
-              aria-expanded={isMobileNavOpen}
-              className="inline-flex items-center justify-center text-white"
-            >
-              <HamburgerIcon
-                width={28}
-                height={18}
-                strokeWidth={1.5}
-                title="Close navigation menu"
-              />
-            </button>
-          </div>
-          <div className="flex-1 flex flex-col justify-end px-4 pb-8">
-            <div className="flex items-end justify-between">
-              <div className="w-[43vw] max-w-[240px]">
-                <Floorplan
-                  hoveredRoom={hoveredRoom}
-                  onRoomHover={setHoveredRoom}
-                />
-              </div>
-              <div className="flex flex-col items-start text-white">
-                <Image
-                  src="/main.svg"
-                  alt="Main floor schematic"
-                  width={140}
-                  height={140}
-                  className="ml-6  w-28 h-auto"
-                />
-                <FloorNavigator onOpenCrawlSpace={openCrawlSpaceModal} />
-              </div>
-            </div>
-          </div>
-        </div>
-      ) : null}
+      <MobileTopBarNav
+        svgSrc="/main.svg"
+        svgAlt="Main floor schematic"
+        onOpenCrawlSpace={openCrawlSpaceModal}
+      />
 
       <div className="relative flex flex-col md:flex-row flex-1">
         {/* Top-left floor navigator */}

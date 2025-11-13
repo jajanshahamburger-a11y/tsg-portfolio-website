@@ -1,11 +1,12 @@
 // app/(pages)/about/page.tsx
-import SubpageSidebar from "@/app/components/navigation/SubpageSidebar";
+import { redirect } from "next/navigation";
+import { getAboutItems, elementHref } from "@/app/lib/data";
 
 export default function Page() {
-  return (
-    <div className="content-layout">
-      <SubpageSidebar roomId={4} />
-      <main className="content-main">{/* Subpage content goes here */}</main>
-    </div>
-  );
+  const aboutItems = getAboutItems();
+  if (aboutItems.length > 0) {
+    const firstItem = aboutItems[0];
+    redirect(elementHref({ kind: "page", slug: `about/${firstItem.slug}`, title: firstItem.title }));
+  }
+  return null;
 }

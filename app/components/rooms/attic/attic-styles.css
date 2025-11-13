@@ -1,0 +1,514 @@
+/* Attic Library Page Styles */
+
+/* Override content layout for attic */
+.content-layout:has(.library-sidebar) {
+  background-color: var(--color-black);
+}
+
+/* Ensure attic desktop layout is completely hidden on mobile */
+@media (max-width: 767px) {
+  .content-layout:has(.library-sidebar) {
+    display: none !important;
+    height: 0 !important;
+    min-height: 0 !important;
+    overflow: hidden !important;
+    visibility: hidden !important;
+    margin: 0 !important;
+    padding: 0 !important;
+  }
+}
+
+.attic-main {
+  width: 75% !important;
+  background-color: var(--color-black);
+}
+
+/* Library Sidebar */
+.library-sidebar {
+  display: flex;
+  flex-direction: column;
+  height: 100vh;
+  width: 25% !important;
+  border-right: 1px solid var(--color-white);
+}
+
+.library-sidebar__divider {
+  border-top: 1px dotted var(--color-white);
+  margin-top: var(--space-md);
+  width: 100%;
+}
+
+/* Library Info Panel */
+.library-info-panel {
+  display: flex;
+  flex-direction: row;
+  align-items: flex-start;
+  gap: var(--space-md);
+  padding-left: var(--space-lg);
+  padding-right: var(--space-lg);
+}
+
+.library-info-panel__cover {
+  flex-shrink: 0;
+  width: 120px;
+  max-width: 120px;
+}
+
+.library-info-panel__cover img {
+  width: 100%;
+  height: auto;
+  display: block;
+}
+
+.library-info-panel__details {
+  display: flex;
+  flex-direction: column;
+  gap: 0.2rem;
+  flex: 1;
+  min-width: 0;
+}
+
+.library-info-panel__title {
+  font-family: var(--font-times-triplex-italic);
+  font-size: clamp(1.75rem, 5.5vw, var(--font-size-3xl));
+  line-height: var(--line-height-xs);
+  color: var(--color-white);
+  margin: var(--space-xs) 0 var(--space-xs) 0;
+}
+
+.library-info-panel__title-number {
+  font-family: var(--font-futura-triplex-regular);
+  font-size: var(--font-size-md);
+  vertical-align: baseline;
+}
+
+.library-info-panel__author {
+  font-size: var(--font-size-sm-plus);
+  line-height: var(--line-height-md);
+  color: var(--color-white);
+  margin: 0;
+}
+
+.library-info-panel__date {
+  font-size: var(--font-size-sm);
+  margin: 0;
+}
+
+.library-info-panel__note {
+  font-size: var(--font-size-sm);
+  line-height: var(--line-height-md);
+  margin-top: var(--space-xs);
+  margin: 0;
+}
+
+/* Book Shelf */
+.book-shelf {
+  display: flex;
+  flex-direction: row;
+  align-items: flex-end;
+  overflow-x: auto;
+  overflow-y: hidden;
+  height: 100vh;
+  gap: 0;
+  cursor: help;
+  background-color: var(--color-black);
+  scrollbar-width: thin;
+  scrollbar-color: rgba(255, 255, 255, 0.3) transparent;
+}
+
+.book-shelf::-webkit-scrollbar {
+  height: 8px;
+}
+
+.book-shelf::-webkit-scrollbar-track {
+  background: transparent;
+}
+
+.book-shelf::-webkit-scrollbar-thumb {
+  background-color: rgba(255, 255, 255, 0.3);
+  border-radius: 4px;
+}
+
+.book-shelf::-webkit-scrollbar-thumb:hover {
+  background-color: rgba(255, 255, 255, 0.5);
+}
+
+/* Book Spine */
+.book-spine {
+  position: relative;
+  flex-shrink: 0;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: flex-end;
+  padding: 20px 8px;
+  box-sizing: border-box;
+  cursor: help;
+  transition: opacity 0.2s ease;
+  align-self: flex-end;
+  margin-left: -1px; /* Overlap borders to prevent double-thickness */
+}
+
+.book-spine:first-child {
+  margin-left: 0; /* First book doesn't need negative margin */
+}
+
+.book-spine:hover {
+  opacity: 0.9;
+}
+
+.book-spine__content {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: flex-start;
+  height: 100%;
+  width: 100%;
+  gap: var(--space-sm);
+  padding: 10px 4px;
+  position: relative;
+  overflow: visible;
+}
+
+/* Vertical Text using writing-mode */
+.book-spine--vertical-text {
+  display: flex;
+  flex-direction: row-reverse;
+  align-items: center;
+  justify-content: center;
+  writing-mode: vertical-rl;
+  text-orientation: mixed;
+  white-space: nowrap;
+  line-height: 1.5;
+  text-align: center;
+  font-weight: 500;
+  max-width: 100%;
+  max-height: 100%;
+  overflow: visible;
+  gap: 0.5em;
+}
+
+.book-spine--vertical-text span {
+  display: inline-block;
+  white-space: nowrap;
+  line-height: 1.5;
+  writing-mode: vertical-rl;
+  text-orientation: mixed;
+  text-align: left;
+  word-break: keep-all;
+  overflow: visible;
+}
+
+/* Stacked Text (One char per line) */
+.book-spine--stacked-text {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  line-height: 1.1;
+  text-align: center;
+  font-weight: 500;
+  text-transform: uppercase;
+  max-width: 100%;
+  overflow: visible;
+  gap: 0.02em;
+  letter-spacing: 0.01em;
+}
+
+.book-spine__title-subtitle {
+  display: flex;
+  flex-direction: row-reverse;
+  align-items: center;
+  justify-content: center;
+  writing-mode: vertical-rl;
+  text-orientation: mixed;
+  white-space: nowrap;
+  line-height: 1.4;
+  text-align: center;
+  font-weight: 400;
+  max-width: 100%;
+  max-height: 100%;
+  overflow: visible;
+  gap: 0.4em;
+  opacity: 0.9;
+}
+
+.book-spine__title-subtitle span {
+  display: inline-block;
+  white-space: nowrap;
+  line-height: 1.4;
+  writing-mode: vertical-rl;
+  text-orientation: mixed;
+  text-align: left;
+  word-break: keep-all;
+  overflow: visible;
+}
+
+.book-spine--stacked-text span {
+  display: block;
+  line-height: 1.1;
+  min-height: 0.9em;
+}
+
+/* Title and Author */
+.book-spine__title {
+  font-weight: 600;
+  flex: 0 0 auto;
+  max-width: 100%;
+  overflow: visible;
+  margin: 0;
+}
+
+.book-spine__author {
+  font-weight: 400;
+  flex: 0 0 auto;
+  font-size: 0.9em;
+  max-width: 100%;
+  overflow: visible;
+  margin: 0;
+}
+
+/* Font Family Classes */
+.book-spine--futura-light {
+  font-family: var(--font-futura-simplex-light);
+}
+
+.book-spine--futura-regular {
+  font-family: var(--font-futura-triplex-regular);
+}
+
+.book-spine--futura-bold {
+  font-family: var(--font-futura-triplex-bold);
+}
+
+.book-spine--times-regular {
+  font-family: var(--font-times-triplex-regular);
+}
+
+.book-spine--times-italic {
+  font-family: var(--font-times-triplex-italic);
+}
+
+.book-spine--times-duplex {
+  font-family: var(--font-times-duplex-regular);
+}
+
+.book-spine--times-bold {
+  font-family: var(--font-times-triplex-bold);
+}
+
+/* Glyph Styles */
+.book-spine__glyph-large {
+  position: absolute;
+  left: 50%;
+  transform: translateX(-50%);
+  line-height: 1;
+  z-index: 1;
+}
+
+.book-spine__glyph-top {
+  top: 24px;
+}
+
+.book-spine__glyph-bottom {
+  bottom: 24px;
+}
+
+.book-spine__glyph-stripe {
+  position: absolute;
+  left: 0;
+  right: 0;
+  width: 100%;
+  text-align: center;
+  font-size: 12px;
+  line-height: 1;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: clip;
+  z-index: 1;
+  pointer-events: none;
+}
+
+.book-spine__glyph-stripe-top {
+  top: 8px;
+}
+
+.book-spine__glyph-stripe-bottom {
+  bottom: 8px;
+}
+
+.book-spine__glyph-between {
+  font-size: 20px;
+  line-height: 1;
+  margin: var(--space-xs) 0;
+  flex: 0 0 auto;
+}
+
+/* Mobile Book List */
+.mobile-book-list {
+  display: flex;
+  flex-direction: column;
+  padding: 0;
+  gap: 0;
+  margin-top: var(--space-md);
+}
+
+.mobile-book-item {
+  background-color: var(--color-black);
+  border-left: none;
+  border-right: 1px solid var(--color-white);
+  border-top: 1px solid var(--color-white);
+  border-bottom: 1px solid var(--color-white);
+  padding: 1rem;
+  padding-left: 0;
+  text-align: left;
+  cursor: pointer;
+  transition: opacity 0.2s ease;
+  min-height: 60px;
+  display: flex;
+  align-items: center;
+}
+
+.mobile-book-item:hover,
+.mobile-book-item:active {
+  opacity: 0.8;
+}
+
+.mobile-book-item__content {
+  display: flex;
+  align-items: center;
+  gap: 1rem;
+  width: 100%;
+  padding-left: 1rem;
+}
+
+.mobile-book-item__glyph {
+  font-size: 1.5rem;
+  flex-shrink: 0;
+  width: 2rem;
+  text-align: center;
+}
+
+.mobile-book-item__text {
+  flex: 1;
+  min-width: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 0.25rem;
+}
+
+.mobile-book-item__title {
+  font-size: var(--font-size-lg);
+  line-height: var(--line-height-sm);
+  color: var(--color-white);
+  margin: 0;
+  font-family: var(--font-times-triplex-italic);
+}
+
+.mobile-book-item__author {
+  font-size: var(--font-size-sm-plus);
+  line-height: var(--line-height-md);
+  color: var(--color-white);
+  margin: 0;
+}
+
+
+/* Mobile Attic Header */
+.mobile-attic-header {
+  background-color: var(--color-black);
+  border-bottom: 1px solid var(--color-white);
+  flex-shrink: 0;
+}
+
+.mobile-attic-header nav {
+  padding-top: 0 !important;
+}
+
+.mobile-attic-header__subheading {
+  margin: 0;
+}
+
+/* Book Detail Modal */
+.book-detail-modal {
+  display: flex;
+  flex-direction: column;
+  color: var(--color-white);
+}
+
+.book-detail-modal__label {
+  margin: 0;
+}
+
+.book-detail-modal__cover {
+  width: 100%;
+}
+
+.book-detail-modal__cover img {
+  width: 100%;
+  height: auto;
+  display: block;
+}
+
+.book-detail-modal__glyph {
+  line-height: 1;
+}
+
+.book-detail-modal__title {
+  font-size: clamp(1.5rem, 5vw, var(--font-size-2xl));
+  line-height: var(--line-height-sm);
+  margin: 0;
+  color: var(--color-white) !important;
+}
+
+.book-detail-modal__title-number {
+  font-size: var(--font-size-md);
+  font-family: var(--font-futura-triplex-regular);
+}
+
+.book-detail-modal__author {
+  font-size: var(--font-size-md);
+  margin: 0;
+}
+
+.book-detail-modal__date {
+  font-size: var(--font-size-sm);
+  margin: 0;
+}
+
+.book-detail-modal__note {
+  font-size: var(--font-size-sm);
+  line-height: var(--line-height-md);
+  margin: 0;
+}
+
+.book-detail-modal__close {
+  margin-top: 2rem;
+}
+
+/* Responsive Adjustments */
+@media (max-width: 768px) {
+  /* Hide desktop components on mobile */
+  .library-sidebar,
+  .attic-main,
+  .book-shelf {
+    display: none !important;
+    height: 0 !important;
+    min-height: 0 !important;
+    overflow: hidden !important;
+    visibility: hidden !important;
+  }
+  
+  .mobile-book-list,
+  .mobile-attic-header {
+    display: block;
+  }
+}
+
+@media (min-width: 769px) {
+  /* Hide mobile components on desktop */
+  .mobile-book-list,
+  .mobile-attic-header {
+    display: none;
+  }
+}
+
