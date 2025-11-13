@@ -10,7 +10,7 @@ import {
   useState,
 } from "react";
 
-export const WINDOW_LOCATION_LABEL = "Minneapolis, Minnesota";
+export const WINDOW_LOCATION_LABEL = "Saint Paul, Minnesota";
 
 export type WindowMetadata = {
   lastUpdated: Date;
@@ -38,6 +38,13 @@ type GradientColors = {
   horizon: string;
 };
 
+type GradientStop = {
+  color: string;
+  position: number; // 0-100 percentage
+};
+
+type GradientStops = GradientStop[];
+
 const DEFAULT_COLORS: GradientColors = {
   sky: "#78c5ff",
   ground: "#3cae57",
@@ -45,15 +52,21 @@ const DEFAULT_COLORS: GradientColors = {
 };
 
 const COLOR_PALETTE = {
-  dawnSky: "#f0b6d8",
-  daySky: "#7cc9ff",
-  duskSky: "#f2a0c3",
-  nightSky: "#1b2647",
-  dawnGround: "#3f8747",
-  dayGround: "#3dad55",
-  duskGround: "#2f6d38",
-  nightGround: "#13371d",
-  horizon: "#f7f5ef",
+  dawnSky: "#4b98b8",
+  dawnGround: "#448b48",
+  preDawnWhite: "#f5c51f",
+
+  daySky: "#56bceb",
+  dayGround: "#82bc42",
+  horizon: "#ffffff",
+
+  duskSky: "#335f72",
+  duskGround: "#38703c",
+  transitionBlue: "#eca0c2",
+
+  nightSky: "#000000",
+  nightGround: "#143720",
+  nightBlack: "#172b4c",
 } as const;
 
 const MINNEAPOLIS_COORDS = {
@@ -167,6 +180,153 @@ const computeGradientColors = (now: Date, sunTimes?: SunTimes | null) => {
   } satisfies GradientColors;
 };
 
+const computeGradientStops = (
+  now: Date,
+  sunTimes?: SunTimes | null
+): GradientStops => {
+  const GROUND_FADE_START = 25; // Ground starts fading here
+  const GROUND_END = 33; // Transition color fully established here
+
+  if (!sunTimes) {
+    // Default gradient: ground → horizon → sky
+    return [
+      { color: DEFAULT_COLORS.ground, position: 0 },
+      { color: DEFAULT_COLORS.ground, position: GROUND_FADE_START },
+      { color: DEFAULT_COLORS.horizon, position: GROUND_END },
+      { color: DEFAULT_COLORS.sky, position: 100 },
+    ];
+  }
+
+  const nowMs = now.getTime();
+  const sunrise = sunTimes.sunrise.getTime();
+  const sunset = sunTimes.sunset.getTime();
+  const solarNoon = sunTimes.solarNoon.getTime();
+  const civilBegin = sunTimes.civilTwilightBegin.getTime();
+  const civilEnd = sunTimes.civilTwilightEnd.getTime();
+
+  const safeRatio = (numerator: number, denominator: number) =>
+    denominator === 0 ? 0 : clamp(numerator / denominator, 0, 1);
+
+  // Deep night (before civil twilight begin or after civil twilight end)
+  if (nowMs <= civilBegin || nowMs >= civilEnd) {
+    const transitionColor = COLOR_PALETTE.nightBlack;
+    return [
+      { color: COLOR_PALETTE.nightGround, position: 0 },
+      { color: COLOR_PALETTE.nightGround, position: GROUND_FADE_START },
+      { color: transitionColor, position: GROUND_END },
+      { color: COLOR_PALETTE.nightSky, position: 100 },
+    ];
+  }
+
+  // Pre-dawn (civil twilight begin → sunrise)
+  if (nowMs < sunrise) {
+    const t = safeRatio(nowMs - civilBegin, sunrise - civilBegin);
+    const skyColor = interpolateHex(
+      COLOR_PALETTE.nightSky,
+      COLOR_PALETTE.dawnSky,
+      t
+    );
+    const groundColor = interpolateHex(
+      COLOR_PALETTE.nightGround,
+      COLOR_PALETTE.dawnGround,
+      t
+    );
+
+    // Transition color: black → blue → white as dawn approaches
+    const transitionColor = interpolateHex(
+      COLOR_PALETTE.nightBlack,
+      COLOR_PALETTE.preDawnWhite,
+      t
+    );
+
+    return [
+      { color: groundColor, position: 0 },
+      { color: groundColor, position: GROUND_FADE_START },
+      { color: transitionColor, position: GROUND_END },
+      { color: skyColor, position: 100 },
+    ];
+  }
+
+  // Morning (sunrise → solar noon)
+  if (nowMs < solarNoon) {
+    const t = safeRatio(nowMs - sunrise, solarNoon - sunrise);
+    const skyColor = interpolateHex(
+      COLOR_PALETTE.dawnSky,
+      COLOR_PALETTE.daySky,
+      t
+    );
+    const groundColor = interpolateHex(
+      COLOR_PALETTE.dawnGround,
+      COLOR_PALETTE.dayGround,
+      t
+    );
+
+    // Transition from preDawnWhite to horizon white
+    const transitionColor = interpolateHex(
+      COLOR_PALETTE.preDawnWhite,
+      COLOR_PALETTE.horizon,
+      t
+    );
+
+    return [
+      { color: groundColor, position: 0 },
+      { color: groundColor, position: GROUND_FADE_START },
+      { color: transitionColor, position: GROUND_END },
+      { color: skyColor, position: 100 },
+    ];
+  }
+
+  // Afternoon (solar noon → sunset)
+  if (nowMs < sunset) {
+    const t = safeRatio(nowMs - solarNoon, sunset - solarNoon);
+    const skyColor = interpolateHex(
+      COLOR_PALETTE.daySky,
+      COLOR_PALETTE.duskSky,
+      t
+    );
+    const groundColor = interpolateHex(
+      COLOR_PALETTE.dayGround,
+      COLOR_PALETTE.duskGround,
+      t
+    );
+    const transitionColor = COLOR_PALETTE.horizon;
+
+    return [
+      { color: groundColor, position: 0 },
+      { color: groundColor, position: GROUND_FADE_START },
+      { color: transitionColor, position: GROUND_END },
+      { color: skyColor, position: 100 },
+    ];
+  }
+
+  // Post-sunset (sunset → civil twilight end)
+  const t = safeRatio(nowMs - sunset, civilEnd - sunset);
+  const skyColor = interpolateHex(
+    COLOR_PALETTE.duskSky,
+    COLOR_PALETTE.nightSky,
+    t
+  );
+  const groundColor = interpolateHex(
+    COLOR_PALETTE.duskGround,
+    COLOR_PALETTE.nightGround,
+    t
+  );
+
+  // Transition: horizon white → blue → black as night deepens
+  const transitionColor = interpolateHex(
+    COLOR_PALETTE.horizon,
+    COLOR_PALETTE.nightBlack,
+    t
+  );
+
+  return [
+    { color: groundColor, position: 0 },
+    { color: groundColor, position: GROUND_FADE_START },
+    { color: transitionColor, position: GROUND_END },
+    { color: skyColor, position: 100 },
+  ];
+};
+
 export default function WindowView({
   size = "compact",
   showMeta = true,
@@ -174,7 +334,12 @@ export default function WindowView({
   className,
 }: WindowViewProps) {
   const [sunTimes, setSunTimes] = useState<SunTimes | null>(null);
-  const [colors, setColors] = useState<GradientColors>(DEFAULT_COLORS);
+  const [gradientStops, setGradientStops] = useState<GradientStops>([
+    { color: DEFAULT_COLORS.ground, position: 0 },
+    { color: DEFAULT_COLORS.ground, position: 40 },
+    { color: DEFAULT_COLORS.horizon, position: 55 },
+    { color: DEFAULT_COLORS.sky, position: 100 },
+  ]);
   const [isLoading, setIsLoading] = useState(true);
   const [frameProgress, setFrameProgress] = useState(0);
   const viewportRef = useRef<HTMLDivElement | null>(null);
@@ -201,10 +366,13 @@ export default function WindowView({
   }, []);
 
   const gradientStyle = useMemo(() => {
+    const stopsString = gradientStops
+      .map((stop) => `${stop.color} ${stop.position}%`)
+      .join(", ");
     return {
-      backgroundImage: `linear-gradient(to top, ${colors.ground} 0%, ${colors.ground} 40%, ${colors.horizon} 55%, ${colors.sky} 100%)`,
+      backgroundImage: `linear-gradient(to top, ${stopsString})`,
     } as const;
-  }, [colors]);
+  }, [gradientStops]);
 
   useEffect(() => {
     let isActive = true;
@@ -213,21 +381,21 @@ export default function WindowView({
         const url = `https://api.sunrise-sunset.org/json?lat=${MINNEAPOLIS_COORDS.lat}&lng=${MINNEAPOLIS_COORDS.lng}&formatted=0`;
         const controller = new AbortController();
         const timeoutId = setTimeout(() => controller.abort(), 10000); // 10 second timeout
-        
+
         const response = await fetch(url, {
           signal: controller.signal,
           headers: {
-            'Accept': 'application/json',
+            Accept: "application/json",
           },
         }).catch((fetchError) => {
-          if (fetchError.name === 'AbortError') {
-            throw new Error('Request timeout');
+          if (fetchError.name === "AbortError") {
+            throw new Error("Request timeout");
           }
           throw fetchError;
         });
-        
+
         clearTimeout(timeoutId);
-        
+
         if (!response.ok) {
           throw new Error(`Sunrise API error: ${response.status}`);
         }
@@ -261,7 +429,7 @@ export default function WindowView({
 
   const updateColors = useCallback(() => {
     const now = new Date();
-    setColors(computeGradientColors(now, sunTimes));
+    setGradientStops(computeGradientStops(now, sunTimes));
     // Always set lastUpdated so parent component knows we're ready
     // (even if using default colors due to API failure)
     setLastUpdated(now);
@@ -274,7 +442,8 @@ export default function WindowView({
       window.clearInterval(interval);
       // Cleanup: restore body scroll if component unmounts during drag
       if (pointerState.current?.originalBodyOverflow !== undefined) {
-        document.body.style.overflow = pointerState.current.originalBodyOverflow;
+        document.body.style.overflow =
+          pointerState.current.originalBodyOverflow;
       }
     };
   }, [updateColors]);
@@ -286,7 +455,8 @@ export default function WindowView({
       } catch {}
       // Restore body scroll
       if (pointerState.current?.originalBodyOverflow !== undefined) {
-        document.body.style.overflow = pointerState.current.originalBodyOverflow;
+        document.body.style.overflow =
+          pointerState.current.originalBodyOverflow;
       }
       pointerState.current = null;
       setIsDragging(false);
@@ -302,7 +472,7 @@ export default function WindowView({
       event.preventDefault();
       // Prevent body scroll during drag on mobile
       const originalBodyOverflow = document.body.style.overflow;
-      document.body.style.overflow = 'hidden';
+      document.body.style.overflow = "hidden";
       pointerState.current = {
         pointerId: event.pointerId,
         startY: event.clientY,
